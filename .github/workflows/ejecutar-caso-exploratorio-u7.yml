@@ -80,12 +80,59 @@ jobs:
           cp "motor/RESULT_${CASE_ID}_RECIBO_EJECUCION.json" /tmp/u7-evidencia/
           cp "$INPUT_FILE" /tmp/u7-evidencia/entrada.json
           cp motor/RESULT_${CASE_ID}_CEB_LEDGER_*.jsonl /tmp/u7-evidencia/ 2>/dev/null || true
+          cp "motor/RESULT_${CASE_ID}_CEB_LEDGER_MANIFIESTO.json" /tmp/u7-evidencia/ 2>/dev/null || true
           python - <<'PY'
-          import json, pathlib, sys
-          d=pathlib.Path("/tmp/u7-evidencia")
-          r=json.loads(next(d.glob("*RECIBO_EJECUCION.json")).read_text())
-          print(json.dumps({"case_id":r.get("case_id"),"status":r.get("status"),"input_sha256":r.get("input_sha256"),"output_sha256":r.get("output_sha256"),"canonical_engine_sha256":r.get("canonical_engine_sha256"),"patterns_sha256":r.get("patterns_sha256"),"duration_seconds":r.get("duration_seconds")},ensure_ascii=False,indent=2))
-          if r.get("status") not in ("COMPLETED","COMPLETED_WITH_METADATA_GAP"):
+          import hashlib, json, pathlib, sys
+          d = pathlib.Path("/tmp/u7-evidencia")
+          receipt_path = next(d.glob("*RECIBO_EJECUCION.json"), None)
+          if receipt_path is None:
+              raise SystemExit("RECIBO_MISSING")
+          r = json.loads(receipt_path.read_text(encoding="utf-8"))
+          case_id = r.get("case_id")
+          if not case_id:
+              raise SystemExit("CASE_ID_MISSING")
+          input_path = d / "entrada.json"
+          result_path = d / ("RESULT_" + case_id + ".json")
+          manifest_path = d / ("RESULT_" + case_id + "_CEB_LEDGER_MANIFIESTO.json")
+          if not manifest_path.is_file():
+              raise SystemExit("CEB_LEDGER_MANIFEST_MISSING")
+          m = json.loads(manifest_path.read_text(encoding="utf-8"))
+          ledgers = m.get("ledgers") or []
+          if not ledgers:
+              raise SystemExit("CEB_LEDGER_MANIFEST_EMPTY")
+          stage = next((s for s in r.get("stages", []) if s.get("stage") == "ceb_ledger_preserved"), None)
+          if stage is None or stage.get("status") != "COMPLETED":
+              raise SystemExit("CEB_LEDGER_NOT_COMPLETED")
+          if pathlib.Path(stage.get("manifiesto", "")).name != manifest_path.name:
+              raise SystemExit("CEB_LEDGER_MANIFEST_RECEIPT_MISMATCH")
+          receipt_ledgers = stage.get("ledgers") or []
+          if len(ledgers) != len(receipt_ledgers):
+              raise SystemExit("CEB_LEDGER_COUNT_MISMATCH")
+          for row in ledgers:
+              name = pathlib.Path(row.get("copia", "")).name
+              ledger_path = d / name
+              if not name or not ledger_path.is_file():
+                  raise SystemExit("CEB_LEDGER_COPY_MISSING")
+              data = ledger_path.read_bytes()
+              digest = hashlib.sha256(data).hexdigest()
+              line_count = len(data.splitlines())
+              if digest != row.get("sha256"):
+                  raise SystemExit("CEB_LEDGER_MANIFEST_HASH_MISMATCH")
+              if line_count != row.get("lineas"):
+                  raise SystemExit("CEB_LEDGER_MANIFEST_LINE_COUNT_MISMATCH")
+              receipt_row = next((x for x in receipt_ledgers if pathlib.Path(x.get("copia", "")).name == name), None)
+              if receipt_row is None or receipt_row.get("sha256") != digest or receipt_row.get("lineas") != line_count:
+                  raise SystemExit("CEB_LEDGER_RECEIPT_HASH_MISMATCH")
+          if not input_path.is_file() or not result_path.is_file():
+              raise SystemExit("RESULT_OR_INPUT_MISSING")
+          input_sha = hashlib.sha256(input_path.read_bytes()).hexdigest()
+          result_sha = hashlib.sha256(result_path.read_bytes()).hexdigest()
+          if input_sha != r.get("input_sha256"):
+              raise SystemExit("INPUT_HASH_MISMATCH")
+          if result_sha != r.get("output_sha256"):
+              raise SystemExit("RESULT_HASH_MISMATCH")
+          print(json.dumps({"case_id": case_id, "status": r.get("status"), "input_sha256": input_sha, "output_sha256": result_sha, "canonical_engine_sha256": r.get("canonical_engine_sha256"), "patterns_sha256": r.get("patterns_sha256"), "duration_seconds": r.get("duration_seconds"), "ceb_manifest": manifest_path.name, "ceb_manifest_sha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest(), "ceb_ledgers_verified": len(ledgers)}, ensure_ascii=False, indent=2))
+          if r.get("status") not in ("COMPLETED", "COMPLETED_WITH_METADATA_GAP"):
               sys.exit(3)
           PY
       - name: Publicar recibo y salida como artefacto
