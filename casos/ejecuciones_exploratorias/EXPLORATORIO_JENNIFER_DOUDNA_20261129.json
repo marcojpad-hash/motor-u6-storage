@@ -1,0 +1,154 @@
+{
+  "case_id": "EXPLORATORIO_JENNIFER_DOUDNA_20261129",
+  "question": "¿Qué trayectoria de descubrimiento molecular, desarrollo de herramientas de edición genómica y construcción institucional caracteriza el trabajo de Jennifer Doudna al corte actual?",
+  "tipo_sujeto": "cientifica",
+  "freeze": "2026-11-29",
+  "modo_z": "vivo",
+  "z_trabajo": "2026-11-29",
+  "z90_date": "2026-11-29",
+  "z_work_kind": "CURRENT_DATE",
+  "z_work_date": "2026-11-29",
+  "random_seed": 20261135,
+  "status": "EXPLORATORIO_NO_CIEGO_NO_CALIBRACION",
+  "cuts": [
+    {
+      "id": "C1_2012",
+      "cut_id": "C1_2012",
+      "date": "2012-06-30",
+      "hecho": "Coautoriza el artículo que demuestra un sistema Cas9 programable guiado por ARN para cortar ADN en sitios definidos.",
+      "P": [
+        [
+          "curiosidad_abstracta",
+          0.82
+        ],
+        [
+          "conocimiento",
+          0.84
+        ]
+      ],
+      "A": [
+        [
+          "creatividad",
+          0.84
+        ],
+        [
+          "solucion_problemas",
+          0.8
+        ]
+      ],
+      "C": [
+        [
+          "transformacion",
+          0.82
+        ],
+        [
+          "desafio",
+          0.74
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El artículo de Science publicado en línea el 28 de junio de 2012, con Jennifer Doudna entre sus autoras, demuestra una endonucleasa Cas9 guiada por ARN programable.",
+          "source_url": "https://doi.org/10.1126/science.1225829",
+          "source_date": "2012-06-28",
+          "claim_date": "2012-06-28",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C2_2020",
+      "cut_id": "C2_2020",
+      "date": "2020-10-08",
+      "hecho": "Recibe el Nobel de Química 2020 junto con Emmanuelle Charpentier por desarrollar un método de edición del genoma basado en CRISPR/Cas9.",
+      "P": [
+        [
+          "vision",
+          0.82
+        ],
+        [
+          "ambicion",
+          0.76
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.82
+        ],
+        [
+          "creatividad",
+          0.84
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.84
+        ],
+        [
+          "transformacion",
+          0.82
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El comunicado de la Real Academia Sueca de Ciencias del 7 de octubre de 2020 anunció el Nobel de Química para Doudna y Charpentier por el desarrollo de un método de edición genómica.",
+          "source_url": "https://www.nobelprize.org/prizes/chemistry/2020/press-release/",
+          "source_date": "2020-10-07",
+          "claim_date": "2020-10-07",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C3_2026",
+      "cut_id": "C3_2026",
+      "date": "2026-11-29",
+      "hecho": "Como fundadora del IGI, participa en el inicio de una nueva etapa de expansión institucional con el proyecto del edificio IGI–Bakar Labs.",
+      "P": [
+        [
+          "vision",
+          0.82
+        ],
+        [
+          "idealismo",
+          0.76
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.82
+        ],
+        [
+          "planificacion_activa",
+          0.8
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.8
+        ],
+        [
+          "compromiso",
+          0.82
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El IGI informó el 18 de junio de 2026 que su fundadora Jennifer Doudna encabezó el inicio de obra del edificio IGI–Bakar Labs.",
+          "source_url": "https://innovativegenomics.org/news/igi-bakar-labs-building-groundbreaking/",
+          "source_date": "2026-06-18",
+          "claim_date": "2026-06-18",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    }
+  ],
+  "source_notes": "Caso exploratorio no ciego. Fuentes primarias: artículo original de Science, comunicado oficial del Nobel y comunicado institucional del IGI de junio de 2026. P/A/C es codificación interpretativa de hitos públicos, no rasgos privados ni desenlace. No contar como caso ciego ni calibración."
+}
