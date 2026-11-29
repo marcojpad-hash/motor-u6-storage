@@ -1,0 +1,154 @@
+{
+  "case_id": "EXPLORATORIO_FRANCES_ARNOLD_20261129",
+  "question": "¿Qué trayectoria de ingeniería de proteínas, evolución dirigida y liderazgo científico caracteriza el trabajo de Frances Arnold al corte actual?",
+  "tipo_sujeto": "cientifica",
+  "freeze": "2026-11-29",
+  "modo_z": "vivo",
+  "z_trabajo": "2026-11-29",
+  "z90_date": "2026-11-29",
+  "z_work_kind": "CURRENT_DATE",
+  "z_work_date": "2026-11-29",
+  "random_seed": 20261132,
+  "status": "EXPLORATORIO_NO_CIEGO_NO_CALIBRACION",
+  "cuts": [
+    {
+      "id": "C1_1993",
+      "cut_id": "C1_1993",
+      "date": "1993-07-02",
+      "hecho": "Publica con Keqin Chen un trabajo de ingeniería de subtilisina mediante mutagénesis y selección secuencial para mejorar su actividad en dimetilformamida.",
+      "P": [
+        [
+          "curiosidad_abstracta",
+          0.8
+        ],
+        [
+          "solucion_problemas",
+          0.78
+        ]
+      ],
+      "A": [
+        [
+          "creatividad",
+          0.82
+        ],
+        [
+          "conocimiento",
+          0.84
+        ]
+      ],
+      "C": [
+        [
+          "transformacion",
+          0.78
+        ],
+        [
+          "desafio",
+          0.74
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El artículo original de PNAS de Chen y Arnold, publicado el 15 de junio de 1993, describe rondas secuenciales de mutagénesis y selección de subtilisina E para catalizar en dimetilformamida.",
+          "source_url": "https://www.pnas.org/doi/10.1073/pnas.90.12.5618",
+          "source_date": "1993-06-15",
+          "claim_date": "1993-06-15",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C2_2018",
+      "cut_id": "C2_2018",
+      "date": "2018-10-04",
+      "hecho": "Recibe el Nobel de Química 2018 por el desarrollo de la evolución dirigida de enzimas.",
+      "P": [
+        [
+          "ambicion",
+          0.78
+        ],
+        [
+          "vision",
+          0.82
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.8
+        ],
+        [
+          "determinacion",
+          0.84
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.82
+        ],
+        [
+          "transformacion",
+          0.84
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "La Real Academia Sueca de Ciencias anunció el 3 de octubre de 2018 que Frances H. Arnold recibiría el Nobel de Química por la evolución dirigida de enzimas.",
+          "source_url": "https://www.nobelprize.org/prizes/chemistry/2018/press-release/",
+          "source_date": "2018-10-03",
+          "claim_date": "2018-10-03",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C3_2026",
+      "cut_id": "C3_2026",
+      "date": "2026-11-29",
+      "hecho": "Continúa como profesora Linus Pauling en Caltech y dirige el Donna and Benjamin M. Rosen Bioengineering Center.",
+      "P": [
+        [
+          "vision",
+          0.8
+        ],
+        [
+          "idealismo",
+          0.74
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.8
+        ],
+        [
+          "planificacion_activa",
+          0.78
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.82
+        ],
+        [
+          "compromiso",
+          0.76
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "La ficha vigente de Caltech la identifica como Linus Pauling Professor y directora del Rosen Bioengineering Center, con investigación en diseño y evolución de enzimas.",
+          "source_url": "https://cce.caltech.edu/faculty/frances-h-arnold",
+          "source_date": "2026-11-29",
+          "claim_date": "2026-11-29",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    }
+  ],
+  "source_notes": "Caso exploratorio no ciego. Fuentes primarias: artículo PNAS original, anuncio oficial del Nobel y perfil institucional de Caltech. Los vectores P/A/C son codificación interpretativa de hitos profesionales, no rasgos privados ni desenlace. No contar como caso ciego ni calibración."
+}
