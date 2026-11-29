@@ -1,17 +1,17 @@
-# Delegaciones Motor U6
+# Delegaciones Motor U7
 
 Tablero vivo del callback del motor. Quien delega escribe aquí. Quien recibe lee aquí.
 
-Este tablero es del Motor U6 (repo `motor-u6-storage`, rama de trabajo `alterno/cameo-pesos`). El motor es un proyecto aparte y no lleva delegaciones en el tablero de CAPCOT (`capcot-capsulas-imaginantes/ajustes_entre_modelos/DELEGACIONES.md`), que lo dice así expresamente. Las órdenes por el bus viven como issues "[BUS] indicacion - <modelo>" en `agente-cero-costo`; este tablero es el espejo legible en el repo del motor.
+Este tablero es del Motor U7 (repo `motor-u6-storage`, rama de trabajo `alterno/cameo-pesos`; `U6` permanece en el slug del repositorio y en rutas/formatos históricos). El motor es un proyecto aparte y no lleva delegaciones en el tablero de CAPCOT (`capcot-capsulas-imaginantes/ajustes_entre_modelos/DELEGACIONES.md`), que lo dice así expresamente. Las órdenes por el bus viven como issues "[BUS] indicacion - <modelo>" en `agente-cero-costo`; este tablero es el espejo legible en el repo del motor.
 
 Reglas: protocolo de ejecución y lectura en `PROTOCOLO_EJECUCION_Y_LECTURA_LLM.md`; arranque en `INICIO_SESION_CHATGPT.md`; custodia independiente; gate Z90 vigente; no tocar Engine V5 ni patterns 244; no calibrar con n=1; PRs sin fusionar sin Marco.
 
 ## Pendientes
 
-### 1. Orden permanente — corridas diarias del Motor U6 por ChatGPT
+### 1. Orden permanente — corridas diarias del Motor U7 por ChatGPT
 - DE: Pecas (por orden de Marco, dueño, 2026-11-16)
 - PARA: ChatGPT (cuenta marco.jp@live.com.mx)
-- QUÉ: ejecutar ejercicios/corridas del Motor U6, meta ~30 corridas/día de casos NUEVOS e independientes asignados por el protocolo (lotes nuevos F007+), con reporte por corrida en el repo; preparar la verificación de la cohorte C01–C20 sin abrir la custodia (la abre Pecas); además búsqueda/investigación/programación cuando se pida por la misma vía. Sin cambiar pesos, sin tocar Engine V5 ni el catálogo de 244, sin declarar calibración, con custodia independiente y gate Z90 vigente. Retoma las órdenes abiertas de la reasignación Grok→ChatGPT del 2026-11-12: #36, #37, #38, #47, #48, #49, #50, #63, #64.
+- QUÉ: ejecutar ejercicios/corridas del Motor U7, meta ~30 corridas/día de casos NUEVOS e independientes asignados por el protocolo (lotes nuevos F007+), con reporte por corrida en el repo; preparar la verificación de la cohorte C01–C20 sin abrir la custodia (la abre Pecas); además búsqueda/investigación/programación cuando se pida por la misma vía. Sin cambiar pesos, sin tocar Engine V5 ni el catálogo de 244, sin declarar calibración, con custodia independiente y gate Z90 vigente. Retoma las órdenes abiertas de la reasignación Grok→ChatGPT del 2026-11-12: #36, #37, #38, #47, #48, #49, #50, #63, #64.
 - ORDEN: issue "[BUS] indicacion - ChatGPT" en `agente-cero-costo`, #465 — https://github.com/marcojpad-hash/agente-cero-costo/issues/465
 - PARA CUÁNDO: permanente, desde 2026-11-16; acuse diario al cierre del día
 - ESTADO: PENDIENTE
@@ -234,3 +234,13 @@ Lectura de los ocho workflows presentes en alterno/cameo-pesos. **No se disparó
 - No se ejecutaron casos nuevos, no se incrementó muestra, no se abrió custodia/destinos y no se modificaron motores canónicos, catálogo 244, pesos, FREEZE ni main.
 
 - Commits verificados: runtime 0bebbd74; tests df1846d; workflow corregido d022b943 (el commit previo 02a4e5b produjo un run sin jobs y no se cuenta como validación). Bitácora 318f7a6e; tablero 078e883.
+## Estado operativo U7 — 2026-11-29
+
+- Autoridad de rama: `docs/CONTRATOS_OPERATIVOS_V7.md` en `alterno/cameo-pesos`. `CONTRATO_OPERATIVO_RAMA_VIGENTE.md` es el puntero archivado. `motor/CANDADO_OPERATIVO_V7.json` se conserva sin cambios como snapshot de `alterno/version-unificada-7`; no es el contrato ni el verificador runtime vigente.
+- Salida primaria H verificada: `hipotesis_trayectoria_abierta.hipotesis`, cardinalidad variable, alimentada por `rank_fusion` con soporte vectorial multiescala e inercia geométrica. H1/H2 son aliases históricos, no hipótesis exclusivas. `apuesta_multiescenario` se forma después del set y no es probabilidad.
+- `confianza_apuesta_u7` es observador posterior B1–B6, separado del predictor. `lectura_funcional_v1` sigue siendo revisión funcional posterior y exige evaluador independiente.
+- Lote 29-nov: ocho case_id exploratorios únicos, 4–7 H abiertas por caso; una repetición corregida no aumenta n. No son F007 independientes. F007 independiente permanece en 0 porque no hay cohorte de desenlaces sellados entregada por custodio.
+- Se corrigió el empaquetado del workflow U7 para preservar y verificar `CEB_LEDGER_MANIFIESTO`, ledger, recibo, entrada y RESULT por SHA-256. Se amplió la prueba end-to-end para verificar vectorización/inercia, set abierto, apuesta multiescenario y artefacto.
+- CI ampliado para ejecutar las pruebas del constructor abierto, observador, alineación vectorial y cableado end-to-end. Corrida de contrato posterior a la ampliación: `46305702268`, pendiente al momento de esta actualización; la corrida previa `46305662201` terminó SUCCESS.
+- Los ocho artefactos históricos del lote no contienen el manifiesto CEB separado; no se retrodeclaran completos. El nuevo workflow lo exige para futuras corridas.
+- Commits de esta actualización: `b60d515` (manifiesto CEB), `852c3ce` (prueba end-to-end), `755f8db` (contrato U7), `f5d229f` (registro de corridas), `3ce66ee` (CI).
