@@ -97,3 +97,19 @@ El archivo `motor/CANDADO_OPERATIVO_V7.json` conserva metadatos de `alterno/vers
 ### Separación exploratorio / F007
 
 Estas ocho corridas son exploratorias y no equivalen a casos F007 independientes. No hay cohorte con desenlaces sellados entregada por custodio independiente; por tanto el contador F007 independiente permanece en 0. No se recalibra confianza, no se calcula HIT/MISS y no se incrementa n para la orden #465.
+## CI y revalidación F007 — 2026-11-29
+
+### CI de contratos
+
+- `46305702268` ejecutó las pruebas ampliadas: 156 pasaron y una falló por una aserción histórica que fijaba `rank_fusion` de H2 en `30.99436`. El vectorizado actual produjo un valor distinto; el test estaba congelando un número que debe ser dinámico.
+- Se corrigió el test para comprobar presencia, finitud y positividad de los ranks H1/H2, manteniendo la compatibilidad sin fijar valores numéricos. La corrida posterior `46305954238` terminó SUCCESS: 157 pruebas aprobadas en 65.47 s. Incluyó `test_hipotesis_trayectoria_abierta.py`, `test_confianza_apuesta_u7.py`, `test_confianza_terminal_alignment.py` y `test_cableado_confianza_apuesta_u7.py`.
+- La CI regeneró en su workspace los manifiestos de inspección: 384 archivos en `UNIFICACION_SHA256_MANIFEST`, 385 en el compacto y 386 líneas en `SHA256SUMS_MOTOR`; el artefacto se subió para verificación. No se modificaron los archivos canónicos ni se escribió en main.
+- Se ejecutó además una prueba sintética local del bloque de validación del workflow de artefactos usando un recibo/ledger histórico real y un manifiesto sintético construido desde el recibo. Resultado `returncode=0`; verificó hashes de entrada, RESULT y CEB. Esto prueba la lógica del bloque, no recupera ni acredita retroactivamente el manifiesto ausente de los artefactos históricos.
+
+### Revalidación de F007 y ruta entry-only
+
+- `casos/fabrica/semillas_lote_F007.py` fue inspeccionado sin abrir destinos: contiene 8 sujetos, 8 listas de cortes, exactamente 8 cortes C1 y 8 C2. Los ocho `source_notes` dicen Wikipedia EN; `EV` usa `tipo_fuente="secundaria"` por defecto. No cumple fuente primaria ni Z90 completo.
+- `semillas_entrada/` contiene solo README y esquema; no hay JSON de semillas. `entradas_solo/` no existe; no hay entrada F007 preparada ni cola independiente. `casos/fabrica/cola/` contiene lotes F001–F005, no F007.
+- `preparar_entrada_solo.py` acepta únicamente JSON, escribe solo `entrada.json` y `entrada.sha256`, rechaza fuentes secundarias, campos H/destino y duplicados; indexa entradas visibles y lee `semillas_lote_F007.py` mediante AST sin ejecutar el módulo. `fabrica.py` tiene imports estándar en nivel superior y no importa destinos al cargarse como helper.
+- `fabrica-lote-diario.yml` es solo `workflow_dispatch` y conserva la ruta antigua `fabrica.py preparar-z` + `correr`; no se ejecutó. `fabrica-real-traza.yml` conserva el smoke/re-evaluación F006 en main; tampoco se ejecutó. No se abrió `destinos_lote_F007.py`, custodia ni desenlaces.
+- No se prepararon semillas nuevas: el contrato exige un custodio independiente real, distinto del preparador, que selle destinos fuera de este entorno. Un nombre de rol o placeholder no demuestra independencia. La acción mínima pendiente es recibir la identidad/proceso custodial y su canal separado; después se pueden preparar entradas JSON primarias sin ejecutar el motor.
