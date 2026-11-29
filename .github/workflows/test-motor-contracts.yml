@@ -33,6 +33,16 @@ on:
       - "motor/PROTOCOLO_BIOGRAFICO_Z90.md"
       - "motor/CONTRATO_ENTRADA_LLM.txt"
       - "motor/motor/MOTOR_V15_3_UNICO_20260927.py"
+      - "docs/CONTRATOS_OPERATIVOS_V7.md"
+      - "motor/CONTRATO_HIPOTESIS_ABIERTAS_GEOMETRIA_TRABAJO_20261020.md"
+      - "motor/motor/hipotesis_trayectoria_abierta_v1.py"
+      - "motor/motor/estabilidad_vectorial_h.py"
+      - "motor/u7/confianza_apuesta_u7.py"
+      - "motor/tests/test_hipotesis_trayectoria_abierta.py"
+      - "motor/tests/test_confianza_apuesta_u7.py"
+      - "motor/tests/test_confianza_terminal_alignment.py"
+      - "motor/tests/test_cableado_confianza_apuesta_u7.py"
+      - ".github/workflows/ejecutar-caso-exploratorio-u7.yml"
       - "motor/motor/sidecar_caldero_busqueda_arquetipos.py"
       - "motor/motor/filtro_tokens_arquetipos_v2.py"
       - "motor/capa_llm/filtro_entrada_dirigida_017.py"
@@ -83,6 +93,16 @@ on:
       - "motor/PROTOCOLO_BIOGRAFICO_Z90.md"
       - "motor/CONTRATO_ENTRADA_LLM.txt"
       - "motor/motor/MOTOR_V15_3_UNICO_20260927.py"
+      - "docs/CONTRATOS_OPERATIVOS_V7.md"
+      - "motor/CONTRATO_HIPOTESIS_ABIERTAS_GEOMETRIA_TRABAJO_20261020.md"
+      - "motor/motor/hipotesis_trayectoria_abierta_v1.py"
+      - "motor/motor/estabilidad_vectorial_h.py"
+      - "motor/u7/confianza_apuesta_u7.py"
+      - "motor/tests/test_hipotesis_trayectoria_abierta.py"
+      - "motor/tests/test_confianza_apuesta_u7.py"
+      - "motor/tests/test_confianza_terminal_alignment.py"
+      - "motor/tests/test_cableado_confianza_apuesta_u7.py"
+      - ".github/workflows/ejecutar-caso-exploratorio-u7.yml"
       - "motor/motor/sidecar_caldero_busqueda_arquetipos.py"
       - "motor/motor/filtro_tokens_arquetipos_v2.py"
       - "motor/capa_llm/filtro_entrada_dirigida_017.py"
@@ -123,6 +143,10 @@ jobs:
             motor/tests/test_ceb_closed_audit_hook.py \
             motor/tests/test_matriz_mortalidad_z90_v0_2.py \
             motor/tests/test_normalizar_mortalidad_preparacion.py \
+            motor/tests/test_hipotesis_trayectoria_abierta.py \
+            motor/tests/test_confianza_apuesta_u7.py \
+            motor/tests/test_confianza_terminal_alignment.py \
+            motor/tests/test_cableado_confianza_apuesta_u7.py \
             motor/tests/test_cableado_017.py \
             motor/tests/test_filtro_tokens_arquetipos_v2.py \
             tests/test_caldero_corte_temporal.py \
