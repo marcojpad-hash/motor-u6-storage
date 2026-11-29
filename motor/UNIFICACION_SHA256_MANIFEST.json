@@ -91,6 +91,16 @@
       "sha256": "8fbb8da6a86c099db4a474d774cb0582fb086274fa607a9b7d59343ea34de2d8"
     },
     {
+      "path": "LECTURA_FUNCIONAL_CONTRATO_TEMPLATE.json",
+      "bytes": 1301,
+      "sha256": "a5451e15ea6ae9638b676a8026c4d4ce4dec9683309cce3ba1ec96c5074b85c9"
+    },
+    {
+      "path": "LECTURA_FUNCIONAL_REVIEW_V1.schema.json",
+      "bytes": 2882,
+      "sha256": "fd33b3a91308001ae946855aaa3d850ea13edcba5aeae7b54bb06236f037521a"
+    },
+    {
       "path": "LEEME_MOTOR.md",
       "bytes": 2945,
       "sha256": "c1e8ef0ee7311ed3b31357fe130d0235c206790079d71933d64276e2ffac960b"
@@ -456,6 +466,11 @@
       "sha256": "77ef05e16e4d607fa27403d60262d509978888a099ee9e953fe2b4398c95d42e"
     },
     {
+      "path": "lectura_funcional_v1.py",
+      "bytes": 20169,
+      "sha256": "c39d1dced9b1e4e4df18190e355723529d35850c65f1f5e24d961564cd54c818"
+    },
+    {
       "path": "logger_u6.py",
       "bytes": 4654,
       "sha256": "fa824b15206aca6990fd8262ed4ee39fab26a43e22cabe78601d4b786353a32c"
@@ -642,8 +657,8 @@
     },
     {
       "path": "motor/ceb_runtime_v0_6_flow.py",
-      "bytes": 30038,
-      "sha256": "f8a7f6e97468fea6c805f72cb09dc64e9747e1d9ddbd03df13f181b270e341df"
+      "bytes": 31468,
+      "sha256": "25935b543556ccf4f309a92b9fdea6111b7c85e4850d74b377998bad33e81e7a"
     },
     {
       "path": "motor/coactivacion_escalas.py",
@@ -1577,8 +1592,8 @@
     },
     {
       "path": "tests/test_ceb_closed_audit_hook.py",
-      "bytes": 2340,
-      "sha256": "5c09bf32c70c8ee13d27eefb7e20d0f47c823cde8ebf71bed7cc3e1bdab16afd"
+      "bytes": 4697,
+      "sha256": "bb76b5badd157fff2b3ee987514c76e3d6a5fcc17c9d3ca1317cfa10e3684159"
     },
     {
       "path": "tests/test_cierre_020.py",
@@ -1659,6 +1674,11 @@
       "path": "tests/test_import_wpp_life_table.py",
       "bytes": 1675,
       "sha256": "b0267369dcf69cafe28af2590456cba4a9d967b678fc63230772317266b1a6f0"
+    },
+    {
+      "path": "tests/test_lectura_funcional_v1.py",
+      "bytes": 9022,
+      "sha256": "5a4a278164d8ad4f8b5a74141ac3b3bf8e9a81b980a783c0bfdb6cc8610c3547"
     },
     {
       "path": "tests/test_marcador_limite_geometrico_v0_1.py",
@@ -1871,7 +1891,7 @@
       "sha256": "32eb6bcef966a1ab7573cb14cd22bce4807202506bea9c493222e140045e6c71"
     }
   ],
-  "files_count": 374,
+  "files_count": 378,
   "hash_algorithm": "SHA-256",
   "schema": "UNIFICACION_SHA256_MANIFEST_V1",
   "excluidos_estado_mutable": [
