@@ -1,0 +1,154 @@
+{
+  "case_id": "EXPLORATORIO_GEOFFREY_HINTON_20261129",
+  "question": "¿Qué trayectoria de investigación en redes neuronales, aprendizaje profundo y reconocimiento científico caracteriza el trabajo de Geoffrey Hinton al último corte?",
+  "tipo_sujeto": "cientifico",
+  "freeze": "2026-11-29",
+  "modo_z": "vivo",
+  "z_trabajo": "2026-11-29",
+  "z90_date": "2026-11-29",
+  "z_work_kind": "CURRENT_DATE",
+  "z_work_date": "2026-11-29",
+  "random_seed": 20261133,
+  "status": "EXPLORATORIO_NO_CIEGO_NO_CALIBRACION",
+  "cuts": [
+    {
+      "id": "C1_1986",
+      "cut_id": "C1_1986",
+      "date": "1986-10-10",
+      "hecho": "Publica con David Rumelhart y Ronald Williams el trabajo sobre aprendizaje de representaciones mediante retropropagación del error.",
+      "P": [
+        [
+          "curiosidad_abstracta",
+          0.82
+        ],
+        [
+          "conocimiento",
+          0.84
+        ]
+      ],
+      "A": [
+        [
+          "creatividad",
+          0.82
+        ],
+        [
+          "solucion_problemas",
+          0.8
+        ]
+      ],
+      "C": [
+        [
+          "transformacion",
+          0.78
+        ],
+        [
+          "desafio",
+          0.74
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "Nature publicó el 9 de octubre de 1986 el artículo de Rumelhart, Hinton y Williams sobre aprendizaje por retropropagación.",
+          "source_url": "https://www.nature.com/articles/323533a0",
+          "source_date": "1986-10-09",
+          "claim_date": "1986-10-09",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C2_2012",
+      "cut_id": "C2_2012",
+      "date": "2012-12-04",
+      "hecho": "Coautoriza el trabajo de AlexNet, una red convolucional profunda que obtiene resultados destacados en la competencia ImageNet.",
+      "P": [
+        [
+          "vision",
+          0.82
+        ],
+        [
+          "ambicion",
+          0.76
+        ]
+      ],
+      "A": [
+        [
+          "creatividad",
+          0.84
+        ],
+        [
+          "conocimiento",
+          0.82
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.78
+        ],
+        [
+          "transformacion",
+          0.84
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El artículo de NeurIPS 2012 identifica a Alex Krizhevsky, Ilya Sutskever y Geoffrey Hinton como autores y documenta los resultados del modelo convolucional en ImageNet.",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf",
+          "source_date": "2012-12-03",
+          "claim_date": "2012-12-03",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C3_2024",
+      "cut_id": "C3_2024",
+      "date": "2024-10-09",
+      "hecho": "Recibe el Nobel de Física 2024 junto con John Hopfield por descubrimientos e invenciones fundamentales que permiten el aprendizaje automático con redes neuronales artificiales.",
+      "P": [
+        [
+          "vision",
+          0.8
+        ],
+        [
+          "determinacion",
+          0.78
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.8
+        ],
+        [
+          "creatividad",
+          0.82
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.84
+        ],
+        [
+          "transformacion",
+          0.82
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "La Real Academia Sueca de Ciencias anunció el 8 de octubre de 2024 el Nobel de Física para John Hopfield y Geoffrey Hinton por contribuciones fundamentales a redes neuronales artificiales.",
+          "source_url": "https://www.nobelprize.org/prizes/physics/2024/press-release/",
+          "source_date": "2024-10-08",
+          "claim_date": "2024-10-08",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    }
+  ],
+  "source_notes": "Caso exploratorio no ciego. Fuentes primarias: artículo original de Nature, artículo original de NeurIPS y anuncio oficial del Nobel. P/A/C es codificación interpretativa de hitos de investigación, no rasgos privados ni desenlace. No contar como caso ciego ni calibración."
+}
