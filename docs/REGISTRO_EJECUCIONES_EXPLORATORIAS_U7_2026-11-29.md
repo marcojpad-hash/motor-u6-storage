@@ -57,3 +57,43 @@ Hash de patrones observado en los ocho recibos nuevos: `d827dcc3882634ec2d21b3a4
 - Desenlaces sellados o custodia abierta: **ninguno**.
 - Calibración de U7: **NO CALIBRADA**.
 - No se calcularon HIT/MISS, top-1/top-3 ni tasa de acierto. Los resultados H1/H2 son salidas de clasificación del motor y la confianza U7 no es probabilidad.
+
+## Auditoría de cableado U7 — 2026-11-29
+
+### Aclaración de arquitectura
+
+La salida primaria de H no es H1/H2. El runtime activo `MOTOR_V15_3_UNICO_20260927.py` invoca `hipotesis_trayectoria_abierta_v1.py`; el registro del componente declara `feeds_predictor=true`, `feeds_H=true` y `can_decide_H=true`. `H_contract.primary` apunta a `hipotesis_trayectoria_abierta.hipotesis`, con `cardinalidad_fija=false`. H1/H2 se conservan como aliases históricos y no limitan el conjunto.
+
+`rank_fusion` recibe características de trayectoria vectorizada micro/meso/macro, aceleración y convergencia multiescala, junto con `geometric_inertia_alignment` y `geometric_direction_change`. El constructor forma el conjunto abierto antes de que `apuesta_multiescenario` agrupe continuaciones compartidas. Los escenarios llevan `es_probabilidad=false`; la calibración permanece `NO_CALIBRADA_SIN_DESENLACES_POSTERIORES_SELLADOS`.
+
+`confianza_apuesta_u7` es un observador posterior B1–B6, separado del predictor primario. Que ese observador no esté calibrado no significa que el constructor abierto de H esté desconectado. `lectura_funcional_v1` sigue siendo una compuerta de revisión posterior que requiere evaluación independiente.
+
+### Verificación de las ocho corridas únicas del lote
+
+| Run | Hipótesis abiertas | Escenarios |
+|---:|---:|---:|
+| 46283364587 | 4 | 2 |
+| 46283476961 | 6 | 2 |
+| 46284226983 | 4 | 2 |
+| 46283666140 | 7 | 2 |
+| 46283739249 | 5 | 1 |
+| 46283835092 | 5 | 2 |
+| 46283932945 | 6 | 2 |
+| 46284033069 | 5 | 2 |
+
+Resumen: 8 case_id únicos; cardinalidad abierta de 4–7 (media 5.25); siete corridas agruparon dos escenarios y una agrupó uno. La primera ejecución fallida/corregida y la repetición de Lisa Su no se cuentan como casos nuevos.
+
+En los ocho artefactos finales se comprobó: `canonical_engine_and_patterns_hash_check=MATCH`, `unification_manifest_check=MATCH`, Gate Z90 completada, hashes de `entrada.json` y `RESULT` iguales a los del recibo, y hash/número de líneas del CEB iguales a lo declarado en el recibo. No se encontró un archivo `*_CEB_LEDGER_MANIFIESTO.json` dentro de los artefactos descargados: el recibo sí referencia el manifiesto en el workspace, pero el workflow anterior no lo copiaba al artefacto. Por ello esos ocho paquetes no acreditan preservación del manifiesto CEB separado.
+
+### Corrección de evidencia y mejora aplicada
+
+- Se actualizó `.github/workflows/ejecutar-caso-exploratorio-u7.yml` para copiar el manifiesto CEB y comprobar manifiesto, ledger, recibo, entrada y resultado por SHA-256 y conteo de líneas.
+- Se amplió `motor/tests/test_cableado_confianza_apuesta_u7.py` para verificar salida primaria abierta, cardinalidad variable, evidencia vectorial/inercial, apuesta multiescenario no probabilística y preservación del manifiesto.
+- Se amplió `.github/workflows/test-motor-contracts.yml` para ejecutar los tests de hipótesis abiertas, observador, alineación vectorial y cableado end-to-end. CI de verificación posterior: pendiente de resultado en este registro.
+- Se amplió `docs/CONTRATOS_OPERATIVOS_V7.md` con el contrato explícito de salida primaria H y la separación entre predictor, apuesta y observador.
+
+El archivo `motor/CANDADO_OPERATIVO_V7.json` conserva metadatos de `alterno/version-unificada-7`; no se modificó. No es invocado por `correr_estandar.py`, `MOTOR_V15_3_UNICO_20260927.py` ni el workflow U7. La autoridad vigente es `docs/CONTRATOS_OPERATIVOS_V7.md`; el manifiesto runtime de la rama activa sí reporta MATCH.
+
+### Separación exploratorio / F007
+
+Estas ocho corridas son exploratorias y no equivalen a casos F007 independientes. No hay cohorte con desenlaces sellados entregada por custodio independiente; por tanto el contador F007 independiente permanece en 0. No se recalibra confianza, no se calcula HIT/MISS y no se incrementa n para la orden #465.
