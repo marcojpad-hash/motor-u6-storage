@@ -1,9 +1,13 @@
-"""Cableado del U7 (confianza de la apuesta) en el runner estándar (V7).
+"""Regresión de cableado del motor U7 en el runner estándar (V7).
 
-El U7 existía pero nadie lo ejecutaba: ningún archivo de motor/*.py lo llamaba.
-La prueba que importa es la corrida completa: si el U7 no se ejecuta por
-correr_estandar.main(), el RESULT no trae el puntaje y el recibo no trae la
-etapa — y este test falla. No basta con probarlo en aislamiento.
+La salida primaria de H es el conjunto abierto de hipótesis, construido desde
+candidatos vectorizados y evidencia geométrica multiescala. H1/H2 son aliases
+históricos, no una restricción de cardinalidad. La apuesta agrupa trayectorias
+después de formar el set y no representa probabilidades calibradas.
+
+El sidecar confianza_apuesta_u7 es un observador posterior independiente del
+predictor. Esta prueba verifica ambos caminos en una corrida completa y el
+contrato de evidencia del workflow.
 """
 import importlib.util
 import json
@@ -123,3 +127,47 @@ def test_corrida_ejecuta_u7_y_registra_puntaje_en_resultado_y_recibo():
                  for h in si["conjunto_hipotesis_abiertas"]["hipotesis"]}
         assert ranks["H_001"] == 32.986716
         assert ranks["H_002"] == 30.99436
+
+        # La salida primaria de H es el set abierto; H1/H2 solo conservan compatibilidad.
+        h_contract = resultado["H_contract"]
+        h_open = resultado["hipotesis_trayectoria_abierta"]
+        assert h_contract["primary"] == "hipotesis_trayectoria_abierta.hipotesis"
+        assert h_contract["cardinalidad_fija"] is False
+        assert h_contract["apuesta_se_genera_despues_del_set"] is True
+        assert "no limitan cardinalidad" in h_contract["H1_H2"]
+        assert h_contract["n_hipotesis"] == len(h_open["hipotesis"])
+        assert si["conjunto_hipotesis_abiertas"]["cardinalidad_fija"] is False
+        assert "no limitan el conjunto" in si["conjunto_hipotesis_abiertas"]["compatibilidad_H1_H2"]
+
+        # La evidencia vectorial de H conserva micro/meso/macro e inercia geométrica.
+        vector_keys = {
+            "geometric_inertia_alignment",
+            "trajectory_micro_support",
+            "trajectory_meso_support",
+            "trajectory_macro_support",
+            "trajectory_acceleration_support",
+            "trajectory_multiscale_convergence",
+        }
+        assert any(
+            vector_keys.issubset(set(h.get("evidencia_vectorial", {})))
+            for h in h_open["hipotesis"]
+        )
+
+        apuesta = h_open["apuesta"]
+        multi = si["apuesta_multiescenario"]
+        assert apuesta["estado"] == "APUESTA_MULTIESCENARIO_SELLABLE"
+        assert multi["regla"].startswith("primero se forma el set abierto de hipótesis")
+        assert multi["no_es_forzoso_que_el_desenlace_coincida_con_una_hipotesis_individual"] is True
+        assert all(escenario["es_probabilidad"] is False for escenario in multi["escenarios"])
+        assert multi["calibracion"] == "NO_CALIBRADA_SIN_DESENLACES_POSTERIORES_SELLADOS"
+
+
+def test_workflow_preserva_manifiesto_ceb_y_hashes_por_corrida():
+    workflow = MOTOR.parent / ".github" / "workflows" / "ejecutar-caso-exploratorio-u7.yml"
+    src = workflow.read_text(encoding="utf-8")
+    assert "RESULT_${CASE_ID}_CEB_LEDGER_MANIFIESTO.json" in src
+    assert "CEB_LEDGER_MANIFEST_MISSING" in src
+    assert "CEB_LEDGER_MANIFEST_HASH_MISMATCH" in src
+    assert "CEB_LEDGER_RECEIPT_HASH_MISMATCH" in src
+    assert "INPUT_HASH_MISMATCH" in src
+    assert "RESULT_HASH_MISMATCH" in src
