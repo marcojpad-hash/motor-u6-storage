@@ -1,0 +1,154 @@
+{
+  "case_id": "EXPLORATORIO_TIM_BERNERS_LEE_20261129",
+  "question": "¿Qué trayectoria tecnológica y de estandarización caracteriza el trabajo público de Tim Berners-Lee al corte actual?",
+  "tipo_sujeto": "tecnologo",
+  "freeze": "2026-11-29",
+  "modo_z": "vivo",
+  "z_trabajo": "2026-11-29",
+  "z90_date": "2026-11-29",
+  "z_work_kind": "CURRENT_DATE",
+  "z_work_date": "2026-11-29",
+  "random_seed": 20261129,
+  "status": "EXPLORATORIO_NO_CIEGO_NO_CALIBRACION",
+  "cuts": [
+    {
+      "id": "C1_1989",
+      "cut_id": "C1_1989",
+      "date": "1989-03-01",
+      "hecho": "Presenta en CERN una propuesta de sistema de hipertexto distribuido para gestionar y enlazar información de experimentos y aceleradores.",
+      "P": [
+        [
+          "curiosidad_abstracta",
+          0.82
+        ],
+        [
+          "vision",
+          0.8
+        ]
+      ],
+      "A": [
+        [
+          "creatividad",
+          0.84
+        ],
+        [
+          "solucion_problemas",
+          0.78
+        ]
+      ],
+      "C": [
+        [
+          "transformacion",
+          0.76
+        ],
+        [
+          "desafio",
+          0.72
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "La propuesta original de marzo de 1989 plantea un sistema de hipertexto distribuido para enlazar información compleja en CERN.",
+          "source_url": "https://www.w3.org/History/1989/proposal.html",
+          "source_date": "1989-03",
+          "claim_date": "1989-03",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C2_1994",
+      "cut_id": "C2_1994",
+      "date": "1994-10-01",
+      "hecho": "Funda el World Wide Web Consortium en el MIT, en colaboración con CERN y con apoyo de DARPA y la Comisión Europea, para coordinar estándares web.",
+      "P": [
+        [
+          "vision",
+          0.82
+        ],
+        [
+          "autonomia",
+          0.78
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.8
+        ],
+        [
+          "organizacion",
+          0.82
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.7
+        ],
+        [
+          "transformacion",
+          0.84
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "La historia institucional del W3C registra su fundación en octubre de 1994 en MIT/LCS, en colaboración con CERN y con apoyo de DARPA y la Comisión Europea.",
+          "source_url": "https://www.w3.org/about/history/",
+          "source_date": "1994-10",
+          "claim_date": "1994-10",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C3_2026",
+      "cut_id": "C3_2026",
+      "date": "2026-11-29",
+      "hecho": "Continúa vinculado al desarrollo de estándares web y figura como cofundador y CTO de Inrupt, que promueve la plataforma abierta Solid.",
+      "P": [
+        [
+          "idealismo",
+          0.78
+        ],
+        [
+          "autonomia",
+          0.82
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.8
+        ],
+        [
+          "planificacion_activa",
+          0.76
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.72
+        ],
+        [
+          "transformacion",
+          0.8
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "La biografía institucional del W3C lo identifica como cofundador y CTO de Inrupt y describe el proyecto Solid.",
+          "source_url": "https://www.w3.org/People/Berners-Lee/Overview.html",
+          "source_date": "2026-11-29",
+          "claim_date": "2026-11-29",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    }
+  ],
+  "source_notes": "Caso exploratorio no ciego. Fuentes primarias: propuesta original de Tim Berners-Lee alojada por W3C, historia institucional del W3C y biografía institucional vigente. Los vectores P/A/C son codificación interpretativa del expediente, no hechos objetivos ni desenlace. No contiene destino sellado; no contar en calibración ni como caso ciego certificado."
+}
