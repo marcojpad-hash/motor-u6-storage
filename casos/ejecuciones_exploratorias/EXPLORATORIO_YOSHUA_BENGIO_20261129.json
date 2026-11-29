@@ -1,0 +1,154 @@
+{
+  "case_id": "EXPLORATORIO_YOSHUA_BENGIO_20261129",
+  "question": "¿Qué trayectoria de modelado estadístico del lenguaje, aprendizaje profundo y liderazgo en investigación de IA caracteriza a Yoshua Bengio al corte actual?",
+  "tipo_sujeto": "cientifico",
+  "freeze": "2026-11-29",
+  "modo_z": "vivo",
+  "z_trabajo": "2026-11-29",
+  "z90_date": "2026-11-29",
+  "z_work_kind": "CURRENT_DATE",
+  "z_work_date": "2026-11-29",
+  "random_seed": 20261134,
+  "status": "EXPLORATORIO_NO_CIEGO_NO_CALIBRACION",
+  "cuts": [
+    {
+      "id": "C1_2003",
+      "cut_id": "C1_2003",
+      "date": "2003-03-02",
+      "hecho": "Publica un modelo probabilístico neuronal del lenguaje que aprende representaciones distribuidas de palabras para generalizar a secuencias no vistas.",
+      "P": [
+        [
+          "curiosidad_abstracta",
+          0.82
+        ],
+        [
+          "conocimiento",
+          0.84
+        ]
+      ],
+      "A": [
+        [
+          "creatividad",
+          0.78
+        ],
+        [
+          "solucion_problemas",
+          0.82
+        ]
+      ],
+      "C": [
+        [
+          "transformacion",
+          0.76
+        ],
+        [
+          "desafio",
+          0.74
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El artículo de JMLR de febrero de 2003, firmado por Yoshua Bengio y coautores, propone un modelo probabilístico neuronal del lenguaje con representaciones distribuidas.",
+          "source_url": "https://jmlr.csail.mit.edu/papers/v3/bengio03a",
+          "source_date": "2003-02",
+          "claim_date": "2003-02",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C2_2019",
+      "cut_id": "C2_2019",
+      "date": "2019-03-28",
+      "hecho": "ACM lo reconoce, junto con Geoffrey Hinton y Yann LeCun, con el Turing Award 2018 por avances conceptuales y de ingeniería en redes neuronales profundas.",
+      "P": [
+        [
+          "vision",
+          0.82
+        ],
+        [
+          "ambicion",
+          0.78
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.8
+        ],
+        [
+          "determinacion",
+          0.82
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.8
+        ],
+        [
+          "transformacion",
+          0.82
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El comunicado de ACM del 27 de marzo de 2019 nombra a Bengio, Hinton y LeCun como receptores del Turing Award 2018 por avances en redes neuronales profundas.",
+          "source_url": "https://awards.acm.org/binaries/content/assets/press-releases/2019/march/turing-award-2018.pdf",
+          "source_date": "2019-03-27",
+          "claim_date": "2019-03-27",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C3_2026",
+      "cut_id": "C3_2026",
+      "date": "2026-11-29",
+      "hecho": "Continúa como miembro académico de Mila, Canada CIFAR AI Chair y profesor titular en la Université de Montréal, con investigación en causalidad, aprendizaje profundo y modelos generativos.",
+      "P": [
+        [
+          "idealismo",
+          0.78
+        ],
+        [
+          "autonomia",
+          0.76
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.82
+        ],
+        [
+          "planificacion_activa",
+          0.8
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.82
+        ],
+        [
+          "compromiso",
+          0.78
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El directorio institucional vigente de Mila lo identifica como Core Academic Member, Canada CIFAR AI Chair y Full Professor en Université de Montréal, con temas de investigación listados.",
+          "source_url": "https://mila.quebec/en/directory/yoshua-bengio",
+          "source_date": "2026-11-29",
+          "claim_date": "2026-11-29",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    }
+  ],
+  "source_notes": "Caso exploratorio no ciego. Fuentes primarias: artículo JMLR, comunicado oficial de ACM y directorio institucional de Mila. P/A/C es codificación interpretativa de hitos de investigación, no rasgos privados ni desenlace. No contar como caso ciego ni calibración."
+}
