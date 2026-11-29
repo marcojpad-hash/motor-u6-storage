@@ -1,0 +1,154 @@
+{
+  "case_id": "EXPLORATORIO_LISA_SU_20261129",
+  "question": "¿Qué trayectoria de liderazgo técnico, reorganización industrial y dirección estratégica caracteriza a Lisa Su al corte actual?",
+  "tipo_sujeto": "tecnologa",
+  "freeze": "2026-11-29",
+  "modo_z": "vivo",
+  "z_trabajo": "2026-11-29",
+  "z90_date": "2026-11-29",
+  "z_work_kind": "CURRENT_DATE",
+  "z_work_date": "2026-11-29",
+  "random_seed": 20261131,
+  "status": "EXPLORATORIO_NO_CIEGO_NO_CALIBRACION",
+  "cuts": [
+    {
+      "id": "C1_2012",
+      "cut_id": "C1_2012",
+      "date": "2012-04-01",
+      "hecho": "Se incorpora a AMD como vicepresidenta sénior y gerente general de Global Business Units, después de una carrera técnica y de gestión en IBM y Freescale.",
+      "P": [
+        [
+          "ambicion",
+          0.74
+        ],
+        [
+          "vision",
+          0.78
+        ]
+      ],
+      "A": [
+        [
+          "organizacion",
+          0.82
+        ],
+        [
+          "solucion_problemas",
+          0.78
+        ]
+      ],
+      "C": [
+        [
+          "transformacion",
+          0.76
+        ],
+        [
+          "desafio",
+          0.72
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El documento corporativo presentado ante la SEC en marzo de 2012 identifica a Lisa Su como SVP y General Manager de Global Business Units y registra su incorporación a AMD en enero de 2012.",
+          "source_url": "https://ir.amd.com/financial-information/sec-filings/content/0001193125-12-116943/d306562ddef14a.htm",
+          "source_date": "2012-03-15",
+          "claim_date": "2012-01-03",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C2_2014",
+      "cut_id": "C2_2014",
+      "date": "2014-10-31",
+      "hecho": "AMD la nombra presidenta y directora ejecutiva, tras su etapa como COO y responsable de integrar unidades de negocio y operaciones.",
+      "P": [
+        [
+          "ambicion",
+          0.8
+        ],
+        [
+          "determinacion",
+          0.82
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.84
+        ],
+        [
+          "organizacion",
+          0.8
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.76
+        ],
+        [
+          "transformacion",
+          0.82
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "AMD anunció el 8 de octubre de 2014 el nombramiento de Lisa Su como presidenta y CEO, efectivo inmediatamente.",
+          "source_url": "https://ir.amd.com/news-events/press-releases/detail/568/amd-appoints-dr-lisa-su-as-president-and-chief-executive-officer",
+          "source_date": "2014-10-08",
+          "claim_date": "2014-10-08",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C3_2026",
+      "cut_id": "C3_2026",
+      "date": "2026-11-29",
+      "hecho": "Continúa como chair y CEO de AMD; su perfil institucional registra la National Medal of Science de 2026.",
+      "P": [
+        [
+          "vision",
+          0.8
+        ],
+        [
+          "autonomia",
+          0.72
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.84
+        ],
+        [
+          "planificacion_activa",
+          0.8
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.82
+        ],
+        [
+          "transformacion",
+          0.82
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "La biografía ejecutiva oficial de AMD identifica a Su como Chair y CEO y registra que recibió la National Medal of Science en 2026.",
+          "source_url": "https://www.amd.com/en/corporate/leadership/lisa-su.html",
+          "source_date": "2026-11-29",
+          "claim_date": "2026-11-29",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    }
+  ],
+  "source_notes": "Caso exploratorio no ciego. Fuentes primarias: documento SEC de AMD, comunicado corporativo de nombramiento y perfil oficial de AMD. Los vectores P/A/C son codificación interpretativa de hitos profesionales, no evaluación de rasgos privados ni desenlace. No contar como caso ciego ni calibración."
+}
