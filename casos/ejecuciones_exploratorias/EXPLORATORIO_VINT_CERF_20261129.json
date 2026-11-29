@@ -1,0 +1,154 @@
+{
+  "case_id": "EXPLORATORIO_VINT_CERF_20261129",
+  "question": "¿Qué trayectoria de diseño de protocolos, coordinación institucional y difusión de infraestructura caracteriza el trabajo de Vinton Cerf al corte actual?",
+  "tipo_sujeto": "tecnologo",
+  "freeze": "2026-11-29",
+  "modo_z": "vivo",
+  "z_trabajo": "2026-11-29",
+  "z90_date": "2026-11-29",
+  "z_work_kind": "CURRENT_DATE",
+  "z_work_date": "2026-11-29",
+  "random_seed": 20261130,
+  "status": "EXPLORATORIO_NO_CIEGO_NO_CALIBRACION",
+  "cuts": [
+    {
+      "id": "C1_1974",
+      "cut_id": "C1_1974",
+      "date": "1975-01-02",
+      "hecho": "Coautoriza la especificación RFC 675 del Transmission Control Program, documento técnico temprano de la arquitectura TCP.",
+      "P": [
+        [
+          "curiosidad_abstracta",
+          0.8
+        ],
+        [
+          "solucion_problemas",
+          0.82
+        ]
+      ],
+      "A": [
+        [
+          "creatividad",
+          0.8
+        ],
+        [
+          "conocimiento",
+          0.84
+        ]
+      ],
+      "C": [
+        [
+          "transformacion",
+          0.78
+        ],
+        [
+          "desafio",
+          0.72
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "RFC 675, firmado por Vinton Cerf y coautores, especifica el Transmission Control Program y está fechado en diciembre de 1974.",
+          "source_url": "https://www.rfc-editor.org/rfc/rfc675.html",
+          "source_date": "1974-12",
+          "claim_date": "1974-12",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C2_2014",
+      "cut_id": "C2_2014",
+      "date": "2014-06-01",
+      "hecho": "Su trayectoria incluye el diseño de TCP/IP y el cargo de vicepresidente y Chief Internet Evangelist de Google desde 2005.",
+      "P": [
+        [
+          "vision",
+          0.82
+        ],
+        [
+          "idealismo",
+          0.74
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.8
+        ],
+        [
+          "organizacion",
+          0.78
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.76
+        ],
+        [
+          "transformacion",
+          0.82
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "La ficha institucional de ICANN, publicada el 23 de mayo de 2014, describe a Cerf como co-diseñador de TCP/IP y registra su cargo en Google desde octubre de 2005.",
+          "source_url": "https://www.icann.org/resources/pages/vinton-cerf-2014-05-23-en",
+          "source_date": "2014-05-23",
+          "claim_date": "2014-05-23",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C3_2026",
+      "cut_id": "C3_2026",
+      "date": "2026-11-29",
+      "hecho": "La Internet Society lo identifica como cofundador de la organización y mantiene su perfil profesional vinculado a la difusión y gobernanza de Internet.",
+      "P": [
+        [
+          "idealismo",
+          0.76
+        ],
+        [
+          "autonomia",
+          0.78
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.82
+        ],
+        [
+          "planificacion_activa",
+          0.74
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.8
+        ],
+        [
+          "transformacion",
+          0.78
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "La biografía institucional de Internet Society identifica a Cerf como cofundador de la organización y Chief Internet Evangelist de Google.",
+          "source_url": "https://www.internetsociety.org/author/cerf/",
+          "source_date": "2026-11-29",
+          "claim_date": "2026-11-29",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    }
+  ],
+  "source_notes": "Caso exploratorio no ciego. Fuentes primarias: RFC 675, ficha institucional de ICANN fechada en 2014 y biografía de Internet Society. P/A/C es codificación interpretativa de hechos públicos, no medición objetiva ni desenlace. No contar como caso ciego ni calibración."
+}
