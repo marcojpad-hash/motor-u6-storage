@@ -3,6 +3,36 @@
   "window_days": 7,
   "runs": [
     {
+      "run_id": 46184509783,
+      "run_attempt": 1,
+      "workflow": "Auditoría de corridas Motor U6",
+      "event": "schedule",
+      "actor": "marcojpad-hash",
+      "branch": "main",
+      "head_sha": "fe5a5c47da4342add270ea2d132e8ebe13890deb",
+      "created_at_utc": "2026-11-28T20:05:10Z",
+      "created_at_cdmx": "2026-11-28T14:05:10-06:00",
+      "started_at_utc": "2026-11-28T20:05:10Z",
+      "started_at_cdmx": "2026-11-28T14:05:10-06:00",
+      "finished_at_utc": "2026-11-28T20:06:18Z",
+      "finished_at_cdmx": "2026-11-28T14:06:18-06:00",
+      "duration_seconds": 68.0,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46184509783",
+      "jobs": [
+        {
+          "name": "auditar",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at_utc": "2026-11-28T20:05:12Z",
+          "finished_at_utc": "2026-11-28T20:06:17Z",
+          "duration_seconds": 65.0
+        }
+      ],
+      "artifacts": []
+    },
+    {
       "run_id": 46142692871,
       "run_attempt": 1,
       "workflow": "github_actions in /. - Update #1736012156",
@@ -2903,66 +2933,6 @@
           "started_at_utc": "2026-11-22T06:49:59Z",
           "finished_at_utc": "2026-11-22T06:50:46Z",
           "duration_seconds": 47.0
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 44967844378,
-      "run_attempt": 1,
-      "workflow": "Motor runner contract tests",
-      "event": "push",
-      "actor": "marcojpad-hash",
-      "branch": "alterno/cameo-pesos",
-      "head_sha": "16db5d6701dd1484b6003557a4c248d1ffc58916",
-      "created_at_utc": "2026-11-22T00:41:24Z",
-      "created_at_cdmx": "2026-11-21T18:41:24-06:00",
-      "started_at_utc": "2026-11-22T00:41:24Z",
-      "started_at_cdmx": "2026-11-21T18:41:24-06:00",
-      "finished_at_utc": "2026-11-22T00:41:40Z",
-      "finished_at_cdmx": "2026-11-21T18:41:40-06:00",
-      "duration_seconds": 16.0,
-      "status": "completed",
-      "conclusion": "success",
-      "url": "https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/44967844378",
-      "jobs": [
-        {
-          "name": "runner-contract",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at_utc": "2026-11-22T00:41:27Z",
-          "finished_at_utc": "2026-11-22T00:41:39Z",
-          "duration_seconds": 12.0
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 44965583777,
-      "run_attempt": 1,
-      "workflow": "Motor runner contract tests",
-      "event": "push",
-      "actor": "marcojpad-hash",
-      "branch": "alterno/cameo-pesos",
-      "head_sha": "9a5297ba11729d654ee3f3e54de7a85318a0c991",
-      "created_at_utc": "2026-11-22T00:13:40Z",
-      "created_at_cdmx": "2026-11-21T18:13:40-06:00",
-      "started_at_utc": "2026-11-22T00:13:40Z",
-      "started_at_cdmx": "2026-11-21T18:13:40-06:00",
-      "finished_at_utc": "2026-11-22T00:14:02Z",
-      "finished_at_cdmx": "2026-11-21T18:14:02-06:00",
-      "duration_seconds": 22.0,
-      "status": "completed",
-      "conclusion": "success",
-      "url": "https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/44965583777",
-      "jobs": [
-        {
-          "name": "runner-contract",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at_utc": "2026-11-22T00:13:43Z",
-          "finished_at_utc": "2026-11-22T00:14:02Z",
-          "duration_seconds": 19.0
         }
       ],
       "artifacts": []
