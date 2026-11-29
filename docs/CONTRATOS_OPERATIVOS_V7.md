@@ -593,3 +593,20 @@ exacta. No hay "pendiente de valoración" sin causa nombrada.
 - **Independencia:** el validador exige modelos y run_id distintos, pero la identidad real no está autenticada; el sidecar informa DECLARED_ONLY.
 - **Límite:** no es un predictor, no recalibra U7 y no resuelve C-F8. review_pending de StinkBox conserva su bloqueo documentado.
 
+
+## 12. Salida primaria de H: conjunto abierto y apuesta multiescenario
+
+La autoridad específica del conjunto abierto es `motor/CONTRATO_HIPOTESIS_ABIERTAS_GEOMETRIA_TRABAJO_20261020.md`. En el runtime U7, `motor/motor/MOTOR_V15_3_UNICO_20260927.py` invoca `hipotesis_trayectoria_abierta_v1.py`; el registro del componente declara `feeds_predictor=true`, `feeds_H=true` y `can_decide_H=true`.
+
+- La salida primaria es `H_contract.primary = hipotesis_trayectoria_abierta.hipotesis`.
+- `H_contract.cardinalidad_fija=false`: el conjunto tiene cardinalidad variable y no posee un máximo fijo.
+- `H1` y `H2` son aliases de compatibilidad histórica; no son hipótesis exclusivas ni sustituyen el conjunto abierto.
+- La construcción consume candidatos de `rank_fusion` con soporte vectorial multiescala (`trajectory_micro_support`, `trajectory_meso_support`, `trajectory_macro_support`, aceleración y convergencia) y evidencia geométrica (`geometric_inertia_alignment`, `geometric_direction_change`), además del soporte de traza geométrica.
+- `apuesta_multiescenario` se genera después de formar el conjunto abierto y agrupa continuaciones de trayectoria compartidas. `es_probabilidad=false`; no se interpreta como probabilidad ni como calibración.
+- La calibración permanece `NO_CALIBRADA_SIN_DESENLACES_POSTERIORES_SELLADOS` hasta disponer de desenlaces sellados y autorizados.
+- `confianza_apuesta_u7` es un observador posterior separado (B1–B6). No es el predictor primario de H, no reduce el conjunto a H1/H2 y no acredita calibración.
+- `lectura_funcional_v1` es una compuerta de revisión funcional posterior que exige evaluación independiente. Su ausencia de invocación automática no significa que el constructor primario de H esté desconectado.
+
+El archivo `motor/CANDADO_OPERATIVO_V7.json` se conserva sin cambios como snapshot de otra rama (`alterno/version-unificada-7`); no es la autoridad de rama vigente ni se usa como verificador runtime. La autoridad operativa actual es este contrato en `alterno/cameo-pesos`; la verificación de paquete se realiza con `UNIFICACION_SHA256_MANIFEST.json` y los checks de motor/catálogo del recibo.
+
+Las pruebas de contrato deben cubrir el constructor abierto, la evidencia vectorial/inercial, la apuesta multiescenario y el cableado end-to-end en `correr_estandar.py`.
