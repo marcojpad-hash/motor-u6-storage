@@ -1,0 +1,154 @@
+{
+  "case_id": "EXPLORATORIO_KATALIN_KARIKO_20261129",
+  "question": "¿Qué trayectoria de investigación sobre modificaciones de nucleósidos, desarrollo de ARNm terapéutico y reconocimiento científico caracteriza el trabajo de Katalin Karikó al corte actual?",
+  "tipo_sujeto": "cientifica",
+  "freeze": "2026-11-29",
+  "modo_z": "vivo",
+  "z_trabajo": "2026-11-29",
+  "z90_date": "2026-11-29",
+  "z_work_kind": "CURRENT_DATE",
+  "z_work_date": "2026-11-29",
+  "random_seed": 20261136,
+  "status": "EXPLORATORIO_NO_CIEGO_NO_CALIBRACION",
+  "cuts": [
+    {
+      "id": "C1_2005",
+      "cut_id": "C1_2005",
+      "date": "2005-09-02",
+      "hecho": "Publica con Drew Weissman y coautores un estudio que muestra que ciertas modificaciones de nucleósidos reducen la activación inmunitaria provocada por ARN.",
+      "P": [
+        [
+          "curiosidad_abstracta",
+          0.82
+        ],
+        [
+          "conocimiento",
+          0.84
+        ]
+      ],
+      "A": [
+        [
+          "creatividad",
+          0.8
+        ],
+        [
+          "solucion_problemas",
+          0.82
+        ]
+      ],
+      "C": [
+        [
+          "desafio",
+          0.78
+        ],
+        [
+          "transformacion",
+          0.8
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El artículo original de Immunity de agosto de 2005, firmado por Katalin Karikó y coautores, reporta que modificaciones de nucleósidos suprimen el reconocimiento del ARN por receptores Toll-like.",
+          "source_url": "https://www.sciencedirect.com/science/article/pii/S1074761305002116",
+          "source_date": "2005-08",
+          "claim_date": "2005-08",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C2_2023",
+      "cut_id": "C2_2023",
+      "date": "2023-10-03",
+      "hecho": "Recibe el Nobel de Fisiología o Medicina 2023 junto con Drew Weissman por descubrimientos sobre modificaciones de bases de nucleósidos que permitieron vacunas eficaces de ARNm contra COVID-19.",
+      "P": [
+        [
+          "vision",
+          0.82
+        ],
+        [
+          "determinacion",
+          0.8
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.8
+        ],
+        [
+          "organizacion",
+          0.74
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.84
+        ],
+        [
+          "transformacion",
+          0.82
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El comunicado Nobel del 2 de octubre de 2023 otorgó el premio de Fisiología o Medicina a Karikó y Weissman por descubrimientos sobre modificaciones de nucleósidos que habilitaron vacunas eficaces de ARNm.",
+          "source_url": "https://www.nobelprize.org/prizes/medicine/2023/press-release/",
+          "source_date": "2023-10-02",
+          "claim_date": "2023-10-02",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    },
+    {
+      "id": "C3_2026",
+      "cut_id": "C3_2026",
+      "date": "2026-11-29",
+      "hecho": "Continúa como profesora adjunta de neurocirugía en Penn Medicine; su perfil institucional vincula su trabajo con la tecnología de ARNm y las vacunas.",
+      "P": [
+        [
+          "idealismo",
+          0.78
+        ],
+        [
+          "autonomia",
+          0.76
+        ]
+      ],
+      "A": [
+        [
+          "liderazgo",
+          0.8
+        ],
+        [
+          "planificacion_activa",
+          0.76
+        ]
+      ],
+      "C": [
+        [
+          "reconocimiento",
+          0.82
+        ],
+        [
+          "compromiso",
+          0.78
+        ]
+      ],
+      "evidencia": [
+        {
+          "afirmacion": "El perfil de Penn Medicine la identifica como Adjunct Professor of Neurosurgery y resume sus contribuciones a la tecnología de ARNm.",
+          "source_url": "https://www.pennmedicine.org/providers/katalin-kariko",
+          "source_date": "2026-11-29",
+          "claim_date": "2026-11-29",
+          "tipo_fuente": "primaria",
+          "conocido_en_Z": "sí"
+        }
+      ]
+    }
+  ],
+  "source_notes": "Caso exploratorio no ciego. Fuentes primarias: artículo original de Immunity, comunicado oficial del Nobel y perfil institucional de Penn Medicine. P/A/C es codificación interpretativa de hitos de investigación, no rasgos privados ni desenlace. No contar como caso ciego ni calibración."
+}
