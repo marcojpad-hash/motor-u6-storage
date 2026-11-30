@@ -172,3 +172,9 @@ El dossier de Victor Hugo se conserva como investigación retirada, con el motiv
 
 ### Lista vigente de mis 15 tras retirar Florence y Victor Hugo
 George Orwell; Virginia Woolf; James Joyce; Beatrix Potter; Thomas Hardy; Alfred Nobel; Pyotr Ilyich Tchaikovsky; Frédéric Chopin; Ada Lovelace; Charles Babbage; Robert Louis Stevenson; Emily Dickinson; Johannes Brahms; Harriet Beecher Stowe; **Benjamin Franklin**.
+
+
+### Aclaración crítica de fecha documental — Benjamin Franklin
+El facsímil de la entrada Old South Church se localizó en Paul Leicester Ford, *The Many-Sided Franklin* (1899), p. 131. La imagen reproducida muestra “Jan. 6” y “Benjamin, of Josiah & Abiah Franklin”, y su crédito indica que procede de los registros de Old South Church. **1899 es la fecha de la reproducción, no la fecha del registro original.** El original subyacente se atribuye al registro de bautismos de 1705/06 Old Style; el microfilm RG0028 aún no se ha inspeccionado directamente.
+
+Por eso, aunque la pieza primaria original podría coincidir con el nacimiento (6-ene-1705/06 OS = 17-ene-1706 Gregorian), la admisión al primer corte queda **PENDIENTE**: no se usará la fecha de publicación del facsímil como si fuera 1706 ni se asumirá sin revisar el contrato que `source_date` pueda tomar la fecha del documento original cuando el URL consultado es una reproducción de 1899. El dossier se actualizó con esta distinción y no se declara listo.
