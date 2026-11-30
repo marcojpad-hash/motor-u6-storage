@@ -32,3 +32,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - **Límite:** ninguno de esos instrumentos equivale a acta vital. No se obtuvo el registro de nacimiento ni el registro/certificado de defunción de 1885; tampoco se seleccionaron cartas/órdenes concretas con signatura y fecha para cada corte.
 
 **Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- LOC finding aid describe correspondencia, letterbooks, mensajes y registros militares/legales: https://findingaids.loc.gov/repositories/19/resources/3261. Cronología LOC fecha nacimiento 27-abr-1822: https://www.loc.gov/collections/ulysses-s-grant-papers/articles-and-essays/timeline/. NARA cataloga el proyecto de papeles: https://www.archives.gov/nhprc/projects/catalog/ulysses-grant.
+- **Falta:** actas vitales y cartas/órdenes con signatura y fecha concretas por corte; instrumentos de descripción no son actas.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Las pistas de archivo o fuentes parciales no sustituyen actas vitales ni evidencia individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y justificación de tokens/pesos.
