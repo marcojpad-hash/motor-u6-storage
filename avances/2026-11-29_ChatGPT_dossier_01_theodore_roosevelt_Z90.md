@@ -24,3 +24,11 @@ No coincide con F001–F005 ni con F007; tampoco con Elizabeth II/Michelangelo. 
 - Obtener confirmación del custodio contra el índice privado C01–C20. No se abrió custodia ni desenlace.
 
 **No contiene H1/H2, destino, semilla ni entrada operativa.**
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- **Nueva evidencia primaria localizada (sin actas vitales):** los *Theodore Roosevelt Papers* de la Manuscript Division, Library of Congress, describen correspondencia personal, familiar y oficial, diarios, borradores, discursos y álbumes, con documentación relevante entre 1878 y 1919: https://guides.loc.gov/theodore-roosevelt/digital-collections. El sitio de NARA ofrece reproducciones/transcripciones de censos de 1860, 1870, 1880, 1900 y 1910 (registros primarios de residencia/composición familiar, no certificados de nacimiento o defunción): https://www.archives.gov/research/census/presidents/roosevelt-teddy.html.
+- **Límite:** no se obtuvo el acta de nacimiento de Manhattan de 1858 ni el certificado/acta de defunción de Oyster Bay de 1919. Tampoco se individualizaron piezas documentales para una secuencia completa de cortes. El archivo LOC es un finding aid/guía de colección, no evidencia de un corte por sí mismo.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
