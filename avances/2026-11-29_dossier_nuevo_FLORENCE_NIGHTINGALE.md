@@ -1,7 +1,7 @@
-# Florence Nightingale — dossier de investigación primaria
+# Florence Nightingale — dossier retirado (no elegible)
 
-**Reserva:** reemplazo provisional de uno de los cinco solapamientos. No es admisión ni certificación de independencia frente a C01–C20.
-**Estado:** PARCIAL; NO LISTO_ENTRADA; NO ENTRY-ONLY.
+**Estado de cohorte:** RETIRADA / FUERA. Pecas verificó cuatro apariciones nominales en material sellado C01–C20 y antecedente de exclusión por incumplimiento de la fecha documental del primer corte. No es caso nuevo independiente. No reactivar.
+**Estado documental histórico:** PARCIAL; NO LISTO_ENTRADA; NO ENTRY-ONLY. Este dossier se conserva solo como registro de investigación; no pertenece a la lista vigente de 15.
 **Fechas de trabajo:** nacimiento 1820-05-12; muerte 1910-08-13. **Z90 provisional: 1901-08-03** (cálculo calendario con esas fechas; no congelar hasta cotejar el original vital y su criterio de fecha).
 
 ## Actas vitales individuales
@@ -22,3 +22,7 @@
 5. Obtener cotejo de unicidad C01–C20 por custodio, sin abrir desenlaces.
 
 **Conclusión:** Nightingale tiene localizadas dos piezas vitales primarias individuales de calidad prometedora; hasta inspeccionar ambos asientos y completar todos los cortes, permanece PARCIAL y no se genera entrada.
+
+
+## Decisión de elegibilidad — 2026-11-29
+Florence Nightingale queda retirada por verificación nominal de Pecas: aparece cuatro veces en el material sellado C01–C20 y el segundo agente ya la había excluido por no cumplir la fecha documental exigida para el primer corte. No se abre ni se vuelve a consultar la custodia. Sustitución provisional: Victor Hugo, dossier separado. No crear entrada para Nightingale.
