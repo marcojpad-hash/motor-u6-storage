@@ -24,3 +24,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - Obtener confirmación del custodio contra el índice privado C01–C20. No se abrió custodia ni desenlace.
 
 **No contiene H1/H2, destino, semilla ni entrada operativa.**
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- El Tolstoy Archive publica fechas en doble calendario (28-ago/9-sep-1828; 7/20-nov-1910), pero declara fuentes enciclopédicas y no es acta vital: https://tolstoyarchive.org/Biography/Biography.html.
+- **Falta:** registros originales de nacimiento y defunción, normalización juliano/gregoriana a partir de ellos y documentos con signatura/fecha para cada corte. *Resurrection* (1899) sigue siendo obra primaria, pero no cubre la secuencia.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Las pistas de archivo o fuentes parciales no sustituyen actas vitales ni evidencia individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y justificación de tokens/pesos.
