@@ -24,3 +24,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - Obtener confirmación del custodio contra el índice privado C01–C20. No se abrió custodia ni desenlace.
 
 **No contiene H1/H2, destino, semilla ni entrada operativa.**
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- Se localizó un índice genealógico con fechas/lugares, pero no es fuente primaria ni se usa para cerrar fechas: https://ancestors.familysearch.org/en/KGLW-CSY/mary-wollstonecraft-godwin-1797-1851.
+- **Falta:** asiento bautismal original de Somers Town/St Pancras (1797), registro original de defunción de Londres (1851) y piezas fechadas adicionales para todos los cortes. La carta a Claire Clairmont del 7-jul-1845 sigue como ancla primaria.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Las pistas de archivo o fuentes parciales no sustituyen actas vitales ni evidencia individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y justificación de tokens/pesos.
