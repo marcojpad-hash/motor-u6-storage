@@ -24,3 +24,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - Obtener confirmación del custodio contra el índice privado C01–C20. No se abrió custodia ni desenlace.
 
 **No contiene H1/H2, destino, semilla ni entrada operativa.**
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- Cornell digitaliza *Personal Aspects of Jane Austen*, que reproduce una página del registro parroquial de Steventon: Jane, hija de George y Cassandra Austen, fue bautizada privadamente el 17-dic-1775 y recibida en la iglesia el 5-abr-1776: https://archive.org/details/cu31924013208701. Es prueba del bautismo, no del nacimiento el 16-dic; el libro indica que el extracto fue copiado por Jane Austen y firmado por su padre.
+- **Falta:** inspeccionar el folio original y obtener asiento original de entierro/defunción de Winchester (1817). La primera edición de *Pride and Prejudice* solo prueba publicación.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Las pistas de archivo o fuentes parciales no sustituyen actas vitales ni evidencia individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y justificación de tokens/pesos.
