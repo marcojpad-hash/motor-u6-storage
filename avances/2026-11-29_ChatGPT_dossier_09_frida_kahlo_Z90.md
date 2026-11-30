@@ -40,3 +40,15 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - **Falta:** cotejo efectivo del acta, acta de defunción 1954 y página fechada legible del diario. La carta a Emmy Lou Packard sigue como ancla primaria.
 
 **Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Las pistas de archivo o fuentes parciales no sustituyen actas vitales ni evidencia individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y justificación de tokens/pesos.
+
+
+## Seguimiento documental prioritario — 2026-11-29
+
+### Acta de nacimiento: ruta alternativa y descripción del asiento, sin reproducción primaria recuperada
+La referencia bibliográfica de Susana Hermoso-Espinosa García identifica el documento como «Acta de nacimiento. Frida Kahlo», Dirección General del Registro Civil de la Ciudad de México, fechado **4-ago-1907**, y conserva el enlace antiguo al PDF oficial que no respondió: https://homines.com/arte_xx/primeros_frida/index.htm (nota 1). En la misma página se consigna que el acta registra el nacimiento el 6-jul-1907 a las 8:30 a. m.; esta es transcripción secundaria, no inspección del original.
+
+Una nota periodística de 2013 sobre la digitalización de documentos del Registro Civil informa que el acta de Kahlo se conservaba en un libro legible y reproduce su contenido: registro el 4-ago-1907, con la abuela materna como compareciente y nacimiento el 6-jul-1907 a las 8:30 a. m.: https://www.excelsior.com.mx/comunidad/2013/03/18/889517. Es una pista para solicitar el volumen al Archivo Central del Registro Civil, no sustituto del acta. El AGN publicó una nota sobre un documento de Kahlo exhibido en su vitrina histórica, pero la nota describe su alta como profesora en la SEP en 1929, no el acta de nacimiento: https://www.gob.mx/agn/articulos/un-documento-de-la-reconocida-pintora-frida-kahlo-en-la-vitrina-de-maravillas-de-la-historia.
+
+**Falta concreta:** conseguir del Archivo Central del Registro Civil de la Ciudad de México una reproducción legible del asiento de nacimiento del 4-ago-1907 y verificar libro, acta/folio y foja. No atribuyo número de acta ni foja porque las fuentes consultadas no lo acreditan inequívocamente para Frida.
+
+**Estado:** NO COMPLETO PARA ENTRY-ONLY. La ruta de recuperación del acta está mejor delimitada, pero no se obtuvo el documento primario original. Falta además el acta de defunción y evidencia primaria fechada individualizada para cada corte; no se asignan vectores P/A/C.
