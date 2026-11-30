@@ -24,3 +24,12 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - Obtener confirmación del custodio contra el índice privado C01–C20. No se abrió custodia ni desenlace.
 
 **No contiene H1/H2, destino, semilla ni entrada operativa.**
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- **Nueva evidencia primaria con discrepancia explícita:** se localizó la transcripción de un registro de edades de la Taluka School de Rajkot (1879–1889), entrada n.º 70, que consigna a Mohandas Karamchand Gandhi y fecha de nacimiento `2-9-69`; la nota editorial explica que esa fecha era incorrecta y justifica el 2-oct-1869 mediante calendario/panchang: https://www.mkgandhi.org/ebks/mg_student.pdf. Es un registro escolar primario, no un acta de nacimiento, y no debe usarse como si confirmara por sí solo la fecha correcta.
+- **Fuente institucional adicional:** cronología del Gandhi Heritage Portal, con hitos fechados desde su nacimiento: https://www.gandhiheritageportal.org/eventcontentdetail/OA%3D%3D/NzQxOQ%3D%3D; los hitos deben rastrearse a documentos originales antes de asignarlos a cortes.
+- **Límite:** no se obtuvo acta de nacimiento de Porbandar ni registro/acta de defunción de 1948. La discrepancia del registro escolar queda expresamente abierta.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
