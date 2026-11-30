@@ -32,3 +32,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - **Límite:** no se obtuvo acta de defunción de 1954. La carta de 24-oct-1940 sigue siendo el ancla primaria identificada; la página de diario no puede usarse como evidencia fechada hasta identificar su fecha y número de página legibles.
 
 **Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- Se localizó la referencia a un PDF titulado *Acta de nacimiento. Frida Kahlo*, Dirección General del Registro Civil de CDMX, 4-ago-1907: http://www.rcivil.cdmx.gob.mx/museo-media/FRIDA_KAHLO_Nacimineto.pdf. El enlace oficial agotó el tiempo de espera; no se inspeccionó el acta. Referencia localizadora: https://homines.com/arte_xx/primeros_frida/index.htm.
+- **Falta:** cotejo efectivo del acta, acta de defunción 1954 y página fechada legible del diario. La carta a Emmy Lou Packard sigue como ancla primaria.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Las pistas de archivo o fuentes parciales no sustituyen actas vitales ni evidencia individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y justificación de tokens/pesos.
