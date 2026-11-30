@@ -40,3 +40,17 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - **Falta:** inspección de la Biblia familiar, actas de nacimiento/defunción y piezas concretas para cada corte. Guía de manuscritos LOC: https://guides.loc.gov/woodrow-wilson/digital-collections.
 
 **Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Las pistas de archivo o fuentes parciales no sustituyen actas vitales ni evidencia individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y justificación de tokens/pesos.
+
+
+## Seguimiento documental prioritario — 2026-11-29
+
+### Biblia familiar: reproducción fotográfica de la fuente primaria localizada
+La Woodrow Wilson Presidential Library & Museum confirma que la **Wilson Family Bible**, perteneciente al reverendo Joseph Ruggles Wilson y Jessie Woodrow Wilson, forma parte de su colección archivística. Su artículo de archivo describe el volumen como *Holy Bible*, publicado por American Bible Society en Nueva York en 1846, y explica que los nacimientos familiares se inscribieron entre el Antiguo y el Nuevo Testamento: https://wwplblog.wordpress.com/2016/05/13/a-family-and-now-historical-record/.
+
+El artículo transcribe el asiento de Thomas Woodrow Wilson como nacido en Staunton, Virginia, el **28-dic-1856 a las 12¾ de la noche**. Publica una fotografía identificada como «Birth Records 2», que muestra la página manuscrita de la sección *Births. Family Records* y la entrada de Thomas Woodrow Wilson. Imagen reproducida de la fuente primaria: https://wwplblog.wordpress.com/wp-content/uploads/2016/05/birth-records-2-copy.png?h=326&w=253. La reproducción permite reconocer la entrada; la inspección física del volumen y su signatura interna de archivo siguen pendientes.
+
+La Library of Congress HABS sobre la manse de Staunton también transcribe que el padre registró el nacimiento en la Biblia familiar, pero esa página es documentación retrospectiva, no el registro primario: https://www.loc.gov/item/va0258/.
+
+**Falta concreta:** obtener de la Woodrow Wilson Presidential Library la signatura/caja exacta de la Biblia familiar y una reproducción de alta resolución o cotejo presencial del asiento completo; conseguir el registro original de defunción de 1924; y reunir piezas primarias fechadas para los demás cortes.
+
+**Estado:** NO COMPLETO PARA ENTRY-ONLY. Se incorpora evidencia primaria visual reproducida para la fecha de nacimiento, pero no hay acta civil de nacimiento (la institución afirma que no se presentó al juzgado local) ni acta de defunción, y faltan evidencias de cada corte y vectores P/A/C justificados.
