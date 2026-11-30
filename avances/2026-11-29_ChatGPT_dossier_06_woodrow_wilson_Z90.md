@@ -24,3 +24,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - Obtener confirmación del custodio contra el índice privado C01–C20. No se abrió custodia ni desenlace.
 
 **No contiene H1/H2, destino, semilla ni entrada operativa.**
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- **Nueva pista primaria localizada:** el sitio de First Presbyterian Church de Staunton indica que Wilson fue bautizado allí en 1857: https://1stpres-staunton.org/about/history. El registro de la Library of Congress sobre la manse recoge que su padre anotó en la Biblia familiar el nacimiento el 28-dic-1856 a las 12:45 de la noche: https://www.loc.gov/pictures/item/va0258/. Es una referencia a una fuente primaria familiar (Biblia), pero no se ha inspeccionado una imagen del asiento original ni constituye acta civil.
+- **Límite:** no se obtuvo acta/certificado civil de nacimiento ni de defunción (1924). La guía LOC de los papeles de Wilson confirma un gran corpus de manuscritos digitalizados, pero se necesitan piezas concretas fechadas por corte: https://guides.loc.gov/woodrow-wilson/digital-collections.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
