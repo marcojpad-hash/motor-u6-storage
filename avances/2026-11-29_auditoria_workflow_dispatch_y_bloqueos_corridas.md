@@ -185,3 +185,14 @@ Se localizó una fuente primaria individual de nacimiento que no figuraba en la 
 - Dossier actualizado: `avances/2026-11-29_dossier_nuevo_ROBERT_LOUIS_STEVENSON.md`
 - Commit: `adf2e8c721d6dfd7c0067cd11190e31895362f97`
 - Estado: PARCIAL; primer corte PENDIENTE; no JSON ni entry-only.
+
+
+### Avance documental — Emily Dickinson
+- **Nacimiento:** Jones Library identifica el “Birth record” de 1830 como fotocopia del registro de cumpleaños asentado por el Dr. Isaac Cutter y confirma que conserva el volumen médico original encuadernado. Una reseña contemporánea de la exposición de 1993 también describe el libro de cuentas de Cutter como registro de nacimiento. Falta inspeccionar el folio y fijar la fecha material de anotación; no se da por cubierto el primer corte solo por el año del expediente.
+- **Defunción:** el Emily Dickinson Museum confirma la existencia del certificado individual y la causa asentada (“Bright's disease”), pero no publica imagen ni signatura. Se identificó la ruta oficial: Amherst Town Clerk y Massachusetts Archives 1841–1910; el índice estatal permite obtener volumen/página para luego recuperar la imagen. La cita individual aún no está localizada.
+- **Control primario adicional:** obituario manuscrito de Susan Huntington Dickinson, publicado 18-may-1886, con anotación manuscrita “Died May 15, 1886. age 55”. Es evidencia contemporánea posterior al fallecimiento, no acta civil ni evidencia para un corte anterior.
+- Dossier actualizado: `avances/2026-11-29_dossier_nuevo_EMILY_DICKINSON.md`, commit `142d4e99ee387fcaa045595082efceed96aba946`.
+- Estado: PARCIAL; primer corte PENDIENTE de inspección del registro de Cutter; certificado de defunción pendiente de localización exacta; sin P/A/C completos ni entrada.
+
+### Aclaración de reserva y fecha para los nuevos reemplazos
+Los cuatro reemplazos que Pecas declaró limpios (Stevenson, Dickinson, Brahms y Stowe) permanecen reservados en la lista, pero “pasó el cotejo de duplicidad” no equivale a “apto para primer corte” ni a “LISTO_ENTRADA”. Cada uno conserva su propia revisión documental. Benjamin Franklin es el quinto reemplazo provisional; source_date del facsímil de 1899 vs fecha del registro original sigue pendiente de resolución, y no está admitido.
