@@ -14,7 +14,7 @@ El Z90 se calculó como nacimiento + floor(0.9 × días transcurridos entre naci
 |---|---:|---:|---:|---:|---:|---|
 | Vincent van Gogh | 1853-03-30 | 1890-07-29 | 13,635 | 12,271 | **1886-11-03** | Parcial: acta de nacimiento localizada; edición documental reproduce extracto del registro de defunción. |
 | Paul Gauguin | 1848-06-07 | 1903-05-08 | 20,057 | 18,051 | **1897-11-08** | Pendiente: localizar y cotejar actas primarias de nacimiento y defunción; la colección civil de Polinesia identifica el repositorio, no el acta individual. |
-| Marie Curie | 1867-11-07 | 1934-07-04 | 24,345 | 21,910 | **1927-11-03** | **NO INDEPENDIENTE:** ya figura duplicada en F001_04. Además, las fuentes web localizadas para fechas vitales son biográficas, no actas primarias. Sustituir para una cohorte independiente. |
+| Marie Curie | 1867-11-07 | 1934-07-04 | 24,345 | 21,910 | **1927-11-03** | **SUJETO ORIGINAL F007; conservar.** No se ha localizado en esta revisión acta vital individual; la alegación anterior de duplicidad era errónea: el CSV vigente identifica F001_04 como Walt Disney. |
 | Franklin D. Roosevelt | 1882-01-30 | 1945-04-12 | 23,082 | 20,773 | **1938-12-16** | Pendiente: la biblioteca presidencial confirma fechas en ficha biográfica, pero no se localizó acta primaria de nacimiento/defunción. |
 | Charlie Chaplin | 1889-04-16 | 1977-12-25 | 32,394 | 29,154 | **1969-02-10** | Pendiente: no se localizaron actas primarias de nacimiento y defunción en esta revisión. |
 | Henry Ford | 1863-07-30 | 1947-04-07 | 30,566 | 27,509 | **1938-11-23** | Pendiente: no se localizaron actas primarias de nacimiento y defunción en esta revisión. |
@@ -37,7 +37,7 @@ El Z90 se calculó como nacimiento + floor(0.9 × días transcurridos entre naci
 ### Marie Curie
 - NIST, biografía institucional con fechas (secundaria): https://www.nist.gov/pml/marie-curie-and-nbs-radium-standards/marie-curie-and-nbs-radium-standards-biographies/biography
 - National Park Service, biografía institucional con fechas (secundaria): https://home.nps.gov/people/manhattan-project-pioneers-marie-curie.htm
-- Duplicidad ya asentada en la revisión previa del proyecto: F001_04. No se presenta como sujeto independiente.
+- NIST y National Park Service aportan biografías institucionales, no actas vitales individuales. Mantener a Curie como uno de los ocho originales F007; la revisión del CSV `casos/fabrica/calibracion_acumulada.csv` confirma que F001_04 es Walt Disney, no Marie Curie. No hay base en ese CSV para declarar duplicidad.
 
 ### Franklin D. Roosevelt
 - FDR Presidential Library, ficha de datos biográficos (secundaria): https://www.fdrlibrary.org/fdr-facts
@@ -52,9 +52,9 @@ El Z90 se calculó como nacimiento + floor(0.9 × días transcurridos entre naci
 - Catálogo Colectivo de la Red de Bibliotecas de Archivos Estatales (registro de autoridad; secundario): https://www.mcu.es/ccbae/es/consulta_aut/registro.do?id=344734
 
 ## Decisión de la compuerta
-1. **No preparar entradas todavía.** La reconstrucción temporal es calculable, pero seis sujetos carecen en esta pasada de actas primarias vitales verificadas; Van Gogh es parcial; Marie Curie además duplica F001_04.
+1. **No preparar entradas todavía.** La reconstrucción temporal es calculable, pero los ocho sujetos requieren completar cotejo de actas y evidencia primaria por corte. Van Gogh es parcial; Marie Curie permanece en F007 y no se ha demostrado duplicidad.
 2. La gate Z90 exige fechas completas y evidencia primaria fechada en cada corte, con ventanas acumulativas desde el nacimiento y último cierre exactamente en Z90. Tener un Z90 calculado no equivale a que la entrada sea admisible.
-3. Sustituir Marie Curie por un sujeto nuevo e independiente antes de intentar rehacer un lote F007 independiente.
+3. Conservar los ocho originales de F007, incluida Marie Curie. La propuesta anterior de sustitución por Émile Zola queda retirada; Zola no forma parte de F007 y solo podría considerarse candidato independiente aparte, sujeto a todos los controles.
 4. La unicidad contra el índice privado C01–C20 solo puede certificarla Pecas/custodio; las entradas públicas no exponen la identidad de todos esos sujetos.
 5. La custodia debe permanecer separada del preparador. No se crea ni se infiere sellado independiente desde esta sesión.
 
@@ -67,3 +67,7 @@ El Z90 se calculó como nacimiento + floor(0.9 × días transcurridos entre naci
 - RESULT / RECIBO / CEB / manifiestos: ninguno generado.
 - Corridas nuevas: **0**. n independiente: sin cambio.
 - No se modificaron Engine V5, `patterns_final_v14.json`, pesos, candados, FREEZE ni `main`.
+
+
+## Corrección verificada de cohortes — 2026-11-29
+La revisión del CSV vigente `casos/fabrica/calibracion_acumulada.csv` confirma `F001_04 = Walt Disney`. Por tanto, la afirmación anterior de que Marie Curie duplicaba F001_04 era incorrecta y queda expresamente rectificada. La instrucción de trabajo es conservar a Marie Curie en F007. Émile Zola queda fuera del lote F007 como candidato independiente separado, sin asignación ni admisión. La propuesta de John F. Kennedy como sustituto también queda retirada. La unicidad frente a C01–C20 no se certifica aquí ni se abre custodia.
