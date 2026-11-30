@@ -24,3 +24,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - Obtener confirmación del custodio contra el índice privado C01–C20. No se abrió custodia ni desenlace.
 
 **No contiene H1/H2, destino, semilla ni entrada operativa.**
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- **Nueva evidencia archivística localizada (sin actas vitales):** la NYPL describe la *Samuel L. Clemens collection* (MssCol 566, 1867–1951), con correspondencia y fotografías de Clemens, pero el catálogo indica que la consulta de materiales requiere cita presencial: https://archives.nypl.org/mss/566. Es un instrumento de descripción, no una pieza primaria fechada que pueda asignarse a un corte.
+- **Límite:** no se obtuvo el registro original de nacimiento de Florida, Missouri (1835), ni el acta/certificado de defunción de Redding, Connecticut (1910). La colección Bancroft sigue siendo un universo archivístico; faltan signaturas de documentos concretos y evidencia fechada por corte.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
