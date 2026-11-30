@@ -32,3 +32,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - **Límite:** el portal del proyecto es una referencia documental que debe llevar a la pieza y sus metadatos completos; aún faltan signatura/imagen cotejada, actas vitales y piezas adicionales fechadas para cada corte.
 
 **Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- Se mantiene el acuerdo firmado con Timothy Pflueger, 15-abr-1940, como documento contractual primario descrito por el proyecto mural: https://riveramural.org/letters/.
+- **Falta:** imagen/signatura archivística cotejada del acuerdo, actas de nacimiento (Guanajuato, 1886) y defunción (CDMX, 1957), más piezas fechadas adicionales para cada corte.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Las pistas de archivo o fuentes parciales no sustituyen actas vitales ni evidencia individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y justificación de tokens/pesos.
