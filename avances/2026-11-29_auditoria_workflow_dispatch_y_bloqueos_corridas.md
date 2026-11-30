@@ -204,3 +204,11 @@ Los cuatro reemplazos que Pecas declaró limpios (Stevenson, Dickinson, Brahms y
 - **Primer corte:** PENDIENTE. No se ha demostrado que la entrada natal se registrara el propio 14-jun-1811; no se usará la fecha de evento como fecha documental por inferencia.
 - Dossier actualizado: `avances/2026-11-29_dossier_nuevo_HARRIET_BEECHER_STOWE.md`, commit `b2370940818e28252ca6ee9effdab21363c1266b`.
 - Z90 provisional se mantiene 1887-12-29 (31,064 días; 27,957 días al 90% entero). PARCIAL; sin P/A/C completos ni entrada.
+
+
+### Avance documental — Johannes Brahms
+- **Nacimiento:** identificado el camino archivístico oficial: Staatsarchiv Hamburg, Bestand **332-2 Generalregister**, índices alfabéticos de nacimientos 1816–1866; el índice da año, congregación y número del asiento. La referencia indirecta conocida apunta a St. Michaelis, registro 1833, asiento **494**, nacimiento 7-may-1833 3:30 y bautismo 26-may. Falta consultar el Generalregister y el libro parroquial.
+- **Primer corte:** aún sin evidencia documental válida confirmada. El padre publicó un anuncio de nacimiento en *Wöchentlichen Nachrichten* el **8-may-1833**, un día después del nacimiento; el bautismo fue el 26-may. No se asignará source_date de 7-may al anuncio del 8.
+- **Defunción:** se identificaron dos documentos primarios contemporáneos: *Totenzettel* de Wienbibliothek (Brahms, fallecimiento 3-abr-1897) y aviso de la Gesellschaft der Musikfreunde, Viena, 4-abr-1897, que declara fallecimiento el día anterior a las 9:00 y funeral el 6-abr. Falta asiento eclesiástico individual.
+- Dossier actualizado: `avances/2026-11-29_dossier_nuevo_JOHANNES_BRAHMS.md`, commit `7f6e82ec423f4dff3e6e4b56a2913878524145e5`.
+- Estado: PARCIAL; primer corte sin cubrir; sin P/A/C completos ni entrada.
