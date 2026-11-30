@@ -153,3 +153,22 @@ Pecas/custodia verificó que Florence Nightingale aparece cuatro veces en el mat
 George Orwell; Virginia Woolf; James Joyce; Beatrix Potter; Thomas Hardy; Alfred Nobel; Pyotr Ilyich Tchaikovsky; Frédéric Chopin; Ada Lovelace; Charles Babbage; Robert Louis Stevenson; Emily Dickinson; Johannes Brahms; Harriet Beecher Stowe; **Victor Hugo**.
 
 Florence Nightingale queda expresamente excluida. No se ha abierto custodia ni desenlaces. No se han creado entradas ni recibos entry-only.
+
+
+## Segunda corrección del quinto reemplazo — Victor Hugo retirado; Benjamin Franklin propuesto
+
+La propuesta de Victor Hugo se retira antes de admisión. Su acta de nacimiento se levantó el 27-feb-1802 y registra que nació el 26-feb. La gate biográfica exige primer corte con cierre exactamente en nacimiento y fuente primaria fechada no posterior al corte; por tanto, esa acta no satisface el requisito documental de la primera ventana. No se reinterpretará la fecha del documento como fecha del evento.
+
+### Benjamin Franklin — reemplazo provisional vigente
+- Dossier: `avances/2026-11-29_dossier_nuevo_BENJAMIN_FRANKLIN.md`
+- Commit: `fca2b30c1f67c0817bd46b1665df9976cf710bbd`
+- Nacimiento: 6-ene-1706 Old Style = 17-ene-1706 Gregorian. El registro de bautismo de Old South Church contiene la entrada individual de Benjamin, hijo de Josiah y Abiah, fechada 6-ene-1706 Old Style. La colección RG0028 está identificada por Congregational Library & Archives; falta inspeccionar imagen/microfilm y confirmar la fecha material de la anotación. Esta pieza, si se confirma, cae en la misma fecha del primer corte al convertir calendario.
+- Defunción: 17-abr-1790. No se ha localizado acta civil individual. Se identificó el registro de entierro de Christ Church (call number 2.1.0.11, v38) y el relato del médico John Jones, fechado 20-abr y publicado en *Gazette of the United States* el 24-abr-1790; son piezas primarias de entierro/testimonio contemporáneo, no acta civil.
+- Z90 provisional: **1781-11-12** (30,771 días; floor(0.9 × 30,771) = 27,693 días).
+- El CSV público vigente no devuelve coincidencia nominal para Benjamin Franklin. Tampoco aparece en F007 ni en las listas públicas de los dos agentes. La unicidad C01–C20 sigue pendiente del cotejo custodial.
+- Estado: PARCIAL; no LISTO_ENTRADA. Falta imagen del bautismo, línea individual del entierro, recuperar el ejemplar original del periódico y construir evidencia primaria por cada corte con P/A/C justificadas.
+
+El dossier de Victor Hugo se conserva como investigación retirada, con el motivo de exclusión añadido: `avances/2026-11-29_dossier_nuevo_VICTOR_HUGO.md`, commit de retiro `90d00675bf8474839b86cbb3e2ef331135ffd65f`.
+
+### Lista vigente de mis 15 tras retirar Florence y Victor Hugo
+George Orwell; Virginia Woolf; James Joyce; Beatrix Potter; Thomas Hardy; Alfred Nobel; Pyotr Ilyich Tchaikovsky; Frédéric Chopin; Ada Lovelace; Charles Babbage; Robert Louis Stevenson; Emily Dickinson; Johannes Brahms; Harriet Beecher Stowe; **Benjamin Franklin**.
