@@ -36,7 +36,7 @@ Los siete restantes conservan sus fechas y Z90 preliminares de la auditoría. Se
 - **Nacimiento:** 07-jun-1848, París. **Muerte:** 08-may-1903, Atuona. **Z90:** 08-nov-1897.
 - **Primaria vital de defunción:** Archives nationales d’outre-mer (ANOM), registro de defunción de Paul Gauguin, signatura **FR ANOM 1DPPC 6013**. La propia ANOM identifica la imagen como «Acte de décès de Paul Gauguin»: https://s3.fr-par.scw.cloud/anom-p0-bucket/anom-public/mediatheque/documents/2025-01/psce-2020-2024.pdf?VersionId=1736766706392670
 - **Nacimiento:** las Archives de Paris explican que el estado civil anterior a 1860 está parcialmente reconstituido; la consulta debe hacerse en la sección de estado civil reconstituido, no asumir que una ficha biográfica es el acta: https://archives.paris.fr/archives-numerisees/etat-civil-de-paris
-- **Primaria pre-Z para cortes:** correspondencia original y catálogo documental del artista; repositorio de cartas Huygens/VGM como punto de partida: https://www.huygens.knaw.nl/en/resources/vincent-van-gogh-the-letters-2/ (no es evidencia de Gauguin; se consigna solo como referencia editorial descartada). **No usarla para Gauguin.**
+- **Primaria pre-Z para cortes:** falta seleccionar documentos originales de Gauguin fechados hasta 08-nov-1897; no usar correspondencia de Van Gogh ni fuentes biográficas como sustituto.
 - **Estado:** acta de defunción individual identificada por signatura, pero no se recuperó el folio/imagen individual en esta sesión; acta de nacimiento aún sin folio individual. PENDIENTE cotejo de ambos originales y selección de evidencia primaria propia anterior a 08-nov-1897.
 
 ### F007_03 — John F. Kennedy (sustituto propuesto)
