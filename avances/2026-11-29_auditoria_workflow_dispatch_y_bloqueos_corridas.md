@@ -134,3 +134,22 @@ Cinco reemplazos publicados en issue #465:
 Ninguno de los cinco reemplazos está LISTO_ENTRADA. En los cinco dossiers se registran explícitamente las piezas individuales faltantes y no se inventan cortes P/A/C. Tampoco están listos los otros diez ni los ocho originales F007: los expedientes previos siguen siendo investigación preliminar, sin JSON final ni recibo entry-only. No se han generado cortes P/A/C completos por sujeto. No se ha abierto custodia ni se ha hecho cotejo C01–C20.
 
 La reserva de los 15 queda **provisional** hasta el cotejo de unicidad nominal por el custodio frente a C01–C20. Esta actualización no cambia la vía de ejecución: Marco decidirá entre el workflow exploratorio y PR #41. No se dispara ningún workflow en esta etapa.
+
+
+## Corrección de reemplazo — Florence Nightingale retirada; Victor Hugo incorporado
+
+Pecas/custodia verificó que Florence Nightingale aparece cuatro veces en el material sellado C01–C20 y que, además, el segundo agente ya la había retirado por incumplimiento documental del primer corte. **Florence queda FUERA** de mis 15; no se intentará reingresarla. Los otros cuatro reemplazos —Robert Louis Stevenson, Emily Dickinson, Johannes Brahms y Harriet Beecher Stowe— permanecen porque pasaron el cotejo de Pecas.
+
+### Quinto reemplazo: Victor Hugo
+- Dossier: `avances/2026-11-29_dossier_nuevo_VICTOR_HUGO.md`
+- Commit: `32b3baf2579710f244f572d4ad7e57df7bf6824a`
+- Nacimiento: 1802-02-26; referencia de acta individual Archives municipales de Besançon, Mémoire Vive, **1E184**.
+- Defunción: 1885-05-22; Archives de Paris publica imagen del acta. Localizador de trabajo: **Paris 16e, acte 546, V4E 7322, vue 14**; fecha de redacción del acta 23-may-1885, evento declarado la víspera.
+- Z90 provisional: **1877-01-23** (30,401 días de vida; floor(0.9 × 30,401) = 27,360 días).
+- El CSV público vigente `casos/fabrica/calibracion_acumulada.csv` no devuelve coincidencia para “Victor Hugo” ni “Victor-Marie Hugo”. Tampoco coincide con F007, los diez nombres que conservo ni la lista publicada por el segundo agente. Unicidad frente a C01–C20 queda pendiente de confirmación custodial.
+- Estado: PARCIAL; falta inspección directa de ambas imágenes y construir evidencia primaria fechada y P/A/C para todos los cortes. No es LISTO_ENTRADA.
+
+### Lista de 15 vigente tras este cambio
+George Orwell; Virginia Woolf; James Joyce; Beatrix Potter; Thomas Hardy; Alfred Nobel; Pyotr Ilyich Tchaikovsky; Frédéric Chopin; Ada Lovelace; Charles Babbage; Robert Louis Stevenson; Emily Dickinson; Johannes Brahms; Harriet Beecher Stowe; **Victor Hugo**.
+
+Florence Nightingale queda expresamente excluida. No se ha abierto custodia ni desenlaces. No se han creado entradas ni recibos entry-only.
