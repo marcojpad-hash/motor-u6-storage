@@ -1,7 +1,7 @@
-# Victor Hugo — dossier de investigación primaria
+# Victor Hugo — dossier retirado por incumplimiento de fecha del primer corte
 
-**Función:** reemplazo provisional de Florence Nightingale en la lista de 15 sujetos nuevos.
-**Estado:** PARCIAL; NO LISTO_ENTRADA; NO ENTRY-ONLY.
+**Estado de cohorte:** RETIRADO / NO ELEGIBLE para esta reserva. La propuesta fue preliminar y se revoca tras revisar el requisito documental del primer corte.
+**Estado documental histórico:** PARCIAL; NO LISTO_ENTRADA; NO ENTRY-ONLY. No pertenece a la lista vigente de 15.
 **Unicidad:** el CSV público vigente `casos/fabrica/calibracion_acumulada.csv` no contiene “Victor Hugo” ni “Victor-Marie Hugo”. Tampoco coincide con los ocho sujetos originales F007, los diez candidatos que conservo ni los nombres comunicados del segundo agente. La ausencia frente a C01–C20 no se certifica aquí: queda pendiente del cotejo privado del custodio, sin abrir custodia ni desenlaces.
 
 ## Fechas y cálculo provisional
@@ -48,3 +48,7 @@ Estas son líneas de búsqueda, no evidencia P/A/C ya validada.
 6. Obtener cotejo nominal independiente de C01–C20 por el custodio, sin abrir ni revelar desenlaces.
 
 **Conclusión:** Victor Hugo es un reemplazo documentalmente prometedor porque se han identificado archivos públicos concretos para ambos extremos vitales, pero los folios aún requieren inspección directa y no hay cortes P/A/C cerrados. Estado PARCIAL; no generar JSON ni entrada-only.
+
+
+## Decisión de retiro — 2026-11-29
+No usar Victor Hugo como sustituto. El acta de nacimiento de Besançon se levantó el 8 ventôse an X (27-feb-1802 Gregorian) y declara que nació el día anterior (26-feb-1802). Como la gate exige que el primer corte cierre exactamente en la fecha de nacimiento y que la fecha del documento primario no sea posterior al cierre, el acta no satisface la fecha documental del primer corte. No se intentará reinterpretar source_date como fecha del evento para eludir la regla. Sustituto provisional: Benjamin Franklin, cuyo registro de bautismo Old South Church está fechado el mismo día del nacimiento bajo Old Style; verificar imagen y conversión calendárica antes de admitir.
