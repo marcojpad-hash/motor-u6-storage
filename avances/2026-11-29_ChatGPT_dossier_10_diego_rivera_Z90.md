@@ -24,3 +24,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - Obtener confirmación del custodio contra el índice privado C01–C20. No se abrió custodia ni desenlace.
 
 **No contiene H1/H2, destino, semilla ni entrada operativa.**
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- **Nueva evidencia primaria localizada:** se mantiene el acuerdo firmado con Timothy Pflueger, 15-abr-1940, como documento contractual original descrito por el proyecto mural: https://riveramural.org/letters/. En esta ronda no se localizó una imagen o referencia archivística individual de las actas de nacimiento (Guanajuato, 1886) y defunción (Ciudad de México, 1957).
+- **Límite:** el portal del proyecto es una referencia documental que debe llevar a la pieza y sus metadatos completos; aún faltan signatura/imagen cotejada, actas vitales y piezas adicionales fechadas para cada corte.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
