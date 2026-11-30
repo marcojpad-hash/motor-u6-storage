@@ -196,3 +196,11 @@ Se localizó una fuente primaria individual de nacimiento que no figuraba en la 
 
 ### Aclaración de reserva y fecha para los nuevos reemplazos
 Los cuatro reemplazos que Pecas declaró limpios (Stevenson, Dickinson, Brahms y Stowe) permanecen reservados en la lista, pero “pasó el cotejo de duplicidad” no equivale a “apto para primer corte” ni a “LISTO_ENTRADA”. Cada uno conserva su propia revisión documental. Benjamin Franklin es el quinto reemplazo provisional; source_date del facsímil de 1899 vs fecha del registro original sigue pendiente de resolución, y no está admitido.
+
+
+### Avance documental — Harriet Beecher Stowe
+- **Nacimiento:** se identificó la serie de registros originales de Litchfield: *Births, Marriages, Deaths, 1727–1909*, Connecticut State Library call no. **1960**, microfilm **1516502**; además, el Barbour vol. 23 (1719–1854) puede proporcionar la cita town/volume/page para llegar al asiento. El índice no sustituye al original. Aún no se localizó la línea individual de Harriet Elizabeth Beecher ni se sabe la fecha material de anotación.
+- **Defunción:** se identificó la colección original **Hartford Town and City Clerk Archives: Vital Records**, ID **MS-TownCityClerk-Vital**, registros c. 1680–1903, ahora en Hartford History Center, Hartford Public Library. Falta obtener volumen/folio exactos e imagen de la entrada de 1-jul-1896.
+- **Primer corte:** PENDIENTE. No se ha demostrado que la entrada natal se registrara el propio 14-jun-1811; no se usará la fecha de evento como fecha documental por inferencia.
+- Dossier actualizado: `avances/2026-11-29_dossier_nuevo_HARRIET_BEECHER_STOWE.md`, commit `b2370940818e28252ca6ee9effdab21363c1266b`.
+- Z90 provisional se mantiene 1887-12-29 (31,064 días; 27,957 días al 90% entero). PARCIAL; sin P/A/C completos ni entrada.
