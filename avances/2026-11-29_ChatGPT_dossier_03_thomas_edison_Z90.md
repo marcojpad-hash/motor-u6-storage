@@ -24,3 +24,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - Obtener confirmación del custodio contra el índice privado C01–C20. No se abrió custodia ni desenlace.
 
 **No contiene H1/H2, destino, semilla ni entrada operativa.**
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- **Nueva evidencia primaria localizada (sin actas vitales):** la Library of Congress conserva documentación HABS de la casa natal de Edison en Milan, Ohio; el registro describe la casa y atribuye el nacimiento al 11-feb-1847, pero es documentación arquitectónica retrospectiva, no acta vital: https://www.loc.gov/item/oh0271/. El proyecto académico Edison Papers (Rutgers) mantiene biografía y corpus documental: https://edison.rutgers.edu/life-of-edison/biography.
+- **Límite:** no se obtuvo el registro parroquial/civil de nacimiento ni el certificado de defunción de West Orange (1931). El cuaderno autobiográfico citado en el dossier sigue siendo una referencia de colección; faltan páginas/entradas individualizadas para cada corte.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
