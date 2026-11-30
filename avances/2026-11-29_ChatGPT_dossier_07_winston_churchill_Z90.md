@@ -32,3 +32,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - **Límite:** Hansard 18-jun-1940 sigue siendo un documento primario individualizado; no basta para la secuencia de cortes. Faltan actas vitales primarias y documentos originales fechados para cada corte.
 
 **Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- Blenheim Palace confirma el nacimiento el 30-nov-1874: https://www.blenheimpalace.com/visitus/sir-winston-churchill/. Es referencia institucional, no asiento bautismal original.
+- **Falta:** asiento bautismal/parroquial original, certificado de defunción 24-ene-1965 y documentos originales individualizados para cada corte. Hansard 18-jun-1940 sigue siendo solo un ancla primaria.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Las pistas de archivo o fuentes parciales no sustituyen actas vitales ni evidencia individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y justificación de tokens/pesos.
