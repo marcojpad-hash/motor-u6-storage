@@ -4,6 +4,10 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 
 | Run | Workflow | Evento | Creación CDMX | Inicio CDMX | Fin CDMX | Duración (s) | Estado |
 |---:|---|---|---|---|---|---:|---|
+| 46305954238 | Motor runner contract tests | push | 2026-11-29T14:20:32-06:00 | 2026-11-29T14:20:32-06:00 | 2026-11-29T14:21:51-06:00 | 79.0 | success |
+| 46305702268 | Motor runner contract tests | push | 2026-11-29T14:17:55-06:00 | 2026-11-29T14:17:55-06:00 | 2026-11-29T14:20:00-06:00 | 125.0 | failure |
+| 46305662201 | Motor runner contract tests | push | 2026-11-29T14:17:28-06:00 | 2026-11-29T14:17:28-06:00 | 2026-11-29T14:18:43-06:00 | 75.0 | success |
+| 46299803831 | Auditoría de corridas Motor U6 | schedule | 2026-11-29T13:14:52-06:00 | 2026-11-29T13:14:52-06:00 | 2026-11-29T13:16:01-06:00 | 69.0 | success |
 | 46284226983 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:28:44-06:00 | 2026-11-29T10:28:44-06:00 | 2026-11-29T10:29:14-06:00 | 30.0 | success |
 | 46284033069 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:26:35-06:00 | 2026-11-29T10:26:35-06:00 | 2026-11-29T10:27:08-06:00 | 33.0 | success |
 | 46283932945 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:25:29-06:00 | 2026-11-29T10:25:29-06:00 | 2026-11-29T10:26:13-06:00 | 44.0 | success |
@@ -99,13 +103,10 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 | 45172689321 | Motor runner contract tests | push | 2026-11-23T06:16:12-06:00 | 2026-11-23T06:16:12-06:00 | 2026-11-23T06:16:29-06:00 | 17.0 | success |
 | 45123825860 | Motor runner contract tests | push | 2026-11-23T00:23:55-06:00 | 2026-11-23T00:23:55-06:00 | 2026-11-23T00:24:23-06:00 | 28.0 | success |
 | 45123761669 | Motor runner contract tests | push | 2026-11-23T00:23:21-06:00 | 2026-11-23T00:23:21-06:00 | 2026-11-23T00:23:35-06:00 | 14.0 | failure |
-| 45123757908 | Motor runner contract tests | push | 2026-11-23T00:23:19-06:00 | 2026-11-23T00:23:19-06:00 | 2026-11-23T00:23:38-06:00 | 19.0 | failure |
-| 45123753216 | Motor runner contract tests | push | 2026-11-23T00:23:16-06:00 | 2026-11-23T00:23:16-06:00 | 2026-11-23T00:23:29-06:00 | 13.0 | failure |
-| 45123663361 | Motor runner contract tests | push | 2026-11-23T00:22:30-06:00 | 2026-11-23T00:22:30-06:00 | 2026-11-23T00:22:50-06:00 | 20.0 | failure |
-| 45123620695 | Motor runner contract tests | push | 2026-11-23T00:22:07-06:00 | 2026-11-23T00:22:07-06:00 | 2026-11-23T00:22:24-06:00 | 17.0 | failure |
 
 ## Fallos y cancelaciones
 
+- Run 46305702268 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46305702268
 - Run 46283320796 (Motor U7 — ejecutar caso exploratorio aislado): failure; jobs: ejecutar=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46283320796
 - Run 46283266300 (Motor U7 — ejecutar caso exploratorio aislado): failure; jobs: ejecutar=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46283266300
 - Run 46109075723 (.github/workflows/test-motor-contracts.yml): failure; jobs: sin detalle de job; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46109075723
@@ -130,10 +131,6 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 - Run 45361873106 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45361873106
 - Run 45172749593 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45172749593
 - Run 45123761669 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45123761669
-- Run 45123757908 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45123757908
-- Run 45123753216 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45123753216
-- Run 45123663361 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45123663361
-- Run 45123620695 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45123620695
 
 ## Límites
 
