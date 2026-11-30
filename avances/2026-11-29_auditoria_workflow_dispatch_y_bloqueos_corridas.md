@@ -89,3 +89,48 @@ Ninguno de los 23 expedientes tiene un JSON final bajo el path que exige el work
 6. Descargar el artefacto y verificar RESULT, RECIBO, CEB y hashes.
 
 La vía runner existe y es aislada de fábrica/destinos. Los bloqueos concretos son entradas ausentes/no preparadas, desajuste de ruta y ausencia de dispatch en la integración actual.
+
+---
+
+## Corrección de roster y estado documental — 2026-11-29 (supersede las tablas históricas anteriores)
+
+La auditoría de las 19:40 CST se conserva como recibo histórico de la inspección del workflow, pero su roster de candidatos quedó obsoleto por correcciones verificadas después.
+
+### F007 vigente: ocho originales, sin sustituto
+1. Vincent van Gogh — Z90 provisional 1886-11-03.
+2. Paul Gauguin — Z90 provisional 1897-11-08/09; resolver fechas discrepantes.
+3. Marie Curie — Z90 provisional 1927-11-03; **permanece en F007**. El CSV vigente muestra F001_04 = Walt Disney; la duplicidad alegada queda retirada.
+4. Franklin D. Roosevelt — Z90 provisional 1938-12-16.
+5. Charlie Chaplin — Z90 provisional 1969-02-10; resolver discrepancia de nacimiento.
+6. Henry Ford — Z90 provisional 1938-11-23.
+7. Vladimir Lenin — Z90 provisional 1918-09-05.
+8. Pablo Picasso — Z90 provisional 1964-02-14.
+
+Émile Zola no sustituye a Curie ni integra F007. John F. Kennedy tampoco. Ambos quedan fuera del roster F007; Zola podría investigarse como candidato separado, sin reserva ni admisión en este estado.
+
+### Mis 15 candidatos vigentes
+Se conservan los diez no solapados de la reserva original:
+- George Orwell — Z90 provisional 1945-05-25.
+- Virginia Woolf — 1935-04-27.
+- James Joyce — 1935-02-21.
+- Beatrix Potter — 1936-03-26.
+- Thomas Hardy — 1919-04-08.
+- Alfred Nobel — 1890-08-17.
+- Pyotr Ilyich Tchaikovsky — 1888-06-30.
+- Frédéric Chopin — 1845-10-29 (revisar fecha de nacimiento y asiento parisino).
+- Ada Lovelace — 1849-03-17.
+- Charles Babbage — 1863-10-25 provisional (nacimiento en disputa).
+
+Se retiran de mi reserva Jane Austen, Frida Kahlo, Diego Rivera, Mary Shelley y Alexander Graham Bell por solapamiento previo con el segundo agente. No se trabajarán como parte de mis 15.
+
+Cinco reemplazos publicados en issue #465:
+- Florence Nightingale — Z90 provisional 1901-08-03. Dossier: `avances/2026-11-29_dossier_nuevo_FLORENCE_NIGHTINGALE.md`, commit `9b0ae7825fc19584c3a3bdb9cceccc645982381b`. Acta/registro de nacimiento individual TNA RG 5/83/4058 localizado; el GRO publica como ejemplo el asiento individual de defunción de Florence (St George Hanover Square, entrada 35), pero falta inspección íntegra y captura de referencia.
+- Robert Louis Stevenson — Z90 provisional 1890-07-07. Dossier: `avances/2026-11-29_dossier_nuevo_ROBERT_LOUIS_STEVENSON.md`, commit `7791adfb0e0faf5e0286ae949935782da52b6085`. Defunción localizada en Foreign Register 1894/161/FN/23; nacimiento individual aún no localizado.
+- Emily Dickinson — Z90 provisional 1880-10-28. Dossier: `avances/2026-11-29_dossier_nuevo_EMILY_DICKINSON.md`, commit `64aa3fa6442696f4cf1e8b81db4abeb2152dacf8`. Archivo identifica registro de nacimiento del Dr. Cutter y existencia de certificado de defunción; faltan imágenes/folios individuales.
+- Johannes Brahms — Z90 provisional 1890-11-11. Dossier: `avances/2026-11-29_dossier_nuevo_JOHANNES_BRAHMS.md`, commit `89018b19f243fb2794716d561b134cd097f3b2a1`. Referencia indirecta al asiento bautismal 494 de St. Michaelis; falta inspección del original y acta individual de defunción vienesa.
+- Harriet Beecher Stowe — Z90 provisional 1887-12-29. Dossier: `avances/2026-11-29_dossier_nuevo_HARRIET_BEECHER_STOWE.md`, commit `aeacd3d3eba84147006e2c2d97fe47e31356009f`. Fechas/lugares apoyados por NPS, pero faltan las actas individuales de Litchfield y Hartford.
+
+### Estado real de entrada y evidencia
+Ninguno de los cinco reemplazos está LISTO_ENTRADA. En los cinco dossiers se registran explícitamente las piezas individuales faltantes y no se inventan cortes P/A/C. Tampoco están listos los otros diez ni los ocho originales F007: los expedientes previos siguen siendo investigación preliminar, sin JSON final ni recibo entry-only. No se han generado cortes P/A/C completos por sujeto. No se ha abierto custodia ni se ha hecho cotejo C01–C20.
+
+La reserva de los 15 queda **provisional** hasta el cotejo de unicidad nominal por el custodio frente a C01–C20. Esta actualización no cambia la vía de ejecución: Marco decidirá entre el workflow exploratorio y PR #41. No se dispara ningún workflow en esta etapa.
