@@ -24,3 +24,11 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - Obtener confirmación del custodio contra el índice privado C01–C20. No se abrió custodia ni desenlace.
 
 **No contiene H1/H2, destino, semilla ni entrada operativa.**
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- **Nueva evidencia archivística localizada (sin actas vitales):** el finding aid de *Ulysses S. Grant Papers* en Library of Congress identifica correspondencia, letterbooks, mensajes, registros militares, financieros y legales: https://findingaids.loc.gov/repositories/19/resources/3261. La cronología de LOC ofrece hitos biográficos fechados y localiza el nacimiento el 27-abr-1822 en Point Pleasant: https://www.loc.gov/collections/ulysses-s-grant-papers/articles-and-essays/timeline/. El proyecto de los papeles de Grant está catalogado por NARA: https://www.archives.gov/nhprc/projects/catalog/ulysses-grant.
+- **Límite:** ninguno de esos instrumentos equivale a acta vital. No se obtuvo el registro de nacimiento ni el registro/certificado de defunción de 1885; tampoco se seleccionaron cartas/órdenes concretas con signatura y fecha para cada corte.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
