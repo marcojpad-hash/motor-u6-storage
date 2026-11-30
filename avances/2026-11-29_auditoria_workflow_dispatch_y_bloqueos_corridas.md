@@ -178,3 +178,10 @@ George Orwell; Virginia Woolf; James Joyce; Beatrix Potter; Thomas Hardy; Alfred
 El facsímil de la entrada Old South Church se localizó en Paul Leicester Ford, *The Many-Sided Franklin* (1899), p. 131. La imagen reproducida muestra “Jan. 6” y “Benjamin, of Josiah & Abiah Franklin”, y su crédito indica que procede de los registros de Old South Church. **1899 es la fecha de la reproducción, no la fecha del registro original.** El original subyacente se atribuye al registro de bautismos de 1705/06 Old Style; el microfilm RG0028 aún no se ha inspeccionado directamente.
 
 Por eso, aunque la pieza primaria original podría coincidir con el nacimiento (6-ene-1705/06 OS = 17-ene-1706 Gregorian), la admisión al primer corte queda **PENDIENTE**: no se usará la fecha de publicación del facsímil como si fuera 1706 ni se asumirá sin revisar el contrato que `source_date` pueda tomar la fecha del documento original cuando el URL consultado es una reproducción de 1899. El dossier se actualizó con esta distinción y no se declara listo.
+
+
+### Avance documental — Robert Louis Stevenson
+Se localizó una fuente primaria individual de nacimiento que no figuraba en la primera pasada: Harry Ransom Center, **MS-4035, container 2.3**, “Baby record for Robert Louis Stevenson”, manuscrito de Margaret Isabella Balfour Stevenson, dos facsímiles de 30 hojas cada uno, rango 1850–1858. El catálogo describe el registro; la publicación de 1922, p. 9, transcribe fecha, hora, lugar, nombre, enfermera y médico. **No se da por cubierto el primer corte** hasta inspeccionar la hoja original/facsímil y comprobar que la anotación fue hecha el 13-nov-1850, no solo que describe el nacimiento de ese día. El bautismo se indica el 13-dic-1850 y no sustituye esa comprobación.
+- Dossier actualizado: `avances/2026-11-29_dossier_nuevo_ROBERT_LOUIS_STEVENSON.md`
+- Commit: `adf2e8c721d6dfd7c0067cd11190e31895362f97`
+- Estado: PARCIAL; primer corte PENDIENTE; no JSON ni entry-only.
