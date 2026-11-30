@@ -33,3 +33,12 @@ No coincide con F001–F005/F007 ni reservas previas. C01–C20 pendiente.
 - **Límite:** no se obtuvo acta de nacimiento de Porbandar ni registro/acta de defunción de 1948. La discrepancia del registro escolar queda expresamente abierta.
 
 **Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Los hallazgos anteriores son pistas de archivo o fuentes primarias parciales; no sustituyen las dos actas vitales ni la evidencia primaria individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y sin justificar tokens/pesos.
+
+
+## Actualización de investigación documental — 2026-11-29
+
+- Registro de edades de Taluka School, Rajkot (1879–1889), entrada 70, registra `2-9-69`; la nota editorial declara incorrecta esa fecha y explica 2-oct-1869 mediante calendario/panchang: https://www.mkgandhi.org/ebks/mg_student.pdf. Es registro escolar primario, no acta de nacimiento.
+- Gandhi Heritage Portal publica cronología de hitos: https://www.gandhiheritageportal.org/eventcontentdetail/OA%3D%3D/NzQxOQ%3D%3D; cada hito aún requiere su documento original.
+- **Falta:** actas de nacimiento y defunción, resolver documentalmente la discrepancia del registro escolar y piezas fechadas por corte.
+
+**Estado tras esta ronda:** NO COMPLETO PARA ENTRY-ONLY. No se ha creado entrada. Las pistas de archivo o fuentes parciales no sustituyen actas vitales ni evidencia individualizada para cada corte. No se asignan vectores P/A/C sin cortes/evidencias y justificación de tokens/pesos.
