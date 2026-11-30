@@ -50,7 +50,7 @@ Los siete restantes conservan sus fechas y Z90 preliminares de la auditoría. Se
 ### F007_04 — Franklin D. Roosevelt
 - **Nacimiento:** 30-ene-1882, Hyde Park, Nueva York. **Muerte:** 12-abr-1945, Warm Springs, Georgia. **Z90:** 16-dic-1938.
 - **Primaria de muerte:** Orden General 29 del War Department, 13-abr-1945, reproducida en el *Congressional Record* del 16-abr-1945; declara que la muerte ocurrió en Warm Springs a las 16:35 del 12-abr-1945: https://www.congress.gov/79/crecb/1945/04/16/GPO-CRECB-1945-pt3-16-1.pdf
-- **Nacimiento:** la ficha de FDR Library/NPS confirma 30-ene-1882, pero es biográfica, no acta. No se localizó en esta sesión el registro individual de nacimiento ni el asiento bautismal original.
+- **Nacimiento:** no se recuperó el acta civil ni el asiento bautismal original. Sí se localizó una fuente primaria familiar: entrada del 30-ene-1882 en el diario de James Roosevelt, padre de FDR, dentro de Roosevelt Family Papers, FDR Presidential Library; una investigación académica cita expresamente esa entrada como fuente 37: https://api.drum.lib.umd.edu/server/api/core/bitstreams/937327b6-8f90-4f98-8fe4-48262ba5fe04/content. Es evidencia primaria contemporánea del nacimiento, pero no equivale al acta individual solicitada.
 - **Primaria pre-Z para cortes:** seleccionar discursos, mensajes y cartas originales de FDR anteriores o iguales al 16-dic-1938 desde FDR Presidential Library Digital Collections: https://www.fdrlibrary.org/digital-collections
 - **Estado:** fecha de muerte apoyada por documento oficial contemporáneo; falta acta primaria individual de nacimiento. PENDIENTE.
 
