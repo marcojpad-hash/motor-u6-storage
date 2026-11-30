@@ -161,7 +161,7 @@ La propuesta de Victor Hugo se retira antes de admisión. Su acta de nacimiento 
 
 ### Benjamin Franklin — reemplazo provisional vigente
 - Dossier: `avances/2026-11-29_dossier_nuevo_BENJAMIN_FRANKLIN.md`
-- Commit: `fca2b30c1f67c0817bd46b1665df9976cf710bbd`
+- Commit: `27363dafa19c7c1181bf0428b3b7a0c4ed67ceda`
 - Nacimiento: 6-ene-1706 Old Style = 17-ene-1706 Gregorian. El registro de bautismo de Old South Church contiene la entrada individual de Benjamin, hijo de Josiah y Abiah, fechada 6-ene-1706 Old Style. La colección RG0028 está identificada por Congregational Library & Archives; falta inspeccionar imagen/microfilm y confirmar la fecha material de la anotación. Esta pieza, si se confirma, cae en la misma fecha del primer corte al convertir calendario.
 - Defunción: 17-abr-1790. No se ha localizado acta civil individual. Se identificó el registro de entierro de Christ Church (call number 2.1.0.11, v38) y el relato del médico John Jones, fechado 20-abr y publicado en *Gazette of the United States* el 24-abr-1790; son piezas primarias de entierro/testimonio contemporáneo, no acta civil.
 - Z90 provisional: **1781-11-12** (30,771 días; floor(0.9 × 30,771) = 27,693 días).
