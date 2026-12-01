@@ -4,6 +4,7 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 
 | Run | Workflow | Evento | Creación CDMX | Inicio CDMX | Fin CDMX | Duración (s) | Estado |
 |---:|---|---|---|---|---|---:|---|
+| 46410979721 | Auditoría de corridas Motor U6 | schedule | 2026-11-30T05:37:08-06:00 | 2026-11-30T05:37:08-06:00 | 2026-11-30T05:38:25-06:00 | 77.0 | success |
 | 46334702975 | Auditoría de corridas Motor U6 | schedule | 2026-11-29T19:24:33-06:00 | 2026-11-29T19:24:33-06:00 | 2026-11-29T19:25:57-06:00 | 84.0 | success |
 | 46305954238 | Motor runner contract tests | push | 2026-11-29T14:20:32-06:00 | 2026-11-29T14:20:32-06:00 | 2026-11-29T14:21:51-06:00 | 79.0 | success |
 | 46305702268 | Motor runner contract tests | push | 2026-11-29T14:17:55-06:00 | 2026-11-29T14:17:55-06:00 | 2026-11-29T14:20:00-06:00 | 125.0 | failure |
@@ -96,12 +97,6 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 | 45362154762 | Motor runner contract tests | pull_request | 2026-11-24T03:07:14-06:00 | 2026-11-24T03:07:14-06:00 | 2026-11-24T03:07:35-06:00 | 21.0 | success |
 | 45361873106 | Motor runner contract tests | pull_request | 2026-11-24T03:05:27-06:00 | 2026-11-24T03:05:27-06:00 | 2026-11-24T03:05:47-06:00 | 20.0 | failure |
 | 45341793466 | Motor runner contract tests | push | 2026-11-24T00:37:08-06:00 | 2026-11-24T00:37:08-06:00 | 2026-11-24T00:37:26-06:00 | 18.0 | success |
-| 45300660200 | Auditoría de corridas Motor U6 | schedule | 2026-11-23T18:52:26-06:00 | 2026-11-23T18:52:26-06:00 | 2026-11-23T18:53:42-06:00 | 76.0 | success |
-| 45177360271 | Auditoría de corridas Motor U6 | schedule | 2026-11-23T06:45:44-06:00 | 2026-11-23T06:45:44-06:00 | 2026-11-23T06:47:29-06:00 | 105.0 | success |
-| 45173282278 | Motor runner contract tests | push | 2026-11-23T06:19:59-06:00 | 2026-11-23T06:19:59-06:00 | 2026-11-23T06:20:29-06:00 | 30.0 | success |
-| 45172870551 | Motor runner contract tests | push | 2026-11-23T06:17:22-06:00 | 2026-11-23T06:17:22-06:00 | 2026-11-23T06:17:50-06:00 | 28.0 | success |
-| 45172749593 | Motor runner contract tests | push | 2026-11-23T06:16:35-06:00 | 2026-11-23T06:16:35-06:00 | 2026-11-23T06:16:52-06:00 | 17.0 | failure |
-| 45172689321 | Motor runner contract tests | push | 2026-11-23T06:16:12-06:00 | 2026-11-23T06:16:12-06:00 | 2026-11-23T06:16:29-06:00 | 17.0 | success |
 
 ## Fallos y cancelaciones
 
@@ -128,7 +123,6 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 - Run 45860409263 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45860409263
 - Run 45860284178 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45860284178
 - Run 45361873106 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45361873106
-- Run 45172749593 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45172749593
 
 ## Límites
 
