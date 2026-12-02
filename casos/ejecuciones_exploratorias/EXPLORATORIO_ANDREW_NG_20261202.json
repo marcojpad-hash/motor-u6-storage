@@ -89,7 +89,7 @@
       "C": [["compromiso", 0.82], ["reconocimiento", 0.80]],
       "evidencia": [{
         "afirmacion": "El perfil institucional vigente de Coursera identifica a Andrew Ng como presidente del consejo y cofundador, fundador de DeepLearning.AI, socio director de AI Fund y AI Aspire, presidente ejecutivo de LandingAI y profesor adjunto en Stanford; el registro se consultó en la fecha de congelamiento.",
-        "source_url": "https://investor.coursera.com/governance/board-of-directors/person-details/default.aspx?ItemId=5316ab40-32c9-4030-9884-fcc438d7e1f0",
+        "source_url": "https://blog.coursera.org/leadership/",
         "source_date": "2026-12-02",
         "claim_date": "2026-12-02",
         "tipo_fuente": "primaria",
