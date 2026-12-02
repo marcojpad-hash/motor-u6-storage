@@ -74,13 +74,33 @@ def test_05_standard_error_above_threshold_is_rejected():
     metrics = _good_metrics()
     metrics["error_estandar_final"] = 0.006
     metrics["precision_margen_95"] = 1.96 * 0.006
+    metrics["intervalo_confianza_95"] = {
+        "inferior": 0.5 - 1.96 * 0.006,
+        "superior": 0.5 + 1.96 * 0.006,
+        "margen": 1.96 * 0.006,
+    }
+    assert NATIVE._mc_metrics_valid(metrics)
     assert not NATIVE._mc_lock_passes(metrics)
 
 
 def test_06_nonconvergence_at_ceiling_is_rejected():
-    metrics = _good_metrics()
-    metrics["convergencia_alcanzada"] = False
-    metrics["n_simulaciones_usadas"] = NATIVE.MC_MAX_SIMULATIONS
+    calls = {"n": 0}
+
+    def alternating_blocks(sigma, epsilon, min_n, max_n, batch):
+        calls["n"] += 1
+        return {
+            "n_simulaciones_usadas": min_n,
+            "media_p_azar": 0.4 if calls["n"] % 2 else 0.6,
+            "sigma_muestral_final": 0.01,
+            "error_estandar_final": 0.001,
+            "sigma_estimada_inicial": sigma,
+            "convergencia_alcanzada": False,
+        }
+
+    metrics = NATIVE._mc_adaptive_by_blocks(alternating_blocks, 0.2)
+    assert metrics["n_simulaciones_usadas"] == NATIVE.MC_MAX_SIMULATIONS
+    assert metrics["convergencia_alcanzada"] is False
+    assert metrics["stop_reason"] == "TECHO_9604_ALCANZADO"
     assert not NATIVE._mc_lock_passes(metrics)
 
 
