@@ -26,6 +26,7 @@ Uso (entry única):
 from __future__ import annotations
 
 import hashlib
+import math
 import os  # U6
 import importlib.util
 import json
@@ -626,6 +627,172 @@ def cuello_top_k(cid: str, eje: str, rows: Eje, canonical: set, k: int = CUELLO_
 _LIVE_ENGINES = []
 _MC_AUDIT = []
 
+# Candado Monte Carlo adaptativo (U6/U7). No modifica Engine_V5_CANONICO_SOLO.py.
+MC_BLOCK_SIZE = 100
+MC_DELTA_BETWEEN_BLOCKS = 0.01
+MC_EPSILON_SE = 0.005
+MC_MAX_SIMULATIONS = 9604
+MC_Z_95 = 1.96
+
+
+def _mc_finite(value):
+    try:
+        return math.isfinite(float(value))
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+
+def _mc_adaptive_by_blocks(original_mc, sigma_sorpresa, epsilon=MC_EPSILON_SE,
+                            block_size=MC_BLOCK_SIZE, max_simulations=MC_MAX_SIMULATIONS):
+    """Ejecuta bloques usando el generador Monte Carlo canónico como primitiva.
+
+    Cada invocación del método original queda limitada exactamente al tamaño
+    del bloque. Sus momentos (media y desviación poblacional) se combinan para
+    obtener la desviación muestral y el SE global sin acceder a Engine V5.
+    """
+    bloques = []
+    total_n = 0
+    media_global = 0.0
+    varianza_muestral = 0.0
+    se_global = float("inf")
+    delta_ultimos = float("inf")
+    estabilizado = False
+    sigma_inicial = "NO_DISPONIBLE"
+
+    while total_n < max_simulations:
+        n_bloque = min(block_size, max_simulations - total_n)
+        raw = original_mc(sigma_sorpresa, epsilon=epsilon,
+                          min_n=n_bloque, max_n=n_bloque, batch=n_bloque)
+        if not isinstance(raw, dict):
+            break
+        n_raw = raw.get("n_simulaciones_usadas")
+        media = raw.get("media_p_azar")
+        sigma_pop = raw.get("sigma_muestral_final")
+        if (not isinstance(n_raw, int) or n_raw != n_bloque
+                or not _mc_finite(media) or not _mc_finite(sigma_pop)
+                or float(sigma_pop) < 0):
+            break
+        if not bloques:
+            sigma_inicial = raw.get("sigma_estimada_inicial", "NO_DISPONIBLE")
+        bloques.append({
+            "bloque": len(bloques) + 1,
+            "simulaciones": n_raw,
+            "media": float(media),
+            "desviacion_estandar_poblacional": float(sigma_pop),
+            "se_bloque": float(sigma_pop) / math.sqrt(n_raw),
+        })
+        total_n += n_raw
+        media_global = sum(b["simulaciones"] * b["media"] for b in bloques) / total_n
+        # Reconstrucción exacta de la suma de cuadrados combinada a partir
+        # de los momentos poblacionales de cada bloque.
+        ss_total = sum(
+            b["simulaciones"] * (b["desviacion_estandar_poblacional"] ** 2
+                                 + (b["media"] - media_global) ** 2)
+            for b in bloques
+        )
+        varianza_muestral = ss_total / (total_n - 1) if total_n > 1 else 0.0
+        se_global = math.sqrt(varianza_muestral / total_n) if total_n else float("inf")
+        if len(bloques) >= 2:
+            delta_ultimos = abs(bloques[-1]["media"] - bloques[-2]["media"])
+            if delta_ultimos <= MC_DELTA_BETWEEN_BLOCKS and se_global <= epsilon:
+                estabilizado = True
+                break
+
+    margen95 = MC_Z_95 * se_global if _mc_finite(se_global) else float("inf")
+    return {
+        "media_p_azar": round(media_global, 12) if total_n else "NO_DISPONIBLE",
+        "n_simulaciones_usadas": total_n,
+        "sigma_estimada_inicial": sigma_inicial,
+        "sigma_muestral_final": round(math.sqrt(varianza_muestral), 12) if total_n > 1 else "NO_DISPONIBLE",
+        "error_estandar_final": round(se_global, 12) if _mc_finite(se_global) else "NO_DISPONIBLE",
+        "error_estandar": round(se_global, 12) if _mc_finite(se_global) else "NO_DISPONIBLE",
+        "intervalo_confianza_95": {
+            "nivel": 0.95,
+            "inferior": round(media_global - margen95, 12) if total_n else "NO_DISPONIBLE",
+            "superior": round(media_global + margen95, 12) if total_n else "NO_DISPONIBLE",
+            "margen": round(margen95, 12) if _mc_finite(margen95) else "NO_DISPONIBLE",
+        },
+        "medias_por_bloque": [
+            {"bloque": b["bloque"], "simulaciones": b["simulaciones"], "media": round(b["media"], 12)}
+            for b in bloques
+        ],
+        "bloque_estabilizacion": len(bloques) if estabilizado else "NO_ESTABILIZADO",
+        "delta_ultimos_bloques": round(delta_ultimos, 12) if _mc_finite(delta_ultimos) else "NO_DISPONIBLE",
+        "delta_umbral": MC_DELTA_BETWEEN_BLOCKS,
+        "epsilon_se": epsilon,
+        "tamano_bloque": block_size,
+        "techo_simulaciones": max_simulations,
+        "precision_margen_95": round(margen95, 12) if _mc_finite(margen95) else "NO_DISPONIBLE",
+        "convergencia_alcanzada": bool(estabilizado),
+        "stop_reason": "ESTABILIZADO" if estabilizado else "TECHO_9604_O_METRICAS_INVALIDAS",
+    }
+
+
+def _mc_metrics_valid(mc):
+    if not isinstance(mc, dict):
+        return False
+    n = mc.get("n_simulaciones_usadas")
+    blocks = mc.get("medias_por_bloque")
+    ci = mc.get("intervalo_confianza_95")
+    required = (mc.get("media_p_azar"), mc.get("sigma_muestral_final"),
+                mc.get("error_estandar_final"), mc.get("delta_ultimos_bloques"))
+    return bool(
+        isinstance(n, int) and n >= 2 * MC_BLOCK_SIZE
+        and isinstance(blocks, list) and len(blocks) >= 2
+        and isinstance(ci, dict)
+        and all(_mc_finite(v) for v in required)
+        and all(_mc_finite(ci.get(k)) for k in ("inferior", "superior", "margen"))
+        and all(isinstance(b, dict) and _mc_finite(b.get("media")) for b in blocks)
+    )
+
+
+def _mc_lock_passes(mc):
+    if not _mc_metrics_valid(mc) or mc.get("convergencia_alcanzada") is not True:
+        return False
+    return bool(
+        float(mc["error_estandar_final"]) <= MC_EPSILON_SE
+        and float(mc["delta_ultimos_bloques"]) <= MC_DELTA_BETWEEN_BLOCKS
+        and float(mc["precision_margen_95"]) <= 0.01
+    )
+
+
+def _mc_audit_entry(observation_id, enabled, mc):
+    if not enabled:
+        return {"observation_id": observation_id, "enabled_requested": False,
+                "status": "DISABLED", "simulations": 0, "converged": False,
+                "g_mc": False, "motivo": "MONTE_CARLO_DESACTIVADO"}
+    if not isinstance(mc, dict):
+        return {"observation_id": observation_id, "enabled_requested": True,
+                "status": "NO_METRICS_RETURNED", "simulations": 0, "converged": False,
+                "g_mc": False, "motivo": "METRICAS_AUSENTES"}
+    valid = _mc_metrics_valid(mc)
+    entry = {
+        "observation_id": observation_id,
+        "enabled_requested": True,
+        "status": "EXECUTED" if valid else "INVALID_METRICS",
+        "simulations": mc.get("n_simulaciones_usadas", 0),
+        "converged": mc.get("convergencia_alcanzada") is True,
+        "media_p_azar": mc.get("media_p_azar", "NO_DISPONIBLE"),
+        "sigma_muestral_final": mc.get("sigma_muestral_final", "NO_DISPONIBLE"),
+        "error_estandar": mc.get("error_estandar_final", "NO_DISPONIBLE"),
+        "error_estandar_final": mc.get("error_estandar_final", "NO_DISPONIBLE"),
+        "intervalo_confianza_95": mc.get("intervalo_confianza_95", "NO_DISPONIBLE"),
+        "medias_por_bloque": mc.get("medias_por_bloque", []),
+        "bloque_estabilizacion": mc.get("bloque_estabilizacion", "NO_ESTABILIZADO"),
+        "delta_ultimos_bloques": mc.get("delta_ultimos_bloques", "NO_DISPONIBLE"),
+        "delta_umbral": mc.get("delta_umbral", MC_DELTA_BETWEEN_BLOCKS),
+        "epsilon_se": mc.get("epsilon_se", MC_EPSILON_SE),
+        "tamano_bloque": mc.get("tamano_bloque", MC_BLOCK_SIZE),
+        "precision_margen_95": mc.get("precision_margen_95", "NO_DISPONIBLE"),
+        "stop_reason": mc.get("stop_reason", "NO_DISPONIBLE"),
+    }
+    entry["g_mc"] = _mc_lock_passes(mc)
+    if not valid:
+        entry["motivo"] = "METRICAS_INVALIDAS_O_MENOS_DE_DOS_BLOQUES"
+    elif not entry["g_mc"]:
+        entry["motivo"] = "NO_CUMPLE_ESTABILIDAD_O_PRECISION"
+    return entry
+
 def _close_engine(e):
     try:
         mem = getattr(e, "memory", None)
@@ -661,15 +828,18 @@ def _board(eng, engine, cid: str, rows: Eje, monte_carlo: bool = True) -> Dict[s
             eng.Marker(t, t, float(w), source=f"5x3:{cid}") for t, w in rows
         ]
     )
-    r = engine.process_observation(cid, monte_carlo=monte_carlo)
+    original_mc = engine._monte_carlo_p_azar
+    if monte_carlo:
+        # Política adaptativa U6 por instancia: conserva intacto Engine V5 y
+        # usa su método Monte Carlo original como generador de cada bloque.
+        engine._monte_carlo_p_azar = lambda sigma, epsilon=MC_EPSILON_SE, **kwargs: _mc_adaptive_by_blocks(
+            original_mc, sigma, epsilon=epsilon)
+    try:
+        r = engine.process_observation(cid, monte_carlo=monte_carlo)
+    finally:
+        engine._monte_carlo_p_azar = original_mc
     mc = r.get("monte_carlo")
-    _MC_AUDIT.append({
-        "observation_id": cid,
-        "enabled_requested": bool(monte_carlo),
-        "status": "EXECUTED" if monte_carlo and isinstance(mc, dict) and int(mc.get("n_simulaciones_usadas") or 0) > 0 else ("DISABLED" if not monte_carlo else "NO_METRICS_RETURNED"),
-        "simulations": int((mc or {}).get("n_simulaciones_usadas") or 0),
-        "converged": (mc or {}).get("convergencia_alcanzada"),
-    })
+    _MC_AUDIT.append(_mc_audit_entry(cid, bool(monte_carlo), mc))
     return {h["name"]: float(h["p_final"]) for h in r["hypotheses"]}
 
 
@@ -940,11 +1110,19 @@ def correr_5x3_v15_3(
         "n_cuts": len(cuts),
         "monte_carlo_audit": {
             "status": "EXECUTED" if _MC_AUDIT and all(x["status"] == "EXECUTED" for x in _MC_AUDIT) else ("DISABLED" if _MC_AUDIT and all(x["status"] == "DISABLED" for x in _MC_AUDIT) else "PARTIAL"),
+            "policy": "ADAPTIVE_CONSECUTIVE_BLOCKS",
+            "delta_between_blocks": MC_DELTA_BETWEEN_BLOCKS,
+            "epsilon_standard_error": MC_EPSILON_SE,
+            "confidence_level": 0.95,
+            "confidence_z": MC_Z_95,
+            "block_size": MC_BLOCK_SIZE,
+            "max_simulations_per_estimate": MC_MAX_SIMULATIONS,
             "engine_observation_calls": len(_MC_AUDIT),
             "engine_observation_calls_with_mc_metrics": sum(x["status"] == "EXECUTED" for x in _MC_AUDIT),
-            "total_simulations": sum(x["simulations"] for x in _MC_AUDIT),
+            "total_simulations": sum(int(x["simulations"]) for x in _MC_AUDIT if isinstance(x.get("simulations"), int)),
             "converged_calls": sum(x["converged"] is True for x in _MC_AUDIT),
             "nonconverged_calls": sum(x["status"] == "EXECUTED" and x["converged"] is not True for x in _MC_AUDIT),
+            "g_mc": bool(_MC_AUDIT) and all(x.get("g_mc") is True for x in _MC_AUDIT),
             "calls": list(_MC_AUDIT),
         },
         "holes": holes_all,
