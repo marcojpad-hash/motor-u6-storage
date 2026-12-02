@@ -669,9 +669,10 @@ def _mc_adaptive_by_blocks(original_mc, sigma_sorpresa, epsilon=MC_EPSILON_SE,
         n_raw = raw.get("n_simulaciones_usadas")
         media = raw.get("media_p_azar")
         sigma_pop = raw.get("sigma_muestral_final")
+        se_bloque = raw.get("error_estandar_final")
         if (not isinstance(n_raw, int) or n_raw != n_bloque
                 or not _mc_finite(media) or not _mc_finite(sigma_pop)
-                or float(sigma_pop) < 0):
+                or not _mc_finite(se_bloque) or float(sigma_pop) < 0):
             break
         if not bloques:
             sigma_inicial = raw.get("sigma_estimada_inicial", "NO_DISPONIBLE")
@@ -680,7 +681,7 @@ def _mc_adaptive_by_blocks(original_mc, sigma_sorpresa, epsilon=MC_EPSILON_SE,
             "simulaciones": n_raw,
             "media": float(media),
             "desviacion_estandar_poblacional": float(sigma_pop),
-            "se_bloque": float(sigma_pop) / math.sqrt(n_raw),
+            "se_bloque": float(se_bloque),
         })
         total_n += n_raw
         media_global = sum(b["simulaciones"] * b["media"] for b in bloques) / total_n
@@ -778,6 +779,7 @@ def _mc_audit_entry(observation_id, enabled, mc):
         "enabled_requested": True,
         "status": "EXECUTED" if valid else "INVALID_METRICS",
         "simulations": mc.get("n_simulaciones_usadas", 0),
+        "n_simulaciones_usadas": mc.get("n_simulaciones_usadas", 0),
         "converged": mc.get("convergencia_alcanzada") is True,
         "media_p_azar": mc.get("media_p_azar", "NO_DISPONIBLE"),
         "sigma_muestral_final": mc.get("sigma_muestral_final", "NO_DISPONIBLE"),
