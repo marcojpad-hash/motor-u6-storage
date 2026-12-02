@@ -736,14 +736,20 @@ def _mc_metrics_valid(mc):
     blocks = mc.get("medias_por_bloque")
     ci = mc.get("intervalo_confianza_95")
     required = (mc.get("media_p_azar"), mc.get("sigma_muestral_final"),
-                mc.get("error_estandar_final"), mc.get("delta_ultimos_bloques"))
+                mc.get("error_estandar_final"), mc.get("delta_ultimos_bloques"),
+                mc.get("precision_margen_95"))
+    blocks_valid = (isinstance(blocks, list) and len(blocks) >= 2
+                    and all(isinstance(b, dict) and isinstance(b.get("simulaciones"), int)
+                            and b["simulaciones"] > 0 and _mc_finite(b.get("media")) for b in blocks))
     return bool(
         isinstance(n, int) and n >= 2 * MC_BLOCK_SIZE
-        and isinstance(blocks, list) and len(blocks) >= 2
+        and blocks_valid and sum(b["simulaciones"] for b in blocks) == n
         and isinstance(ci, dict)
         and all(_mc_finite(v) for v in required)
         and all(_mc_finite(ci.get(k)) for k in ("inferior", "superior", "margen"))
-        and all(isinstance(b, dict) and _mc_finite(b.get("media")) for b in blocks)
+        and float(ci["inferior"]) <= float(ci["superior"])
+        and abs(float(ci["margen"]) - float(mc["precision_margen_95"])) <= 1e-9
+        and all(_mc_finite(b.get("media")) for b in blocks)
     )
 
 
