@@ -7,11 +7,13 @@ import importlib.util
 import math
 import random
 import statistics
+import sys
 from pathlib import Path
 
 MODULE_PATH = Path(__file__).resolve().parents[1] / "motor" / "motor" / "MOTOR_V15_3_NATIVO_V0_9_UNICO.py"
 SPEC = importlib.util.spec_from_file_location("u6_native_mc_lock_test", MODULE_PATH)
 NATIVE = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = NATIVE
 SPEC.loader.exec_module(NATIVE)
 
 
