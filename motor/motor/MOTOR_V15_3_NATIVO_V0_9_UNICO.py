@@ -768,11 +768,11 @@ def _mc_audit_entry(observation_id, enabled, mc):
     if not enabled:
         return {"observation_id": observation_id, "enabled_requested": False,
                 "status": "DISABLED", "simulations": 0, "converged": False,
-                "g_mc": False, "motivo": "MONTE_CARLO_DESACTIVADO"}
+                "g_mc": False, "G_MC": 0, "R_valido": "VACIO (G_MC=0)", "motivo": "MONTE_CARLO_DESACTIVADO"}
     if not isinstance(mc, dict):
         return {"observation_id": observation_id, "enabled_requested": True,
                 "status": "NO_METRICS_RETURNED", "simulations": 0, "converged": False,
-                "g_mc": False, "motivo": "METRICAS_AUSENTES"}
+                "g_mc": False, "G_MC": 0, "R_valido": "VACIO (G_MC=0)", "motivo": "METRICAS_AUSENTES"}
     valid = _mc_metrics_valid(mc)
     entry = {
         "observation_id": observation_id,
@@ -796,6 +796,8 @@ def _mc_audit_entry(observation_id, enabled, mc):
         "stop_reason": mc.get("stop_reason", "NO_DISPONIBLE"),
     }
     entry["g_mc"] = _mc_lock_passes(mc)
+    entry["G_MC"] = 1 if entry["g_mc"] else 0
+    entry["R_valido"] = "R_motor" if entry["g_mc"] else "VACIO (G_MC=0)"
     if not valid:
         entry["motivo"] = "METRICAS_INVALIDAS_O_MENOS_DE_DOS_BLOQUES"
     elif not entry["g_mc"]:
@@ -1132,6 +1134,8 @@ def correr_5x3_v15_3(
             "converged_calls": sum(x["converged"] is True for x in _MC_AUDIT),
             "nonconverged_calls": sum(x["status"] == "EXECUTED" and x["converged"] is not True for x in _MC_AUDIT),
             "g_mc": bool(_MC_AUDIT) and all(x.get("g_mc") is True for x in _MC_AUDIT),
+            "G_MC": 1 if _MC_AUDIT and all(x.get("g_mc") is True for x in _MC_AUDIT) else 0,
+            "R_valido": "R_motor" if _MC_AUDIT and all(x.get("g_mc") is True for x in _MC_AUDIT) else "VACIO (G_MC=0)",
             "calls": list(_MC_AUDIT),
         },
         "holes": holes_all,
