@@ -32,11 +32,28 @@ en `b8d5358`). Documento: `docs/ESPECIFICACION_CANDADO_MONTE_CARLO.md`.
 ## Qué NO se hizo
 
 - No se tocó el motor canónico, los pesos ni los candados existentes.
-- No hay corrida real de `motor/correr_estandar.py` en U7 con el
-  candado: el smoke test del apéndice es sintético (Bernoulli, semilla
-  20261201), no un caso real del motor ni una calibración.
-- La prueba de integración queda pendiente y debe correrse en el
-  entorno local (VM), donde sí existe el venv del motor.
+
+## Prueba de integración en U7 real (2-dic-2026, 00:04 CST)
+
+Corrida estándar real `MC_LOCK_PRUEBA_U7_20261202` (Napoleón,
+`correr_estandar.py`, venv local, 20,065 s, exit 0, recibo COMPLETED).
+Evaluador: `scripts/evaluar_candado_mc.py`. Veredicto:
+`docs/VEREDICTO_MC_LOCK_PRUEBA_U7_20261202.json`.
+
+- **G_MC = 0.** M = 1, V = 0, C = 1 (9/9), P = 0.
+- V falla porque el motor no emite SE ni IC; P falla porque los
+  márgenes por llamada (0,0327–0,0490, Bernoulli peor caso) y el total
+  (N = 5.689, margen 0,0130) superan el umbral de 0,01.
+- Bloques no evaluables (no se emiten medias por bloque). Cadena: la
+  auditoría completa solo sobrevive en el RESULT json (anidada en
+  `motor/`); el CEB solo referencia la clave y el recibo solo lleva la
+  bandera booleana.
+- Lo que falta para que el candado opere: que el motor emita SE/IC por
+  estimación y medias por bloque (extender `_MC_AUDIT`), y que recibo
+  y CEB lleven los valores. Detalle en el Apéndice B de la
+  especificación.
+- Las cifras 5.027/5.306 quedan corroboradas en magnitud por el total
+  real de esta corrida (5.689).
 
 ## Origen
 

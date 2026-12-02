@@ -273,3 +273,40 @@ Actions (la aplicación GitHub no tiene permiso `Workflows`, según la
 memoria del proyecto). La prueba de integración del candado en U7 queda
 pendiente y debe correrse en el entorno local (VM), donde sí existe el
 venv del motor.
+
+---
+
+## Apéndice B. Prueba de integración en U7 real (Pecas, 2-dic-2026)
+
+**Caso:** `MC_LOCK_PRUEBA_U7_20261202`. Entrada:
+`casos/fabrica/cola/CAL_F001_01_NAPOLEON/entrada.json`. Corrida estándar
+real con `motor/correr_estandar.py` en el venv local (20,065 s, exit 0,
+recibo `COMPLETED`). H1 `31_conflicto_con_un_dios`, H2 `30_ambicion`.
+Evaluador: `scripts/evaluar_candado_mc.py`. Veredicto completo en
+`docs/VEREDICTO_MC_LOCK_PRUEBA_U7_20261202.json`.
+
+| Componente | Resultado |
+|---|---|
+| M (MC activo y obligatorio) | 1 — MC on; `--no-mc` bloqueado en corridas estándar |
+| V (métricas presentes y válidas) | 0 — presencia 9/9, pero el motor NO emite SE ni IC |
+| C (convergencia, criterio del motor) | 1 — 9/9 llamadas convergidas |
+| P (precisión 1pp al 95 %, Bernoulli peor caso) | 0 — márgenes por llamada 0,0327–0,0490; total (N = 5.689) 0,0130, todos > 0,01 |
+| Bloques (medias por bloque) | no evaluable — no se emiten |
+| G_MC | **0 → R_válido = ∅** |
+
+Cadena de salida: la auditoría completa SÍ sobrevive en el RESULT json
+(anidada en `motor/monte_carlo_audit`); el ledger CEB solo referencia la
+clave, sin los valores; el recibo solo lleva la bandera booleana
+`monte_carlo: true`.
+
+**Lectura:** el candado no puede operar como compuerta sobre la salida
+actual de U7. Lo que falta no es más simulaciones en abstracto, sino que
+el motor emita SE/IC por estimación y medias por bloque (extender
+`_MC_AUDIT`), y que recibo y CEB lleven los valores de la auditoría.
+La convergencia del motor (9/9) no es la precisión del candado: es
+exactamente la distinción del §0.
+
+**Corroboración:** el total real de esta corrida (5.689 simulaciones en
+9 llamadas de 400–900) es del mismo orden que las cifras 5.027/5.306
+citadas en la sesión del 1-dic; esas cifras quedan corroboradas en
+magnitud, no como valores exactos de una corrida concreta.

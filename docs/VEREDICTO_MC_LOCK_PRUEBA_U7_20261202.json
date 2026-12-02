@@ -1,0 +1,41 @@
+{
+  "caso": "MC_LOCK_PRUEBA_U7_20261202",
+  "entrada": "casos/fabrica/cola/CAL_F001_01_NAPOLEON/entrada.json",
+  "recibo_status": "COMPLETED",
+  "H1": "31_conflicto_con_un_dios",
+  "H2": "30_ambicion",
+  "M_mc_activo_obligatorio": true,
+  "V_metricas_presentes": true,
+  "V_metricas_precision_SE_IC_emitidas": false,
+  "V": false,
+  "C_convergencia_criterio_motor": true,
+  "C_llamadas_convergidas": "9/9",
+  "P_margen_95_por_llamada_Bernoulli_peor_caso": {
+    "C1_1799_P": 0.0409,
+    "C1_1799_A": 0.049,
+    "C1_1799_C": 0.0392,
+    "C2_1805_P": 0.0338,
+    "C2_1805_A": 0.0338,
+    "C2_1805_C": 0.049,
+    "C3_1812_P": 0.0445,
+    "C3_1812_A": 0.0392,
+    "C3_1812_C": 0.0327
+  },
+  "P_margen_95_total_N": 0.013,
+  "P_total_simulaciones": 5689,
+  "P_N_min_1pp_95": 9604,
+  "P_por_llamada": false,
+  "P_total": false,
+  "P": false,
+  "bloques_medias_emitidas": false,
+  "cadena_salida": {
+    "RESULT_json_auditoria_completa": true,
+    "CEB_ledger_referencia_clave": true,
+    "CEB_ledger_valores_auditoria": false,
+    "recibo_auditoria_completa": false,
+    "recibo_bandera_mc": true
+  },
+  "G_MC": 0,
+  "R_valido": "VACIO (G_MC=0)",
+  "nota": "El candado no puede operar como compuerta sobre la salida actual: el motor no emite SE/IC ni medias por bloque. Convergencia del motor (9/9) no es precision del candado."
+}
