@@ -1,0 +1,167 @@
+name: Motor U6 — ejecución biográfica Z90 entry-only
+
+on:
+  push:
+    branches:
+      - alterno/cameo-pesos
+    paths:
+      - "casos/fabrica/entradas_solo/*/entrada.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: z90-entry-only-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  ejecutar-biografia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+      CALDERO_BUSCADOR: offline
+      SEARCH_PROVIDER: offline
+      CEB_ROOT: /tmp/z90-ceb
+      STINKBOX_HOME: /tmp/z90-stinkbox
+      STINKBOX_STORAGE_ROOT: /tmp/z90-stinkbox-storage
+    steps:
+      - name: Checkout de la revisión exacta
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Identificar exactamente una entrada nueva y aislada
+        id: entrada
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          case "$BEFORE" in
+            ""|0000000000000000000000000000000000000000)
+              echo "PUSH_SIN_ANTERIOR_VERIFICABLE; se rechaza por seguridad"
+              exit 2
+              ;;
+          esac
+          mapfile -t CHANGES < <(git diff --name-status "$BEFORE" "$AFTER" -- casos/fabrica/entradas_solo/)
+          if [ "${#CHANGES[@]}" -ne 1 ]; then
+            printf 'SE_REQUIERE_UNA_SOLA_ENTRADA_NUEVA; cambios=%s\n' "${#CHANGES[@]}"
+            printf '%s\n' "${CHANGES[@]}"
+            exit 2
+          fi
+          LINE="${CHANGES[0]}"
+          if [[ ! "$LINE" =~ ^A[[:space:]]casos/fabrica/entradas_solo/([A-Za-z0-9][A-Za-z0-9._-]{0,79})/entrada\.json$ ]]; then
+            echo "RUTA_O_ESTADO_NO_PERMITIDO: $LINE"
+            exit 2
+          fi
+          CASE_ID="${BASH_REMATCH[1]}"
+          INPUT_FILE="casos/fabrica/entradas_solo/$CASE_ID/entrada.json"
+          test -f "$INPUT_FILE"
+          python - "$INPUT_FILE" "$CASE_ID" <<'PY'
+          import json, pathlib, re, sys
+          path = pathlib.Path(sys.argv[1])
+          case_id = sys.argv[2]
+          data = json.loads(path.read_text(encoding="utf-8"))
+          if not isinstance(data, dict):
+              raise SystemExit("ENTRADA_DEBE_SER_OBJETO_JSON")
+          if data.get("case_id") != case_id:
+              raise SystemExit("CASE_ID_NO_COINCIDE_CON_DIRECTORIO")
+          if not isinstance(data.get("cuts"), list) or not data["cuts"]:
+              raise SystemExit("ENTRADA_SIN_CORTES")
+          if any("custodia" in p.lower() for p in path.parts):
+              raise SystemExit("RUTA_CUSTODIA_PROHIBIDA")
+          print("ENTRADA_AISLADA_OK", case_id)
+          PY
+          echo "case_id=$CASE_ID" >> "$GITHUB_OUTPUT"
+          echo "input_file=$INPUT_FILE" >> "$GITHUB_OUTPUT"
+
+      - name: Instalar dependencias del runner
+        run: python -m pip install --disable-pip-version-check numpy scipy ddgs primp lxml click
+
+      - name: Ejecutar runner estándar U6 sin preparar semillas ni destinos
+        id: run
+        env:
+          CASE_ID: ${{ steps.entrada.outputs.case_id }}
+          INPUT_FILE: ${{ steps.entrada.outputs.input_file }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/z90-evidencia "$CEB_ROOT" "$STINKBOX_HOME" "$STINKBOX_STORAGE_ROOT"
+          OUT="/tmp/z90-evidencia/RESULT_${CASE_ID}.json"
+          python -B motor/correr_estandar.py "$INPUT_FILE" "$CASE_ID" "$OUT"
+          cp "$INPUT_FILE" /tmp/z90-evidencia/entrada.json
+          test -s "$OUT"
+          test -s "/tmp/z90-evidencia/RESULT_${CASE_ID}_RECIBO_EJECUCION.json"
+          test -s "/tmp/z90-evidencia/RESULT_${CASE_ID}_CEB_LEDGER_MANIFIESTO.json"
+          shopt -s nullglob
+          LEDGERS=(/tmp/z90-evidencia/RESULT_${CASE_ID}_CEB_LEDGER_*.jsonl)
+          if [ "${#LEDGERS[@]}" -lt 1 ]; then
+            echo "CEB_LEDGER_COPY_MISSING"
+            exit 3
+          fi
+          python - "$CASE_ID" <<'PY'
+          import hashlib, json, pathlib, sys
+          case_id = sys.argv[1]
+          d = pathlib.Path("/tmp/z90-evidencia")
+          inp = d / "entrada.json"
+          out = d / f"RESULT_{case_id}.json"
+          receipt_path = d / f"RESULT_{case_id}_RECIBO_EJECUCION.json"
+          manifest_path = d / f"RESULT_{case_id}_CEB_LEDGER_MANIFIESTO.json"
+          receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          if receipt.get("case_id") != case_id:
+              raise SystemExit("RECIBO_CASE_ID_MISMATCH")
+          if digest(inp) != receipt.get("input_sha256"):
+              raise SystemExit("INPUT_HASH_MISMATCH")
+          if digest(out) != receipt.get("output_sha256"):
+              raise SystemExit("RESULT_HASH_MISMATCH")
+          stages = receipt.get("stages") or []
+          ceb_stage = next((x for x in stages if x.get("stage") == "ceb_ledger_preserved"), None)
+          rows = manifest.get("ledgers") or []
+          if not ceb_stage or ceb_stage.get("status") != "COMPLETED":
+              raise SystemExit("CEB_LEDGER_NOT_COMPLETED")
+          if not rows or len(rows) != len(ceb_stage.get("ledgers") or []):
+              raise SystemExit("CEB_MANIFEST_RECEIPT_COUNT_MISMATCH")
+          for row in rows:
+              name = pathlib.Path(row.get("copia", "")).name
+              ledger = d / name
+              if not name or not ledger.is_file():
+                  raise SystemExit("CEB_LEDGER_FILE_MISSING")
+              if digest(ledger) != row.get("sha256"):
+                  raise SystemExit("CEB_LEDGER_HASH_MISMATCH")
+              if len(ledger.read_bytes().splitlines()) != row.get("lineas"):
+                  raise SystemExit("CEB_LEDGER_LINE_COUNT_MISMATCH")
+          hash_rows = []
+          for p in sorted(d.iterdir()):
+              if p.is_file():
+                  hash_rows.append({"file": p.name, "sha256": digest(p), "bytes": p.stat().st_size})
+          for name in ("motor/MOTOR_V15_3_UNICO_20260927.py", "motor/Engine_V5_CANONICO_SOLO.py", "motor/patterns_final_v14.json"):
+              p = pathlib.Path(name)
+              if p.is_file():
+                  hash_rows.append({"file": name, "sha256": digest(p), "bytes": p.stat().st_size})
+          (d / "MANIFIESTO_EVIDENCIA_SHA256.json").write_text(
+              json.dumps({"case_id": case_id, "files": hash_rows}, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8")
+          print(json.dumps({
+              "case_id": case_id,
+              "receipt_status": receipt.get("status"),
+              "input_sha256": digest(inp),
+              "result_sha256": digest(out),
+              "canonical_engine_sha256": receipt.get("canonical_engine_sha256"),
+              "patterns_sha256": receipt.get("patterns_sha256"),
+              "ceb_ledgers_verified": len(rows),
+              "evidence_manifest": "MANIFIESTO_EVIDENCIA_SHA256.json"
+          }, ensure_ascii=False, indent=2))
+          PY
+
+      - name: Publicar RESULT, recibo, CEB y manifiestos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: z90-entry-only-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/z90-evidencia/
+          if-no-files-found: warn
+          retention-days: 30
