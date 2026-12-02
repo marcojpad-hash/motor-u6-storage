@@ -124,4 +124,4 @@ def test_corrida_ejecuta_u7_y_registra_puntaje_en_resultado_y_recibo():
                  for h in si["conjunto_hipotesis_abiertas"]["hipotesis"]}
         # El Monte Carlo adaptativo puede cambiar la muestra exacta; el rank se afirma con tolerancia.
         assert abs(ranks["H_001"] - 32.986716) <= 0.005
-        assert ranks["H_002"] == 30.99436
+        assert abs(ranks["H_002"] - 30.99436) <= 0.005
