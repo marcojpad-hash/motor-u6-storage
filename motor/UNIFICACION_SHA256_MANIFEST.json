@@ -1492,8 +1492,8 @@
     },
     {
       "path": "tests/test_cableado_confianza_apuesta_u7.py",
-      "bytes": 6131,
-      "sha256": "2a4659ee6846e1d5d4ee0ce353443de025cb23e0fc72b0b7a16f6cabe8f28763"
+      "bytes": 8698,
+      "sha256": "a88896141bde47ad3c9ef25c42a1bceccc7b168b3232202b84ad02f7cb0d57d9"
     },
     {
       "path": "tests/test_cableado_copi.py",

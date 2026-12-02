@@ -275,7 +275,7 @@
     {
       "path": "UNIFICACION_SHA256_MANIFEST.json",
       "bytes": 65464,
-      "sha256": "b7e391305cd252a4dd239362293ad3e9192103412199eba2af32bcf208771f1c"
+      "sha256": "17508c49eb08711dedd95cc1ed158f4b291251baea5bbc390e520b666a81292e"
     },
     {
       "path": "audit/CORRIDA_REAL_HIPOTESIS_ABIERTAS_20261020.json",
@@ -1499,8 +1499,8 @@
     },
     {
       "path": "tests/test_cableado_confianza_apuesta_u7.py",
-      "bytes": 6131,
-      "sha256": "2a4659ee6846e1d5d4ee0ce353443de025cb23e0fc72b0b7a16f6cabe8f28763"
+      "bytes": 8698,
+      "sha256": "a88896141bde47ad3c9ef25c42a1bceccc7b168b3232202b84ad02f7cb0d57d9"
     },
     {
       "path": "tests/test_cableado_copi.py",
