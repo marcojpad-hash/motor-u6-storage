@@ -665,6 +665,7 @@ def _mc_adaptive_by_blocks(original_mc, sigma_sorpresa, epsilon=MC_EPSILON_SE,
         raw = original_mc(sigma_sorpresa, epsilon=epsilon,
                           min_n=n_bloque, max_n=n_bloque, batch=n_bloque)
         if not isinstance(raw, dict):
+            metricas_invalidas = True
             break
         n_raw = raw.get("n_simulaciones_usadas")
         media = raw.get("media_p_azar")
@@ -673,6 +674,7 @@ def _mc_adaptive_by_blocks(original_mc, sigma_sorpresa, epsilon=MC_EPSILON_SE,
         if (not isinstance(n_raw, int) or n_raw != n_bloque
                 or not _mc_finite(media) or not _mc_finite(sigma_pop)
                 or not _mc_finite(se_bloque) or float(sigma_pop) < 0):
+            metricas_invalidas = True
             break
         if not bloques:
             sigma_inicial = raw.get("sigma_estimada_inicial", "NO_DISPONIBLE")
