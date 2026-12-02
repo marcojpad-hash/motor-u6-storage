@@ -454,7 +454,7 @@ def preservar_ledger_ceb(rd: Path, out: Path, result: dict | None = None) -> dic
             event = {"event_type": "MONTE_CARLO_AUDIT", "case_id": (result or {}).get("case_id"),
                      "monte_carlo_audit": mc_audit}
             with dest.open("a", encoding="utf-8") as ledger_stream:
-                ledger_stream.write(json.dumps(event, ensure_ascii=False, allow_nan=False, default=str) + "\\n")
+                ledger_stream.write(json.dumps(event, ensure_ascii=False, allow_nan=False, default=str) + "\n")
         with dest.open("rb") as ledger_stream:
             lineas = sum(1 for _ in ledger_stream)
         filas.append({"original": str(f), "copia": str(dest), "sha256": sha(dest), "bytes": dest.stat().st_size,
