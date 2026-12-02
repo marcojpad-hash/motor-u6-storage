@@ -33,7 +33,7 @@ def _good_metrics():
 
 
 def _random_block(sigma, epsilon, min_n, max_n, batch):
-    values = [random.random() for _ in range(min_n)]
+    values = [random.uniform(0.49, 0.51) for _ in range(min_n)]
     return {
         "n_simulaciones_usadas": len(values),
         "media_p_azar": statistics.mean(values),
