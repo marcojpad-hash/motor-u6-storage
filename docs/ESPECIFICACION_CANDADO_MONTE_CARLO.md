@@ -1,0 +1,275 @@
+# ESPECIFICACIÓN — CANDADO MONTE CARLO (G_MC) PARA U6/U7
+
+**Estado:** ESPECIFICACIÓN FORMAL. No implementada. No modifica el motor
+canónico, los pesos ni los candados existentes. Vive separada del motor,
+con pruebas propias, hasta validar el diseño.
+
+**Origen:** idea de Marco (1-dic-2026, sesión sobre el efecto Forer/Barnum y
+los candados operativos del motor). Formalización matemática por ChatGPT
+(1-dic-2026). Verificación local contra el repo por Pecas (1-dic-2026).
+
+**Veredicto:** DISEÑO MATEMÁTICO VIABLE.
+
+---
+
+## 0. Qué es y qué no es
+
+El candado Monte Carlo es una **compuerta matemática de validez**: una
+condición verificable que el motor debe satisfacer **antes** de entregar un
+resultado válido. Monte Carlo deja de ser una función que el motor *puede*
+ejecutar y pasa a ser una condición que el motor *debe* satisfacer.
+
+**Distinción fundamental:** que Monte Carlo converja NO significa que el
+resultado sea correcto, ni que esté calibrado. El candado verifica la
+**calidad numérica de la estimación** Monte Carlo. NO demuestra que las
+hipótesis H1/H2 sean verdaderas, que el motor prediga correctamente ni que
+sus probabilidades estén calibradas.
+
+---
+
+## 1. Modelo matemático
+
+El motor produce una estimación mediante simulación Monte Carlo. Cada
+simulación genera una observación:
+
+```
+X_i,  i = 1, ..., N
+```
+
+Estimación final (media muestral):
+
+```
+μ̂_N = (1/N) · Σ X_i
+```
+
+Varianza muestral:
+
+```
+s_N² = (1/(N-1)) · Σ (X_i − μ̂_N)²
+```
+
+Desviación estándar:
+
+```
+σ_N = s_N
+```
+
+Error estándar:
+
+```
+SE_N = s_N / √N
+```
+
+Esto permite distinguir tres cosas:
+
+- Variabilidad de las simulaciones.
+- Incertidumbre de la estimación.
+- Estabilidad numérica del resultado.
+
+---
+
+## 2. Condición de convergencia
+
+El candado utiliza un umbral de error absoluto:
+
+```
+SE_N ≤ ε
+```
+
+Y una segunda condición: el intervalo de confianza debe tener una amplitud
+suficientemente pequeña. Para un intervalo aproximado del 95 %:
+
+```
+IC_95% = [ μ̂_N − 1.96·SE_N ,  μ̂_N + 1.96·SE_N ]
+```
+
+Por tanto:
+
+```
+1.96·SE_N ≤ ε_95
+```
+
+Esta segunda condición es más interpretable: establece cuánto puede variar
+la estimación por incertidumbre de muestreo.
+
+---
+
+## 3. Umbral y cantidad de simulaciones
+
+Si el resultado representa una probabilidad y cada simulación produce un
+resultado Bernoulli:
+
+```
+SE_N = √( p̂(1 − p̂) / N )
+```
+
+En el peor escenario (p̂ = 0.5):
+
+```
+SE_N ≤ 0.5 / √N
+```
+
+Para conseguir un margen de error aproximado de un punto porcentual al 95 %:
+
+```
+N ≥ 1.96² · 0.25 / 0.01² = 9604
+```
+
+**Nota de verificación (Pecas, 1-dic-2026):** las corridas exploratorias
+anteriores de U7 se citaron en la sesión del 1-dic con 5.027 y 5.306
+simulaciones. Esas cifras **no se encontraron en este clon** y quedan
+pendientes de confirmar contra los recibos de corrida antes de usarse como
+línea base. No debe confundirse que hayan convergido bajo su criterio
+actual con que satisfagan una precisión de un punto porcentual al 95 %.
+La fórmula anterior solo corresponde al caso Bernoulli; si las simulaciones
+producen variables continuas, debe utilizarse su varianza real.
+
+---
+
+## 4. El candado como función de aceptación
+
+```
+G_MC = 1  si todas las condiciones se cumplen
+       0  en cualquier otro caso
+```
+
+Con:
+
+```
+G_MC = M ∧ V ∧ C ∧ P
+```
+
+Donde:
+
+- **M:** Monte Carlo está activado y es obligatorio.
+- **V:** las métricas están presentes y son numéricamente válidas.
+- **C:** se cumple el criterio de convergencia.
+- **P:** se cumple la precisión mínima exigida.
+
+El resultado del motor queda condicionado:
+
+```
+R_válido = R_motor   si G_MC = 1
+           ∅         si G_MC = 0
+```
+
+Es decir, el motor no puede presentar como resultado válido una estimación
+que no haya superado el candado.
+
+---
+
+## 5. Condición adicional: estabilidad entre bloques
+
+Comprobación independiente. Se dividen las simulaciones en bloques
+consecutivos y se calculan sus medias:
+
+```
+μ_1, μ_2, ..., μ_k
+```
+
+Se mide la diferencia entre los dos últimos bloques:
+
+```
+D_k = |μ_k − μ_{k-1}|
+```
+
+Se exige:
+
+```
+D_k ≤ δ
+```
+
+Esto detecta resultados que todavía están desplazándose entre bloques,
+aunque el error estándar global parezca pequeño.
+
+Importante: esta condición no sustituye el error estándar ni garantiza
+ausencia de sesgo. Es una prueba complementaria.
+
+---
+
+## 6. Suite de pruebas del candado
+
+La prueba debe demostrar que el motor realmente obedece la compuerta.
+
+| Escenario | Resultado exigido |
+|---|---|
+| MC desactivado | Rechazo |
+| Métricas ausentes | Rechazo |
+| Valores NaN o infinitos | Rechazo |
+| Simulaciones insuficientes | Rechazo |
+| Error estándar superior al umbral | Rechazo |
+| No convergencia | Rechazo |
+| Todas las condiciones satisfechas | Aceptación |
+| Se modifica la semilla | Nueva ejecución reproducible con esa semilla |
+
+También debe comprobarse que el resultado y sus métricas sobreviven a toda
+la cadena de salida: motor, procesamiento, `_board()`, JSON, CEB y recibo.
+
+**Estado verificado en el repo local (Pecas, 1-dic-2026):** en
+`motor/motor/MOTOR_V15_3_NATIVO_V0_9_UNICO.py`, `_board()` devuelve solo
+`{hipótesis: p_final}`; las métricas Monte Carlo viajan por el canal
+lateral `_MC_AUDIT`, que se resume en la salida (líneas ~942–948:
+`status`, `total_simulations`, `converged_calls`, `nonconverged_calls`,
+`calls`). Que ese resumen llegue íntegro hasta JSON, CEB y recibo es
+parte de lo que la suite debe verificar; no es un hecho establecido.
+
+---
+
+## 7. Parámetros
+
+No se fija todavía un umbral universal de simulaciones. Se separan tres
+parámetros:
+
+```
+θ_MC = (N_min, ε, ε_95)
+```
+
+- **N_min:** mínimo de simulaciones.
+- **ε:** tolerancia del error estándar.
+- **ε_95:** margen de incertidumbre permitido.
+
+Y se agrega **δ** para estabilidad entre bloques.
+
+Los valores definitivos deben justificarse mediante pruebas y el
+comportamiento estadístico del estimador, no elegirse porque 5.000 o
+10.000 simulaciones parezcan suficientes.
+
+---
+
+## Apéndice A. Smoke test del diseño matemático (sintético)
+
+**Caso:** `MC_LOCK_SMOKE_BERNOULLI_20261201_01` (ChatGPT, 1-dic-2026).
+
+Muestra sintética Bernoulli, semilla fija `20261201`, N = 9.604
+simulaciones.
+
+| Métrica | Resultado |
+|---|---|
+| Simulaciones | 9.604 |
+| Probabilidad estimada | 0,621928 |
+| Desviación estándar muestral | 0,484931 |
+| Error estándar | 0,004948 |
+| Margen aproximado al 95 % | 0,009699 |
+| Umbral permitido | 0,010000 |
+
+Control positivo: **pasó** (margen por debajo del umbral).
+
+Control negativo, solo 100 simulaciones: error estándar 0,050091, margen
+aproximado al 95 % 0,098178 → **rechazo por muestra insuficiente**.
+
+**Qué demuestra y qué no:**
+
+- EJECUTADO: cálculo Monte Carlo sintético y evaluación de ambos controles.
+- VERIFICADO: el criterio numérico distingue una muestra que satisface el
+  umbral de otra que no lo satisface.
+- NO EJECUTADO: una corrida real de `motor/correr_estandar.py` en U7.
+- NO MODIFICADO: repositorio, pesos, Engine V5, catálogo 244 ni registros
+  de casos.
+- NO CONTABILIZADO: no es un caso real del motor ni una calibración.
+
+La conexión GitHub disponible para esa sesión permitía leer y escribir
+archivos, pero no ejecutar el entorno Python del repositorio ni disparar
+Actions (la aplicación GitHub no tiene permiso `Workflows`, según la
+memoria del proyecto). La prueba de integración del candado en U7 queda
+pendiente y debe correrse en el entorno local (VM), donde sí existe el
+venv del motor.
