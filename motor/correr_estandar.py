@@ -447,10 +447,18 @@ def preservar_ledger_ceb(rd: Path, out: Path, result: dict | None = None) -> dic
     for i, f in enumerate(sources):
         dest = out.with_name(f"{out.stem}_CEB_LEDGER_{i + 1}.jsonl")
         shutil.copy2(f, dest)
+        mc_audit = ((result or {}).get("motor") or {}).get("monte_carlo_audit") or {}
+        if mc_audit:
+            # Evento de cierre: materializa los valores MC en el propio JSONL CEB,
+            # además de la referencia del RESULT. No modifica eventos históricos.
+            event = {"event_type": "MONTE_CARLO_AUDIT", "case_id": (result or {}).get("case_id"),
+                     "monte_carlo_audit": mc_audit}
+            with dest.open("a", encoding="utf-8") as ledger_stream:
+                ledger_stream.write(json.dumps(event, ensure_ascii=False, allow_nan=False, default=str) + "\\n")
         with dest.open("rb") as ledger_stream:
             lineas = sum(1 for _ in ledger_stream)
         filas.append({"original": str(f), "copia": str(dest), "sha256": sha(dest), "bytes": dest.stat().st_size,
-                      "lineas": lineas})
+                      "lineas": lineas, "monte_carlo_audit_embedded": bool(mc_audit)})
     man = {"version": "CEB_LEDGER_PRESERVADO_U6", "run_dir": str(rd), "ledgers": filas}
     mp = out.with_name(out.stem + "_CEB_LEDGER_MANIFIESTO.json")
     mp.write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -1095,6 +1103,7 @@ def main(argv) -> int:
         "canonical_engine_sha256": sha(eng),
         "patterns_sha256": sha(pat),
         "monte_carlo": True,
+        "monte_carlo_audit": (result.get("motor") or {}).get("monte_carlo_audit") or {"status": "NO_METRICS_RETURNED"},
         "stages": [
             {"stage": "input_read_and_normalization", "status": "COMPLETED"},
             {"stage": "integrity_preflight", "status": "COMPLETED" if preflight.is_file() else "NOT_CONFIGURED"},
