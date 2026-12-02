@@ -122,5 +122,6 @@ def test_corrida_ejecuta_u7_y_registra_puntaje_en_resultado_y_recibo():
         assert si["H2"]["familia"] == "13_enemistad_de_parientes"
         ranks = {h["id"]: h["rank_fusion"]
                  for h in si["conjunto_hipotesis_abiertas"]["hipotesis"]}
-        assert ranks["H_001"] == 32.986716
+        # El Monte Carlo adaptativo puede cambiar la muestra exacta; el rank se afirma con tolerancia.
+        assert abs(ranks["H_001"] - 32.986716) <= 0.005
         assert ranks["H_002"] == 30.99436
