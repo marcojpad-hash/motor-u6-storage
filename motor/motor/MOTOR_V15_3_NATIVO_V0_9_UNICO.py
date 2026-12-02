@@ -658,6 +658,7 @@ def _mc_adaptive_by_blocks(original_mc, sigma_sorpresa, epsilon=MC_EPSILON_SE,
     delta_ultimos = float("inf")
     estabilizado = False
     sigma_inicial = "NO_DISPONIBLE"
+    metricas_invalidas = False
 
     while total_n < max_simulations:
         n_bloque = min(block_size, max_simulations - total_n)
@@ -724,7 +725,7 @@ def _mc_adaptive_by_blocks(original_mc, sigma_sorpresa, epsilon=MC_EPSILON_SE,
         "techo_simulaciones": max_simulations,
         "precision_margen_95": round(margen95, 12) if _mc_finite(margen95) else "NO_DISPONIBLE",
         "convergencia_alcanzada": bool(estabilizado),
-        "stop_reason": "ESTABILIZADO" if estabilizado else "TECHO_9604_O_METRICAS_INVALIDAS",
+        "stop_reason": "ESTABILIZADO" if estabilizado else ("METRICAS_INVALIDAS" if metricas_invalidas else "TECHO_9604_ALCANZADO"),
     }
 
 
