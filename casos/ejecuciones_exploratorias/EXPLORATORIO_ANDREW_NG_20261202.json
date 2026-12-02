@@ -1,0 +1,101 @@
+{
+  "case_id": "EXPLORATORIO_ANDREW_NG_20261202",
+  "question": "¿Qué dirección de trabajo público en investigación aplicada, educación tecnológica y creación de empresas de IA es más consistente con la trayectoria documentada de Andrew Ng hasta el corte actual?",
+  "tipo_sujeto": "cientifico_emprendedor",
+  "freeze": "2026-12-02",
+  "modo_z": "vivo",
+  "z_trabajo": "2026-12-02",
+  "z90_date": "2026-12-02",
+  "z_work_kind": "CURRENT_DATE",
+  "z_work_date": "2026-12-02",
+  "random_seed": 20261202,
+  "status": "EXPLORATORIO_NO_CIEGO_NO_CALIBRACION",
+  "cuts": [
+    {
+      "id": "C1_2011",
+      "cut_id": "C1_2011",
+      "date": "2011-10-10",
+      "hecho": "Lanza en Stanford un curso abierto de aprendizaje automático que alcanza decenas de miles de inscritos y lleva la enseñanza universitaria de informática a una escala internacional.",
+      "P": [["curiosidad_abstracta", 0.80], ["conocimiento", 0.82]],
+      "A": [["creatividad", 0.82], ["solucion_problemas", 0.80]],
+      "C": [["transformacion", 0.82], ["desafio", 0.74]],
+      "evidencia": [{
+        "afirmacion": "Stanford informa que el curso de Machine Learning impartido por Andrew Ng comenzó oficialmente el 10 de octubre de 2011 y ya tenía 72,000 inscritos, con cientos de miles de interacciones educativas.",
+        "source_url": "https://engineering.stanford.edu/news/stanford-engineerings-new-online-courses-hugely-popular-and-bursting-activity",
+        "source_date": "2011-10-10",
+        "claim_date": "2011-10-10",
+        "tipo_fuente": "primaria",
+        "conocido_en_Z": "sí"
+      }]
+    },
+    {
+      "id": "C2_2012",
+      "cut_id": "C2_2012",
+      "date": "2012-04-18",
+      "hecho": "Coursera anuncia alianzas con cuatro universidades fundadoras y una ronda de inversión de 16 millones de dólares; Andrew Ng aparece como cofundador y portavoz de la expansión de la educación universitaria abierta.",
+      "P": [["vision", 0.82], ["ambicion", 0.78]],
+      "A": [["liderazgo", 0.82], ["planificacion_activa", 0.78]],
+      "C": [["transformacion", 0.84], ["reconocimiento", 0.76]],
+      "evidencia": [{
+        "afirmacion": "El comunicado oficial de Coursera del 18 de abril de 2012 identifica a Andrew Ng como cofundador y anuncia alianzas con Princeton, Stanford, Michigan y Penn para ofrecer cursos en línea gratuitos.",
+        "source_url": "https://s3.amazonaws.com/coursera/media/Coursera_Funding_April_18_2012.pdf",
+        "source_date": "2012-04-18",
+        "claim_date": "2012-04-18",
+        "tipo_fuente": "primaria",
+        "conocido_en_Z": "sí"
+      }]
+    },
+    {
+      "id": "C3_2014",
+      "cut_id": "C3_2014",
+      "date": "2014-05-16",
+      "hecho": "Deja las responsabilidades operativas cotidianas de Coursera, conserva la presidencia del consejo y anuncia su incorporación como científico jefe de Baidu para construir una organización de investigación en IA.",
+      "P": [["autonomia", 0.78], ["vision", 0.80]],
+      "A": [["liderazgo", 0.84], ["determinacion", 0.78]],
+      "C": [["desafio", 0.78], ["transformacion", 0.82]],
+      "evidencia": [{
+        "afirmacion": "En un mensaje firmado por Andrew Ng, publicado el 16 de mayo de 2014, anuncia que deja la operación diaria de Coursera, sigue como presidente del consejo y se incorpora a Baidu como Chief Scientist.",
+        "source_url": "https://blog.coursera.org/a-personal-message-from-co-founder-andrew-ng/",
+        "source_date": "2014-05-16",
+        "claim_date": "2014-05-16",
+        "tipo_fuente": "primaria",
+        "conocido_en_Z": "sí"
+      }]
+    },
+    {
+      "id": "C4_2017",
+      "cut_id": "C4_2017",
+      "date": "2017-08-08",
+      "hecho": "Lanza deeplearning.ai, una secuencia de cursos de aprendizaje profundo en Coursera, con el objetivo explícito de ampliar el acceso a formación especializada en IA.",
+      "P": [["idealismo", 0.76], ["conocimiento", 0.82]],
+      "A": [["creatividad", 0.80], ["planificacion_activa", 0.80]],
+      "C": [["compromiso", 0.82], ["transformacion", 0.84]],
+      "evidencia": [{
+        "afirmacion": "El anuncio oficial de Andrew Ng del 8 de agosto de 2017 presenta deeplearning.ai y una nueva secuencia de cursos de deep learning en Coursera.",
+        "source_url": "https://blog.coursera.org/andrew-ng-announcing-new-deep-learning-specialization-coursera/",
+        "source_date": "2017-08-08",
+        "claim_date": "2017-08-08",
+        "tipo_fuente": "primaria",
+        "conocido_en_Z": "sí"
+      }]
+    },
+    {
+      "id": "C5_2026",
+      "cut_id": "C5_2026",
+      "date": "2026-12-02",
+      "hecho": "Al corte actual mantiene actividad pública en educación de IA y emprendimiento: figura como fundador de DeepLearning.AI, socio director de AI Fund y AI Aspire, presidente ejecutivo de LandingAI, presidente del consejo y cofundador de Coursera, y profesor adjunto en Stanford.",
+      "P": [["vision", 0.82], ["ambicion", 0.76]],
+      "A": [["liderazgo", 0.84], ["autonomia", 0.78]],
+      "C": [["compromiso", 0.82], ["reconocimiento", 0.80]],
+      "evidencia": [{
+        "afirmacion": "El perfil institucional vigente de Coursera identifica a Andrew Ng como presidente del consejo y cofundador, fundador de DeepLearning.AI, socio director de AI Fund y AI Aspire, presidente ejecutivo de LandingAI y profesor adjunto en Stanford; el registro se consultó en la fecha de congelamiento.",
+        "source_url": "https://investor.coursera.com/governance/board-of-directors/person-details/default.aspx?ItemId=5316ab40-32c9-4030-9884-fcc438d7e1f0",
+        "source_date": "2026-12-02",
+        "claim_date": "2026-12-02",
+        "tipo_fuente": "primaria",
+        "conocido_en_Z": "sí"
+      }]
+    }
+  ],
+  "source_notes": "Caso exploratorio público, no ciego y no válido para calibración. Fuentes primarias institucionales y comunicados contemporáneos: Stanford (curso de 2011), Coursera (comunicado de 2012), mensaje firmado por Andrew Ng (2014), anuncio firmado por Andrew Ng (2017) y perfil institucional de Coursera consultado al corte 2026-12-02. Los vectores P/A/C son codificación interpretativa de hitos profesionales públicos; no describen rasgos privados ni constituyen un desenlace. No usar para incrementar n independiente ni para unblind de C01–C20/F007."
+}
