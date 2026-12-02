@@ -310,3 +310,17 @@ exactamente la distinción del §0.
 9 llamadas de 400–900) es del mismo orden que las cifras 5.027/5.306
 citadas en la sesión del 1-dic; esas cifras quedan corroboradas en
 magnitud, no como valores exactos de una corrida concreta.
+
+
+---
+
+## Apéndice C. Parámetros operativos definitivos (corrección de Marco, 2-dic-2026)
+
+Este apéndice sustituye la lectura de N_min como mínimo universal de la sección 7. No existe un N fijo de aceptación ni una orden de ejecutar un millón de simulaciones.
+
+- Estabilidad entre los dos últimos bloques: δ = 0.01.
+- Error estándar: ε = 0.005. Así, 1.96 × SE ≤ 0.0098, dentro del margen de un punto porcentual al 95 %.
+- Tamaño de bloque implementado: 100 simulaciones. Permite comprobar estabilidad después de 200 simulaciones y conserva resolución suficiente para las corridas actuales (400–1.100 por estimación).
+- Techo: 9.604 simulaciones por estimación, exclusivamente como límite superior del peor caso Bernoulli p=0.5. Si no se satisfacen ambos criterios al llegar al techo, la estimación queda no convergida y G_MC=0.
+
+Después de cada bloque, desde el segundo, se calcula la media del bloque, la diferencia absoluta respecto al bloque anterior y el SE muestral global. La primera iteración que satisface simultáneamente D_k ≤ 0.01 y SE_N ≤ 0.005 detiene esa estimación. Se registra N real, todas las medias de bloque, SE, IC aproximado del 95 %, bloque de estabilización y motivo de parada. El motor canónico Engine_V5_CANONICO_SOLO.py permanece intacto; el adaptador U6 invoca su rutina original en bloques acotados y combina los momentos devueltos.
