@@ -33,7 +33,7 @@
 - Ledger CEB SHA-256: `555037e4cb7f8cd0aec11d8d26f94c0e4927de2329c897f2a91b1ebf155c0e9b`; manifiesto CEB SHA-256: `3851c20e0637f8cee611b0138c004acbefd35d53cc3d9f86d1697821c936061c`.
 - Los hashes de entrada y salida coinciden con los registrados en el recibo. Los hashes de Engine V5 y catálogo coinciden con los canónicos de la rama.
 
-## Pruebas: 0 passed, 0 skipped, 0 failed (suite de tests no ejecutada; 1 corrida funcional completada)
+## Pruebas: 0 passed, 0 skipped, 0 failed (suite de tests no ejecutada; 2 ejecuciones del mismo case_id: la primera supersedida y la segunda completada)
 
 - Ejecución U7: 1 caso `COMPLETED`; workflow SUCCESS.
 - Monte Carlo: 15/15 llamadas convergentes.
