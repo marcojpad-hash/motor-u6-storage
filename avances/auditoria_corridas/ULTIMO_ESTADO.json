@@ -3,6 +3,36 @@
   "window_days": 7,
   "runs": [
     {
+      "run_id": 47170862367,
+      "run_attempt": 1,
+      "workflow": "Auditoría de corridas Motor U6",
+      "event": "schedule",
+      "actor": "marcojpad-hash",
+      "branch": "main",
+      "head_sha": "3a9a933344d47fa4f30038dfdf4aad4075913472",
+      "created_at_utc": "2026-12-03T18:10:58Z",
+      "created_at_cdmx": "2026-12-03T12:10:58-06:00",
+      "started_at_utc": "2026-12-03T18:10:58Z",
+      "started_at_cdmx": "2026-12-03T12:10:58-06:00",
+      "finished_at_utc": "2026-12-03T18:11:44Z",
+      "finished_at_cdmx": "2026-12-03T12:11:44-06:00",
+      "duration_seconds": 46.0,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/47170862367",
+      "jobs": [
+        {
+          "name": "auditar",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at_utc": "2026-12-03T18:11:02Z",
+          "finished_at_utc": "2026-12-03T18:11:43Z",
+          "duration_seconds": 41.0
+        }
+      ],
+      "artifacts": []
+    },
+    {
       "run_id": 46922651152,
       "run_attempt": 1,
       "workflow": "Auditoría de corridas Motor U6",
@@ -1160,66 +1190,6 @@
           "started_at_utc": "2026-11-27T10:52:58Z",
           "finished_at_utc": "2026-11-27T10:54:18Z",
           "duration_seconds": 80.0
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 45926878075,
-      "run_attempt": 1,
-      "workflow": "Auditoría de corridas Motor U6",
-      "event": "schedule",
-      "actor": "marcojpad-hash",
-      "branch": "main",
-      "head_sha": "3254c516b38eddd6b2640886147a3f81b193dc20",
-      "created_at_utc": "2026-11-27T02:11:39Z",
-      "created_at_cdmx": "2026-11-26T20:11:39-06:00",
-      "started_at_utc": "2026-11-27T02:11:39Z",
-      "started_at_cdmx": "2026-11-26T20:11:39-06:00",
-      "finished_at_utc": "2026-11-27T02:12:53Z",
-      "finished_at_cdmx": "2026-11-26T20:12:53-06:00",
-      "duration_seconds": 74.0,
-      "status": "completed",
-      "conclusion": "success",
-      "url": "https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45926878075",
-      "jobs": [
-        {
-          "name": "auditar",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at_utc": "2026-11-27T02:11:42Z",
-          "finished_at_utc": "2026-11-27T02:12:52Z",
-          "duration_seconds": 70.0
-        }
-      ],
-      "artifacts": []
-    },
-    {
-      "run_id": 45880449087,
-      "run_attempt": 1,
-      "workflow": "Auditoría de corridas Motor U6",
-      "event": "schedule",
-      "actor": "marcojpad-hash",
-      "branch": "main",
-      "head_sha": "df5f12763b23d53456c1b290d455374ec3b968db",
-      "created_at_utc": "2026-11-26T19:01:20Z",
-      "created_at_cdmx": "2026-11-26T13:01:20-06:00",
-      "started_at_utc": "2026-11-26T19:01:20Z",
-      "started_at_cdmx": "2026-11-26T13:01:20-06:00",
-      "finished_at_utc": "2026-11-26T19:02:46Z",
-      "finished_at_cdmx": "2026-11-26T13:02:46-06:00",
-      "duration_seconds": 86.0,
-      "status": "completed",
-      "conclusion": "success",
-      "url": "https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/45880449087",
-      "jobs": [
-        {
-          "name": "auditar",
-          "status": "completed",
-          "conclusion": "success",
-          "started_at_utc": "2026-11-26T19:01:23Z",
-          "finished_at_utc": "2026-11-26T19:02:45Z",
-          "duration_seconds": 82.0
         }
       ],
       "artifacts": []
