@@ -4,6 +4,7 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 
 | Run | Workflow | Evento | Creación CDMX | Inicio CDMX | Fin CDMX | Duración (s) | Estado |
 |---:|---|---|---|---|---|---:|---|
+| 47463692660 | Auditoría de corridas Motor U6 | schedule | 2026-12-04T19:48:31-06:00 | 2026-12-04T19:48:31-06:00 | 2026-12-04T19:49:08-06:00 | 37.0 | success |
 | 47404471862 | Auditoría de corridas Motor U6 | schedule | 2026-12-04T13:04:39-06:00 | 2026-12-04T13:04:39-06:00 | 2026-12-04T13:05:20-06:00 | 41.0 | success |
 | 47308831793 | Auditoría de corridas Motor U6 | schedule | 2026-12-04T03:41:12-06:00 | 2026-12-04T03:41:12-06:00 | 2026-12-04T03:41:57-06:00 | 45.0 | success |
 | 47170862367 | Auditoría de corridas Motor U6 | schedule | 2026-12-03T12:10:58-06:00 | 2026-12-03T12:10:58-06:00 | 2026-12-03T12:11:44-06:00 | 46.0 | success |
@@ -35,19 +36,12 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 | 46142692871 | github_actions in /. - Update #1736012156 | dynamic | 2026-11-28T06:02:27-06:00 | 2026-11-28T06:02:27-06:00 | 2026-11-28T06:03:01-06:00 | 34.0 | success |
 | 46142692853 | pip in /. - Update #1736012122 | dynamic | 2026-11-28T06:02:27-06:00 | 2026-11-28T06:02:27-06:00 | 2026-11-28T06:03:07-06:00 | 40.0 | success |
 | 46141543742 | Auditoría de corridas Motor U6 | schedule | 2026-11-28T05:47:41-06:00 | 2026-11-28T05:47:41-06:00 | 2026-11-28T05:48:50-06:00 | 69.0 | success |
-| 46109112168 | Motor runner contract tests | push | 2026-11-27T22:46:50-06:00 | 2026-11-27T22:46:50-06:00 | 2026-11-27T22:48:29-06:00 | 99.0 | success |
-| 46109075723 | .github/workflows/test-motor-contracts.yml | push | 2026-11-27T22:46:20-06:00 | 2026-11-27T22:46:20-06:00 | 2026-11-27T22:46:20-06:00 | 0.0 | failure |
-| 46107289949 | Motor runner contract tests | push | 2026-11-27T22:23:10-06:00 | 2026-11-27T22:23:10-06:00 | 2026-11-27T22:24:26-06:00 | 76.0 | success |
-| 46106989385 | Motor runner contract tests | push | 2026-11-27T22:19:21-06:00 | 2026-11-27T22:19:21-06:00 | 2026-11-27T22:20:34-06:00 | 73.0 | success |
-| 46099333369 | Auditoría de corridas Motor U6 | schedule | 2026-11-27T20:41:49-06:00 | 2026-11-27T20:41:49-06:00 | 2026-11-27T20:43:09-06:00 | 80.0 | success |
-| 46096344973 | Motor runner contract tests | push | 2026-11-27T20:05:33-06:00 | 2026-11-27T20:05:33-06:00 | 2026-11-27T20:07:19-06:00 | 106.0 | success |
 
 ## Fallos y cancelaciones
 
 - Run 46305702268 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46305702268
 - Run 46283320796 (Motor U7 — ejecutar caso exploratorio aislado): failure; jobs: ejecutar=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46283320796
 - Run 46283266300 (Motor U7 — ejecutar caso exploratorio aislado): failure; jobs: ejecutar=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46283266300
-- Run 46109075723 (.github/workflows/test-motor-contracts.yml): failure; jobs: sin detalle de job; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46109075723
 
 ## Límites
 
