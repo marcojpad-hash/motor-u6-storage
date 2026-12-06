@@ -4,6 +4,7 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 
 | Run | Workflow | Evento | Creación CDMX | Inicio CDMX | Fin CDMX | Duración (s) | Estado |
 |---:|---|---|---|---|---|---:|---|
+| 47630122447 | Auditoría de corridas Motor U6 | schedule | 2026-12-06T02:52:27-06:00 | 2026-12-06T02:52:27-06:00 | 2026-12-06T02:52:59-06:00 | 32.0 | success |
 | 47590718827 | Auditoría de corridas Motor U6 | schedule | 2026-12-05T18:59:42-06:00 | 2026-12-05T18:59:42-06:00 | 2026-12-05T19:00:19-06:00 | 37.0 | success |
 | 47558529093 | Auditoría de corridas Motor U6 | schedule | 2026-12-05T13:15:28-06:00 | 2026-12-05T13:15:28-06:00 | 2026-12-05T13:16:00-06:00 | 32.0 | success |
 | 47517463552 | github_actions in /. - Update #1758564744 | dynamic | 2026-12-05T06:01:43-06:00 | 2026-12-05T06:01:43-06:00 | 2026-12-05T06:02:21-06:00 | 38.0 | success |
@@ -24,24 +25,10 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 | 46305702268 | Motor runner contract tests | push | 2026-11-29T14:17:55-06:00 | 2026-11-29T14:17:55-06:00 | 2026-11-29T14:20:00-06:00 | 125.0 | failure |
 | 46305662201 | Motor runner contract tests | push | 2026-11-29T14:17:28-06:00 | 2026-11-29T14:17:28-06:00 | 2026-11-29T14:18:43-06:00 | 75.0 | success |
 | 46299803831 | Auditoría de corridas Motor U6 | schedule | 2026-11-29T13:14:52-06:00 | 2026-11-29T13:14:52-06:00 | 2026-11-29T13:16:01-06:00 | 69.0 | success |
-| 46284226983 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:28:44-06:00 | 2026-11-29T10:28:44-06:00 | 2026-11-29T10:29:14-06:00 | 30.0 | success |
-| 46284033069 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:26:35-06:00 | 2026-11-29T10:26:35-06:00 | 2026-11-29T10:27:08-06:00 | 33.0 | success |
-| 46283932945 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:25:29-06:00 | 2026-11-29T10:25:29-06:00 | 2026-11-29T10:26:13-06:00 | 44.0 | success |
-| 46283835092 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:24:28-06:00 | 2026-11-29T10:24:28-06:00 | 2026-11-29T10:25:06-06:00 | 38.0 | success |
-| 46283739249 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:23:26-06:00 | 2026-11-29T10:23:26-06:00 | 2026-11-29T10:24:08-06:00 | 42.0 | success |
-| 46283666140 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:22:40-06:00 | 2026-11-29T10:22:40-06:00 | 2026-11-29T10:23:08-06:00 | 28.0 | success |
-| 46283572945 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:21:43-06:00 | 2026-11-29T10:21:43-06:00 | 2026-11-29T10:22:19-06:00 | 36.0 | success |
-| 46283476961 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:20:42-06:00 | 2026-11-29T10:20:42-06:00 | 2026-11-29T10:21:23-06:00 | 41.0 | success |
-| 46283364587 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:19:33-06:00 | 2026-11-29T10:19:33-06:00 | 2026-11-29T10:20:14-06:00 | 41.0 | success |
-| 46283320796 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:19:05-06:00 | 2026-11-29T10:19:05-06:00 | 2026-11-29T10:19:22-06:00 | 17.0 | failure |
-| 46283266300 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:18:31-06:00 | 2026-11-29T10:18:31-06:00 | 2026-11-29T10:18:54-06:00 | 23.0 | failure |
-| 46252248387 | Auditoría de corridas Motor U6 | schedule | 2026-11-29T04:25:26-06:00 | 2026-11-29T04:25:26-06:00 | 2026-11-29T04:26:46-06:00 | 80.0 | success |
 
 ## Fallos y cancelaciones
 
 - Run 46305702268 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46305702268
-- Run 46283320796 (Motor U7 — ejecutar caso exploratorio aislado): failure; jobs: ejecutar=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46283320796
-- Run 46283266300 (Motor U7 — ejecutar caso exploratorio aislado): failure; jobs: ejecutar=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46283266300
 
 ## Límites
 
