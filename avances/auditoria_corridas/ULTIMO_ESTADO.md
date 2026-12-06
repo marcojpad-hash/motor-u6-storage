@@ -4,6 +4,7 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 
 | Run | Workflow | Evento | Creación CDMX | Inicio CDMX | Fin CDMX | Duración (s) | Estado |
 |---:|---|---|---|---|---|---:|---|
+| 47590718827 | Auditoría de corridas Motor U6 | schedule | 2026-12-05T18:59:42-06:00 | 2026-12-05T18:59:42-06:00 | 2026-12-05T19:00:19-06:00 | 37.0 | success |
 | 47558529093 | Auditoría de corridas Motor U6 | schedule | 2026-12-05T13:15:28-06:00 | 2026-12-05T13:15:28-06:00 | 2026-12-05T13:16:00-06:00 | 32.0 | success |
 | 47517463552 | github_actions in /. - Update #1758564744 | dynamic | 2026-12-05T06:01:43-06:00 | 2026-12-05T06:01:43-06:00 | 2026-12-05T06:02:21-06:00 | 38.0 | success |
 | 47517463408 | pip in /. - Update #1758564763 | dynamic | 2026-12-05T06:01:43-06:00 | 2026-12-05T06:01:43-06:00 | 2026-12-05T06:02:32-06:00 | 49.0 | success |
@@ -35,7 +36,6 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 | 46283320796 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:19:05-06:00 | 2026-11-29T10:19:05-06:00 | 2026-11-29T10:19:22-06:00 | 17.0 | failure |
 | 46283266300 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-11-29T10:18:31-06:00 | 2026-11-29T10:18:31-06:00 | 2026-11-29T10:18:54-06:00 | 23.0 | failure |
 | 46252248387 | Auditoría de corridas Motor U6 | schedule | 2026-11-29T04:25:26-06:00 | 2026-11-29T04:25:26-06:00 | 2026-11-29T04:26:46-06:00 | 80.0 | success |
-| 46210482268 | Auditoría de corridas Motor U6 | schedule | 2026-11-28T19:17:30-06:00 | 2026-11-28T19:17:30-06:00 | 2026-11-28T19:18:51-06:00 | 81.0 | success |
 
 ## Fallos y cancelaciones
 
