@@ -4,6 +4,7 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 
 | Run | Workflow | Evento | Creación CDMX | Inicio CDMX | Fin CDMX | Duración (s) | Estado |
 |---:|---|---|---|---|---|---:|---|
+| 47681815505 | Auditoría de corridas Motor U6 | schedule | 2026-12-06T11:53:08-06:00 | 2026-12-06T11:53:08-06:00 | 2026-12-06T11:53:34-06:00 | 26.0 | success |
 | 47630122447 | Auditoría de corridas Motor U6 | schedule | 2026-12-06T02:52:27-06:00 | 2026-12-06T02:52:27-06:00 | 2026-12-06T02:52:59-06:00 | 32.0 | success |
 | 47590718827 | Auditoría de corridas Motor U6 | schedule | 2026-12-05T18:59:42-06:00 | 2026-12-05T18:59:42-06:00 | 2026-12-05T19:00:19-06:00 | 37.0 | success |
 | 47558529093 | Auditoría de corridas Motor U6 | schedule | 2026-12-05T13:15:28-06:00 | 2026-12-05T13:15:28-06:00 | 2026-12-05T13:16:00-06:00 | 32.0 | success |
@@ -21,14 +22,10 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 | 46558529325 | Auditoría de corridas Motor U6 | schedule | 2026-11-30T20:06:28-06:00 | 2026-11-30T20:06:28-06:00 | 2026-11-30T20:08:07-06:00 | 99.0 | success |
 | 46410979721 | Auditoría de corridas Motor U6 | schedule | 2026-11-30T05:37:08-06:00 | 2026-11-30T05:37:08-06:00 | 2026-11-30T05:38:25-06:00 | 77.0 | success |
 | 46334702975 | Auditoría de corridas Motor U6 | schedule | 2026-11-29T19:24:33-06:00 | 2026-11-29T19:24:33-06:00 | 2026-11-29T19:25:57-06:00 | 84.0 | success |
-| 46305954238 | Motor runner contract tests | push | 2026-11-29T14:20:32-06:00 | 2026-11-29T14:20:32-06:00 | 2026-11-29T14:21:51-06:00 | 79.0 | success |
-| 46305702268 | Motor runner contract tests | push | 2026-11-29T14:17:55-06:00 | 2026-11-29T14:17:55-06:00 | 2026-11-29T14:20:00-06:00 | 125.0 | failure |
-| 46305662201 | Motor runner contract tests | push | 2026-11-29T14:17:28-06:00 | 2026-11-29T14:17:28-06:00 | 2026-11-29T14:18:43-06:00 | 75.0 | success |
-| 46299803831 | Auditoría de corridas Motor U6 | schedule | 2026-11-29T13:14:52-06:00 | 2026-11-29T13:14:52-06:00 | 2026-11-29T13:16:01-06:00 | 69.0 | success |
 
 ## Fallos y cancelaciones
 
-- Run 46305702268 (Motor runner contract tests): failure; jobs: runner-contract=failure; https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/46305702268
+- Sin fallos/cancelaciones en la ventana consultada.
 
 ## Límites
 
