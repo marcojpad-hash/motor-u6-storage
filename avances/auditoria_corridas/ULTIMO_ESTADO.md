@@ -4,6 +4,7 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 
 | Run | Workflow | Evento | Creación CDMX | Inicio CDMX | Fin CDMX | Duración (s) | Estado |
 |---:|---|---|---|---|---|---:|---|
+| 48238854961 | Auditoría de corridas Motor U6 | schedule | 2026-12-08T23:48:45-06:00 | 2026-12-08T23:48:45-06:00 | 2026-12-08T23:49:10-06:00 | 25.0 | success |
 | 48154318823 | Auditoría de corridas Motor U6 | schedule | 2026-12-08T14:29:18-06:00 | 2026-12-08T14:29:18-06:00 | 2026-12-08T14:29:47-06:00 | 29.0 | success |
 | 48017495824 | Auditoría de corridas Motor U6 | schedule | 2026-12-08T02:13:06-06:00 | 2026-12-08T02:13:06-06:00 | 2026-12-08T02:13:45-06:00 | 39.0 | success |
 | 47938729804 | Auditoría de corridas Motor U6 | schedule | 2026-12-07T16:53:01-06:00 | 2026-12-07T16:53:01-06:00 | 2026-12-07T16:53:36-06:00 | 35.0 | success |
@@ -20,9 +21,6 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 | 47404471862 | Auditoría de corridas Motor U6 | schedule | 2026-12-04T13:04:39-06:00 | 2026-12-04T13:04:39-06:00 | 2026-12-04T13:05:20-06:00 | 41.0 | success |
 | 47308831793 | Auditoría de corridas Motor U6 | schedule | 2026-12-04T03:41:12-06:00 | 2026-12-04T03:41:12-06:00 | 2026-12-04T03:41:57-06:00 | 45.0 | success |
 | 47170862367 | Auditoría de corridas Motor U6 | schedule | 2026-12-03T12:10:58-06:00 | 2026-12-03T12:10:58-06:00 | 2026-12-03T12:11:44-06:00 | 46.0 | success |
-| 46922651152 | Auditoría de corridas Motor U6 | schedule | 2026-12-02T10:07:36-06:00 | 2026-12-02T10:07:36-06:00 | 2026-12-02T10:08:48-06:00 | 72.0 | success |
-| 46821931594 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-12-02T00:05:27-06:00 | 2026-12-02T00:05:27-06:00 | 2026-12-02T00:06:05-06:00 | 38.0 | success |
-| 46821708052 | Motor U7 — ejecutar caso exploratorio aislado | push | 2026-12-02T00:03:43-06:00 | 2026-12-02T00:03:43-06:00 | 2026-12-02T00:04:31-06:00 | 48.0 | success |
 
 ## Fallos y cancelaciones
 
