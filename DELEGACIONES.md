@@ -265,3 +265,24 @@ Lectura de los ocho workflows presentes en alterno/cameo-pesos. **No se disparó
 - **F007:** relectura de `semillas_lote_F007.py`: ocho sujetos, dos cortes cada uno y referencias marcadas como secundarias/Wikipedia. No es cohorte primaria independiente apta; no ejecutar ni incrementar n.
 - **Separación preparador/custodio:** `casos/fabrica/fabrica.py::preparar_z(semillas, destinos)` importa ambos módulos en el mismo proceso y escribe `entrada.json` y `desenlace_sellado.json` (y `destino_sellado.json` cuando aplica). No es una ruta entry-only. `correr` abre desenlaces. Se mantiene prohibido invocar `preparar-z`/ `correr` para esta preparación sin ruta entry-only real y custodio independiente.
 - **Resultado de este run:** 0 corridas nuevas; n no incrementado; no se abrió custodia ni destinos, no se modificaron canónicos, pesos, catálogo 244, candados, FREEZE ni main.
+
+
+## Revalidación del operador — 2026-12-09
+
+### Estado técnico observado en `alterno/cameo-pesos`
+
+- **Z90:** la implementación vigente ya calcula Z90 desde nacimiento/muerte y valida `z_trabajo`, `z90_date`, primer corte en nacimiento, ventanas acumulativas, cierres crecientes y último corte exactamente en Z90. Blob actual de `motor/calibracion/gate_z90.py`: `5d4627514e7aa33500183fc395b6795bb4fb925d`, revisión `Z90_BIRTH_DEATH_WINDOWS_V2_20261123`.
+- **Runner:** `motor/correr_estandar.py` contiene `_guardian_z90` y llama `validar_entrada(case)` antes de ejecutar el motor. Blob: `7fc1e031b4fe1c4da07e7c7b2f607cfc36deafe7`. El bloqueo documental antiguo que afirmaba que el runner estándar no invocaba la gate queda superado en esta rama.
+- **Pruebas:** `motor/tests/test_gate_z90_biografico.py` contiene 16 pruebas de aceptación/rechazo (blob `7d8360185598776723d6b60ef0543bf8fafe216a`). En este run solo se inspeccionaron código y pruebas; no se ejecutó pytest ni se atribuye un resultado de CI nuevo.
+- **PR #8:** sigue OPEN, NOT MERGED y `mergeable=false` (head `5eda368d85851a42f6f82f069c56c93983c60da2`). No se requiere integrarlo para describir el cableado que ya está presente en la rama activa; no se modifica ni se fusiona.
+- **F007:** `semillas_lote_F007.py` continúa con ocho sujetos, dos cortes por sujeto y referencias secundarias/Wikipedia; no aporta la cohorte primaria independiente ni la evidencia de custodia requerida. No ejecutar ni contar como F007 independiente.
+- **Ruta entry-only:** existe `casos/fabrica/preparar_entrada_solo.py`, que produce únicamente entrada y SHA; también existe `.github/workflows/ejecutar-biografico-z90-entry-only.yml`, pero el workflow solo escucha `push` en `casos/fabrica/entradas_solo/*/entrada.json`. El `.gitignore` excluye `casos/fabrica/entradas_solo/`. La ruta de preparación y la ruta de transporte/activación siguen desacopladas; no se fuerza el versionado ni se envía una entrada por API.
+- **Actions exploratorias:** runs `46821708052` y `46821931594` terminaron SUCCESS para el mismo `EXPLORATORIO_ANDREW_NG_20261202`; la segunda fue corrección/repetición. Son evidencia de ejecución exploratoria, no de cohorte ciega certificada y no incrementan n independiente. No se localizó un run posterior en `alterno/cameo-pesos`.
+- **Bus #465:** último comentario visible del 2026-12-03. No se emitió acuse en este run ni se declararon corridas nuevas.
+
+### Clasificación de este run
+
+- **INSPECCIONADO:** contrato U7 vigente, tablero, Issue #465, gate, runner, pruebas, preparador entry-only, workflow, `.gitignore`, PR #8 y Actions de la rama activa.
+- **VERIFICADO:** cableado Z90 en el runner activo; existencia de 16 pruebas declaradas; incompatibilidad concreta entre salida ignorada y trigger push; F007 no apto; dos runs exploratorios del mismo case_id.
+- **NO EJECUTADO:** pytest, preparación de semillas, runner predictivo, workflows, custodia y corridas independientes.
+- **PENDIENTE ÚNICO PARA REABRIR F007:** cohorte de sujetos nuevos con fuentes primarias y fechas/cortes completos, entrada transportable por canal autorizado y custodia independiente sellada. No abrir destinos ni custodia desde el preparador.
