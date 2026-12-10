@@ -308,3 +308,17 @@ Lectura de los ocho workflows presentes en alterno/cameo-pesos. **No se disparó
 - `casos/fabrica/CALIBRACION_ACUMULADA.md` (blob `5c78d221924c06f984a60b60a8da7a66a4276eea`) reconcilia **n=40 independientes**, no 45 filas históricas: cinco F001_D022 repiten los mismos input_sha256 de F001. No permite calcular top-1/top-3 del ranking completo.
 - `casos/resultados/resultados.jsonl` (blob `deaf430df9d89b3b2b507c6eafada98a736226b9`) contiene 62 registros JSON válidos; fechas entre 2026-10-24 y 2026-11-14. Registros F007 encontrados en ese JSONL: 0. Ninguna corrida nueva se declara en este seguimiento.
 - **Estado #465:** orden permanente sigue PENDIENTE para corridas nuevas independientes; no se incrementa n, no se calibran pesos y no se reejecutan C01–C20.
+
+
+### Aclaración posterior — corrida exploratoria Andrew Ng (2026-12-02)
+
+La lectura del bus #465 y la recuperación del artifact de Actions confirman que sí hubo **una ejecución exploratoria real**, distinta de una simulación:
+
+- Run **46821931594**, job `ejecutar`: `completed / success`; head branch `alterno/cameo-pesos`, head SHA `23f5d11132092f5a6119b68e75ea72a66761c488`.
+- Artifact **15575174088**, `motor-u7-46821931594-1`, SHA-256 del ZIP `7b2ab0b345f16cf3dd1016d006af3d8fe2e5ebf89c2e906f607816907f428745`. Inventario: `entrada.json`, RESULT, RECIBO, CEB ledger + manifiesto y hashes; no hay archivo de destino, desenlace ni custodia dentro del ZIP.
+- `case_id=EXPLORATORIO_ANDREW_NG_20261202`, corte vivo `Z=2026-12-02`, 5 cortes y fuentes primarias fechadas. RECIBO `COMPLETED`; guardian Z90 `PASS`; resultado `gate_z90.status=OK`.
+- Verificación local del artifact: SHA-256 de `entrada.json` coincide con `RECIBO.input_sha256` (`5328f212…029c886`); SHA-256 de RESULT coincide con `RECIBO.output_sha256` (`032971b9…109325a`); el CEB ledger coincide con el SHA del manifiesto (`555037e4…155c0e9b`), 16,200,133 bytes y 32,831 líneas.
+- **Clasificación:** EJECUTADO y artefactos VERIFICADOS como corrida exploratoria. **NO_CERTIFICADA_COMO_CIEGA/INDEPENDIENTE**: el propio input la define como pública/no ciega, no contiene destino sellado ni custodio independiente. No es F007, no es calibración y no incrementa n=40.
+- El run usó la versión declarada `V15.3_UNICO_WORKING_OPEN_HYPOTHESES_20261020_R1`; no se extrapola a una afirmación de rendimiento del motor actual ni a top-1/top-3.
+
+Esta aclaración corrige cualquier lectura de la nota anterior que pudiera sugerir que no hubo ejecución U7 alguna: sí hubo una exploratoria verificable el 2-dic; siguen siendo **0 corridas F007+ certificadas e independientes** en la evidencia revisada.
