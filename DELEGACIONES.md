@@ -374,3 +374,14 @@ Se releyó únicamente `casos/fabrica/semillas_lote_F007.py` (blob `850297da7a15
 ### Siguiente paso mínimo
 
 Sustituir F007 por sujetos nuevos con fuentes primarias fechadas, completar cada biografía conforme a R8 antes de formular H1/H2 y entregar las entradas a un custodio independiente para que selle destinos. Después de recibir el manifiesto/recibo de custodia y confirmar runner/CI, ejecutar casos nuevos uno por uno. Hasta entonces: **n sin incremento; cero corridas certificadas nuevas**.
+
+
+
+### Reconsulta de ejecución y custodia — 2026-12-10, 14:03 CDMX
+
+- Actions más reciente consultada: auditoría de corridas, run **48516987163**, iniciado 2026-12-10 09:40:35Z (03:40:35 CDMX), estado `completed/success`. Job `auditar` (149049533195) y todos sus pasos: `completed/success`. Es una auditoría del inventario de corridas; **no ejecutó el motor ni creó un caso**.
+- Issue maestro **#465** continúa `open`; `updated_at=2026-12-03T02:05:06Z`. El último comentario visible sigue siendo el acuse del 2-dic sobre `EXPLORATORIO_ANDREW_NG_20261202`; no hay entrega posterior de destino sellado por custodio independiente.
+- La ruta `u7-entry-only.yml` no se disparó ni aparece evidencia de una semilla nueva. No se ejecutó pytest, no se preparó entrada y no se invocó runner.
+- Repositorio `motor-u6-storage`: visibilidad actual consultada por API = `private`; coincide con la clasificación privada de memoria compartida en esta reconsulta.
+- **Resultado:** 0 casos nuevos certificados en esta reconsulta; n independiente no aumenta. F007 continúa rechazado por la evidencia ya documentada; C01–C20 permanecen fuera de alcance de reejecución.
+- **Siguiente paso mínimo verificable:** recibir un sujeto/case_id realmente nuevo con fuentes primarias fechadas aptas y, por separado, un custodio independiente identificado que acepte sellar el destino. Después preparar únicamente la entrada con la ruta entry-only; no ejecutar hasta que el recibo de custodia y el runner estén verificados.
