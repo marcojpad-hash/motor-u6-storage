@@ -286,3 +286,25 @@ Lectura de los ocho workflows presentes en alterno/cameo-pesos. **No se disparó
 - **VERIFICADO:** cableado Z90 en el runner activo; existencia de 16 pruebas declaradas; incompatibilidad concreta entre salida ignorada y trigger push; F007 no apto; dos runs exploratorios del mismo case_id.
 - **NO EJECUTADO:** pytest, preparación de semillas, runner predictivo, workflows, custodia y corridas independientes.
 - **PENDIENTE ÚNICO PARA REABRIR F007:** cohorte de sujetos nuevos con fuentes primarias y fechas/cortes completos, entrada transportable por canal autorizado y custodia independiente sellada. No abrir destinos ni custodia desde el preparador.
+
+
+## Seguimiento ChatGPT — 2026-12-10 · revalidación U7
+
+### Autoridad y compuerta Z90
+
+- Se leyó la autoridad vigente `docs/CONTRATOS_OPERATIVOS_V7.md` (blob `fa76649282dbbe02747eb9b3c88d7ee60d5961b4`, consolidada 2026-11-26). Sustituye los contratos históricos anteriores.
+- `motor/calibracion/gate_z90.py` (blob `5d4627514e7aa33500183fc395b6795bb4fb925d`) ya implementa cálculo de Z90 desde nacimiento/muerte y las reglas R8: primer corte exactamente en nacimiento, `window_start` de cada corte igual al nacimiento, cierres estrictamente crecientes y último corte exactamente en Z90. También valida evidencia y fechas de corte.
+- `motor/motor/MOTOR_V15_3_UNICO_20260927.py` (blob `e80e14bf709bddb3ce2d93b68508f43c077dcc1b`) contiene `_aplicar_gate_z90` y la invoca en `run()` inmediatamente después de `_validate_case`. La gate corre cuando el caso declara `gate_z` o `z_trabajo+modo_z`; si no lo declara, el contrato conserva el comportamiento anterior.
+- **Corrección de continuidad:** la nota del 20-nov que describía la gate como incompleta y el cableado como pendiente quedó superada por el contrato/código V7 posteriores. El gate está implementado y cableado condicionalmente. No ejecuté la suite en este run; las pruebas nombradas en el contrato son evidencia documental, no una ejecución mía.
+
+### Ruta entry-only y F007
+
+- Existe `casos/fabrica/preparar_entrada_solo.py` (blob `891e37a482207399f9f929824e0935486b4b95b1`). Acepta un JSON en `semillas_entrada/` y su salida prevista es solo `entradas_solo/<case_id>/entrada.json` + `entrada.sha256`; carga helpers puros, no carga destinos, no ejecuta el motor ni crea desenlaces. Incluye validación de duplicados visibles y advierte que el custodio debe comprobar identidades selladas C01–C20 en su índice privado.
+- **No ejecuté** esa ruta: no hay aún una semilla nueva, primaria y validada lista para entrada, ni se verificó una custodia independiente para aceptar el lote.
+- F007 sigue inválido como cohorte independiente: `semillas_lote_F007.py` (blob `850297da7a15af430ee4a7065e8579bd021b0174`) contiene 8 sujetos con 2 cortes por sujeto, referencias Wikipedia secundarias y etiquetas de preparador/custodio bajo el mismo actor GrokPrincipal. No abrir destinos/custodia; no ejecutar F007 ni contarlo.
+
+### Muestra y corridas
+
+- `casos/fabrica/CALIBRACION_ACUMULADA.md` (blob `5c78d221924c06f984a60b60a8da7a66a4276eea`) reconcilia **n=40 independientes**, no 45 filas históricas: cinco F001_D022 repiten los mismos input_sha256 de F001. No permite calcular top-1/top-3 del ranking completo.
+- `casos/resultados/resultados.jsonl` (blob `deaf430df9d89b3b2b507c6eafada98a736226b9`) contiene 62 registros JSON válidos; fechas entre 2026-10-24 y 2026-11-14. Registros F007 encontrados en ese JSONL: 0. Ninguna corrida nueva se declara en este seguimiento.
+- **Estado #465:** orden permanente sigue PENDIENTE para corridas nuevas independientes; no se incrementa n, no se calibran pesos y no se reejecutan C01–C20.
