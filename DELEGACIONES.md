@@ -343,3 +343,34 @@ Esta aclaración corrige cualquier lectura de la nota anterior que pudiera suger
 - Gate Z90 vigente en la rama activa calcula el corte desde nacimiento/muerte y valida ventanas y extremos; no se ejecutó su suite en este run.
 - **Resultado:** cero casos nuevos preparados/ejecutados; n independiente sin incremento; C01–C20 intactos. No se abre #465 con acuse fuera del cierre diario ni se cambia ningún PR.
 - **Siguiente paso mínimo:** fuente primaria individual admisible para un sujeto no repetido y confirmación de un custodio realmente independiente; luego preparar solo entrada mediante la ruta aislada y esperar destino sellado antes de cualquier corrida.
+
+
+## Revalidación ChatGPT — 2026-12-10
+
+La orden permanente #465 sigue **PENDIENTE** para corridas nuevas certificadas. No se preparó entrada, no se ejecutó runner y no se incrementó n.
+
+### Gate Z90: estado real actualizado
+
+- El contrato vigente es `docs/CONTRATOS_OPERATIVOS_V7.md`; la gate activa `motor/calibracion/gate_z90.py` (blob `5d4627514e7aa33500183fc395b6795bb4fb925d`) ya implementa R8: calcula Z90 desde nacimiento/muerte; exige fechas exactas; primer corte en nacimiento; `window_start` igual a nacimiento en cada corte; cierres estrictamente crecientes; último corte exactamente en Z90; `z_trabajo` y `z90_date` coincidentes. **La gate no está pendiente de implementar.**
+- PR #8 sigue OPEN, NOT MERGED y `mergeable=false`; no se hizo merge. La gate completa está en la rama activa, pero el runner estándar no debe considerarse habilitado por el PR abierto ni por la mera existencia del código.
+
+### F007: rechazo estructural confirmado sin abrir destinos
+
+Se releyó únicamente `casos/fabrica/semillas_lote_F007.py` (blob `850297da7a15af430ee4a7065e8579bd021b0174`):
+
+- Ocho sujetos; dos cortes por sujeto; las evidencias se declaran `tipo_fuente=secundaria` y usan Wikipedia.
+- Los cortes usan fechas parciales (`1886`, `1888-02`, etc.), no fechas exactas `YYYY-MM-DD`.
+- Las entradas no aportan `fecha_nacimiento`, `fecha_muerte`, `z90_date` ni `window_start`; el primer corte no es el nacimiento y el último no está fijado al Z90 calculado.
+- La gate vigente las rechaza por R8 y por la falta de fuentes primarias aptas. Los nombres de preparador y custodio comparten el actor base `GrokPrincipal`; no hay recibo externo que pruebe dos actores/procesos independientes.
+- No se abrió `destinos_lote_F007.py`, ninguna carpeta `custodia/`, ni desenlaces. F007 no se cuenta como cohorte independiente.
+
+### Ruta entry-only: existe, no equivale a corrida
+
+- `casos/fabrica/preparar_entrada_solo.py` existe (blob `891e37a482207399f9f929824e0935486b4b95b1`); escribe solo `entrada.json` y `entrada.sha256`, y no incluye destino.
+- Su suite `test_preparar_entrada_solo.py` existe (blob `6faa007e40a41c4648262df81302907c6c57fde6`); incluye rechazo de fuentes secundarias y campos de destino, además de pruebas de duplicados y escritura segura.
+- `.github/workflows/u7-entry-only.yml` existe (blob `d5976f48749e22bd5f27f8217e21801726e81496`); solo reacciona a JSON nuevos/modificados en `casos/fabrica/semillas_entrada/*.json`, genera un artefacto de entrada para custodia y declara explícitamente `engine_executed=false` y `custodian_acceptance_required=true`.
+- **No se ejecutaron pytest ni el workflow en este run.** No se creó semilla ni se disparó el workflow. La ruta reduce el acoplamiento preparador/destino, pero no reemplaza la fuente primaria, el sujeto/case_id nuevo, la custodia independiente ni el runner validado.
+
+### Siguiente paso mínimo
+
+Sustituir F007 por sujetos nuevos con fuentes primarias fechadas, completar cada biografía conforme a R8 antes de formular H1/H2 y entregar las entradas a un custodio independiente para que selle destinos. Después de recibir el manifiesto/recibo de custodia y confirmar runner/CI, ejecutar casos nuevos uno por uno. Hasta entonces: **n sin incremento; cero corridas certificadas nuevas**.
