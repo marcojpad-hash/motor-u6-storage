@@ -1,0 +1,100 @@
+name: U7 — preparar entradas aisladas (sin destino ni corrida)
+
+on:
+  push:
+    branches:
+      - "alterno/cameo-pesos"
+    paths:
+      - "casos/fabrica/semillas_entrada/*.json"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: u7-entry-only-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  preparar-entradas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout de la rama autorizada
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Preparar únicamente entradas Z
+        id: preparar
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$PUSH_BEFORE" =~ ^0+$ ]]; then
+            git ls-tree -r --name-only "$GITHUB_SHA" -- 'casos/fabrica/semillas_entrada/*.json' > /tmp/entry-seeds.txt
+          else
+            git diff --diff-filter=AM --name-only "$PUSH_BEFORE" "$GITHUB_SHA" -- 'casos/fabrica/semillas_entrada/*.json' > /tmp/entry-seeds.txt
+          fi
+          if [[ ! -s /tmp/entry-seeds.txt ]]; then
+            echo "No se encontraron semillas JSON nuevas/modificadas."
+            exit 1
+          fi
+          while IFS= read -r seed; do
+            [[ -n "$seed" ]] || continue
+            test -f "$seed"
+            python -B casos/fabrica/preparar_entrada_solo.py "$seed"
+          done < /tmp/entry-seeds.txt
+
+          export SEED_PATHS
+          SEED_PATHS="$(cat /tmp/entry-seeds.txt)"
+          export SEED_PATHS
+          python - <<'PY'
+          import json
+          import os
+          import zipfile
+          from pathlib import Path
+
+          seeds = [x for x in os.environ["SEED_PATHS"].splitlines() if x.strip()]
+          case_ids = []
+          for seed in seeds:
+              payload = json.loads(Path(seed).read_text(encoding="utf-8"))
+              cases = payload.get("cases") if isinstance(payload, dict) else None
+              if not isinstance(cases, list) or not cases:
+                  raise SystemExit(f"Semilla sin lista cases válida: {seed}")
+              case_ids.extend(str(case["case_id"]) for case in cases)
+
+          if len(case_ids) != len(set(case_ids)):
+              raise SystemExit("case_id duplicado entre archivos del mismo push")
+
+          manifest = {
+              "status": "ENTRY_ONLY_STAGED_CUSTODIAN_PENDING",
+              "run_id": os.environ.get("GITHUB_RUN_ID"),
+              "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+              "head_sha": os.environ.get("GITHUB_SHA"),
+              "ref": os.environ.get("GITHUB_REF"),
+              "seed_files": seeds,
+              "case_ids": case_ids,
+              "engine_executed": False,
+              "destination_included": False,
+              "custodian_acceptance_required": True
+          }
+          with zipfile.ZipFile("u7-entry-only-handoff.zip", "w", compression=zipfile.ZIP_DEFLATED) as archive:
+              for case_id in case_ids:
+                  base = Path("casos/fabrica/entradas_solo") / case_id
+                  for name in ("entrada.json", "entrada.sha256"):
+                      path = base / name
+                      if not path.is_file():
+                          raise SystemExit(f"Falta salida entry-only esperada: {path}")
+                      archive.write(path, arcname=f"{case_id}/{name}")
+              archive.writestr("HANDOFF_MANIFEST.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+          PY
+
+      - name: Publicar artifact de entrada para custodia independiente
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: u7-entry-only-${{ github.run_id }}-${{ github.run_attempt }}
+          path: u7-entry-only-handoff.zip
+          if-no-files-found: error
+          retention-days: 30
