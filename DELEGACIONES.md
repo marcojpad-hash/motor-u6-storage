@@ -332,3 +332,14 @@ Esta aclaración corrige cualquier lectura de la nota anterior que pudiera suger
 - Validación estática: YAML parseado correctamente con PyYAML 6.0.3; lectura de vuelta del archivo verificada. Consulta de Actions para el commit del workflow: cero runs, como se esperaba porque el cambio no toca la ruta de semillas. **No se disparó ni se ejecutó el workflow.**
 - El workflow existente `fabrica-lote-diario.yml` sigue sin usarse: su ruta `preparar-z` importa semillas y destinos en el mismo proceso, su ruta de corrida abre desenlaces y el cierre intenta `git push origin HEAD:main`. No cumple la autoridad de rama ni la separación de funciones.
 - **Resultado:** se resolvió documental y técnicamente el transporte de una futura preparación entry-only; todavía no hay semilla nueva apta, aceptación de custodio ni ejecución certificada. La nueva ruta no habilita ni autoriza saltarse esas compuertas.
+
+
+## Seguimiento ChatGPT — 2026-12-10, run 11
+
+- Contrato vigente confirmado: `docs/CONTRATOS_OPERATIVOS_V7.md`; el archivo raíz homónimo está archivado y no gobierna.
+- La ruta `preparar_entrada_solo.py` y su suite existen; el workflow `u7-entry-only.yml` solo transporta entradas nuevas/modificadas a un artifact. No se encontró run de ese workflow entre las diez Actions más recientes; no se disparó ni se ejecutó pytest.
+- F007 revalidado desde `semillas_lote_F007.py`: ocho sujetos; las evidencias están tipadas como secundarias/Wikipedia y preparador/custodio se asignan a `GrokPrincipal`. No acredita independencia ni fuentes primarias. No se abrió destino ni custodia.
+- Issue maestro #465: 39 comentarios; último acuse 2026-12-03, correspondiente al exploratorio Andrew Ng del 2-dic. El recibo/CEB/artefacto acreditan ejecución exploratoria, no corrida ciega certificada ni incremento de n; no hay entrega custodial independiente registrada después.
+- Gate Z90 vigente en la rama activa calcula el corte desde nacimiento/muerte y valida ventanas y extremos; no se ejecutó su suite en este run.
+- **Resultado:** cero casos nuevos preparados/ejecutados; n independiente sin incremento; C01–C20 intactos. No se abre #465 con acuse fuera del cierre diario ni se cambia ningún PR.
+- **Siguiente paso mínimo:** fuente primaria individual admisible para un sujeto no repetido y confirmación de un custodio realmente independiente; luego preparar solo entrada mediante la ruta aislada y esperar destino sellado antes de cualquier corrida.
