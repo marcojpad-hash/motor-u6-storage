@@ -322,3 +322,13 @@ La lectura del bus #465 y la recuperación del artifact de Actions confirman que
 - El run usó la versión declarada `V15.3_UNICO_WORKING_OPEN_HYPOTHESES_20261020_R1`; no se extrapola a una afirmación de rendimiento del motor actual ni a top-1/top-3.
 
 Esta aclaración corrige cualquier lectura de la nota anterior que pudiera sugerir que no hubo ejecución U7 alguna: sí hubo una exploratoria verificable el 2-dic; siguen siendo **0 corridas F007+ certificadas e independientes** en la evidencia revisada.
+
+
+### Transporte entry-only añadido — 2026-12-10
+
+- Se añadió `.github/workflows/u7-entry-only.yml` en la rama autorizada; commit `799a99c09d90e539722a820c512858b6aa85bc5c`, blob leído de vuelta `d5976f48749e22bd5f27f8217e21801726e81496`.
+- Disparador limitado a push en `alterno/cameo-pesos` cuando cambia `casos/fabrica/semillas_entrada/*.json`. Ejecuta solo `preparar_entrada_solo.py`; empaqueta las entradas de ese push (`entrada.json` + `entrada.sha256`) y un manifiesto `ENTRY_ONLY_STAGED_CUSTODIAN_PENDING` en un artifact de 30 días.
+- Seguridad de la ruta: `permissions: contents: read`, checkout con `persist-credentials: false`; sin secretos, sin destinos, sin desenlaces, sin invocar `fabrica.py preparar-z` ni `fabrica.py correr`, sin ejecutar el motor y sin `git push`. La carpeta `entradas_solo/` sigue ignorada por Git; el artifact es el transporte sin versionar entradas.
+- Validación estática: YAML parseado correctamente con PyYAML 6.0.3; lectura de vuelta del archivo verificada. Consulta de Actions para el commit del workflow: cero runs, como se esperaba porque el cambio no toca la ruta de semillas. **No se disparó ni se ejecutó el workflow.**
+- El workflow existente `fabrica-lote-diario.yml` sigue sin usarse: su ruta `preparar-z` importa semillas y destinos en el mismo proceso, su ruta de corrida abre desenlaces y el cierre intenta `git push origin HEAD:main`. No cumple la autoridad de rama ni la separación de funciones.
+- **Resultado:** se resolvió documental y técnicamente el transporte de una futura preparación entry-only; todavía no hay semilla nueva apta, aceptación de custodio ni ejecución certificada. La nueva ruta no habilita ni autoriza saltarse esas compuertas.
