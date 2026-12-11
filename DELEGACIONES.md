@@ -398,3 +398,15 @@ Sustituir F007 por sujetos nuevos con fuentes primarias fechadas, completar cada
 - **Bloqueo concreto:** falta una cohorte nueva elegible con fuentes primarias fechadas para cada corte y un destino sellado entregado por custodio independiente. La ruta entry-only ya existe; no es el bloqueo actual.
 - **Privacidad:** el listado actual de GitHub devuelve `motor-u6-storage` como privado; la discrepancia anotada el 2-dic como público no se reproduce en la visibilidad actual consultada el 10-dic. No se cambiaron permisos.
 - **Límites preservados:** sin tocar Engine V5, catálogo 244, pesos, FREEZE, C01–C20, destinos ni custodia; sin merge ni ejecución simulada.
+
+
+## Seguimiento ChatGPT — 2026-12-11, revalidación 10:04 CDMX
+
+- Contrato vigente confirmado: `docs/CONTRATOS_OPERATIVOS_V7.md` (blob `fa76649282dbbe02747eb9b3c88d7ee60d5961b4`). El archivo histórico `CONTRATO_OPERATIVO_RAMA_VIGENTE.md` no es autoridad; el contrato vigente identifica U7 como nombre operativo.
+- **Separación entry-only:** existe `casos/fabrica/preparar_entrada_solo.py` (blob `891e37a482207399f9f929824e0935486b4b95b1`). Su código escribe únicamente `entrada.json` y `entrada.sha256`; no importa destinos ni ejecuta el motor. La suite `test_preparar_entrada_solo.py` existe en esta rama. No se ejecutó pytest en este run; por tanto, no se declara suite aprobada en este corte.
+- **Gate Z90:** el archivo de la rama activa contiene cálculo de Z90 desde nacimiento/muerte y validación R8 de primer corte en nacimiento, ventanas con inicio en nacimiento, cierres crecientes y último corte exactamente en Z90. Esto actualiza el diagnóstico antiguo de gate incompleta; no acredita por sí mismo corrida ciega ni custodia.
+- **F007 / cohorte:** no se preparó ni ejecutó. La ruta entry-only no sustituye fuentes primarias aptas, revisión de duplicados por custodio, destino separado y sello independiente. No abrir destinos/custodia; no reejecutar C01–C20; n no aumenta.
+- **Actions:** el run más reciente visible en `motor-u6-storage` es auditoría programada sobre `main` (#48706302640, SUCCESS, 2026-12-11 03:30:32Z); no es ejecución U7 ni prueba de entry-only. No se dispararon workflows.
+- **Issue maestro #465:** consultado en solo lectura; continúa abierto. No se emitió acuse de cierre diario en este corte.
+
+**Clasificación:** EJECUTADO = lecturas de contrato, tablero, código entry-only, gate y suite; VERIFICADO = blobs y contenido leídos desde la rama activa; NO EJECUTADO = pytest, preparación, corrida y workflows; PENDIENTE = cohorte nueva con fuentes primarias y custodio independiente que entregue destino sellado.
