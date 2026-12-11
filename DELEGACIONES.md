@@ -385,3 +385,16 @@ Sustituir F007 por sujetos nuevos con fuentes primarias fechadas, completar cada
 - Repositorio `motor-u6-storage`: visibilidad actual consultada por API = `private`; coincide con la clasificación privada de memoria compartida en esta reconsulta.
 - **Resultado:** 0 casos nuevos certificados en esta reconsulta; n independiente no aumenta. F007 continúa rechazado por la evidencia ya documentada; C01–C20 permanecen fuera de alcance de reejecución.
 - **Siguiente paso mínimo verificable:** recibir un sujeto/case_id realmente nuevo con fuentes primarias fechadas aptas y, por separado, un custodio independiente identificado que acepte sellar el destino. Después preparar únicamente la entrada con la ruta entry-only; no ejecutar hasta que el recibo de custodia y el runner estén verificados.
+
+
+## Seguimiento ChatGPT — 2026-12-10, operador autónomo
+
+- **Orden #465:** revisada en solo lectura; el acuse diario de este corte se emite por el canal autorizado. No se declara corrida nueva ni se incrementa n.
+- **F007:** releída `casos/fabrica/semillas_lote_F007.py` (blob `850297da7a15af430ee4a7065e8579bd021b0174`): conserva ocho sujetos, dos cortes y referencias Wikipedia secundarias. No es cohorte apta para certificación independiente. No se abrió ni consultó ningún archivo de custodia o destinos.
+- **Separación de funciones:** se verificó que existe `casos/fabrica/preparar_entrada_solo.py` (blob `891e37a482207399f9f929824e0935486b4b95b1`), ruta aislada cuyo contrato declara que solo escribe `entrada.json` y `entrada.sha256`; carga helpers puros y no carga destinos ni ejecuta el motor. No se invocó porque no hay cohorte nueva con fuentes primarias aptas y custodia independiente entregada.
+- **Z90:** la gate vigente en esta rama contiene implementación R8 para biografía cerrada: calcula Z90 desde nacimiento/muerte, exige ventana desde nacimiento, primer corte en nacimiento, cierres crecientes y último corte exactamente en Z90. El runner estándar inspeccionado es `motor/correr_estandar.py`; esta lectura de código no se presenta como corrida ni como prueba de integración end-to-end.
+- **Ejecución verificable más reciente en el bus:** el acuse del 2026-12-02 documenta `EXPLORATORIO_ANDREW_NG_20261202`, run Actions `46821931594`, con RESULT/RECIBO/CEB/manifiesto verificados; fue exploratorio, no F007 ciego, y no incrementa n independiente. No se atribuye una corrida posterior.
+- **Conteo de este corte:** 0 casos independientes F007+ ejecutados; 0 incremento de n; 1 caso exploratorio histórico verificado (2-dic). C01–C20 no se reejecutaron.
+- **Bloqueo concreto:** falta una cohorte nueva elegible con fuentes primarias fechadas para cada corte y un destino sellado entregado por custodio independiente. La ruta entry-only ya existe; no es el bloqueo actual.
+- **Privacidad:** el listado actual de GitHub devuelve `motor-u6-storage` como privado; la discrepancia anotada el 2-dic como público no se reproduce en la visibilidad actual consultada el 10-dic. No se cambiaron permisos.
+- **Límites preservados:** sin tocar Engine V5, catálogo 244, pesos, FREEZE, C01–C20, destinos ni custodia; sin merge ni ejecución simulada.
