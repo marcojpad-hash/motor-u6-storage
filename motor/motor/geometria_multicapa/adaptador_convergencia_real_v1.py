@@ -86,6 +86,8 @@ def tusi_bloque(ids, X, fams, dps, tusi, rng, cuts, motor):
     def tabla(D, pares):
         filas = []
         for a, b, da, db in pares:
+            # El motor y el módulo local reciben exactamente los mismos pasos válidos.
+            da, db = G.normalizar_serie_tusi(da, db, politica="excluir_none")
             t, n = tusi(da, db)
             if t is None: continue
             nul = []
@@ -93,7 +95,7 @@ def tusi_bloque(ids, X, fams, dps, tusi, rng, cuts, motor):
                 q = db[:]; rng.shuffle(q); tn, _ = tusi(da, q)
                 if tn is not None: nul.append(tn)
             mu = np.mean(nul) if nul else None; sd = np.std(nul) if nul else None
-            loc = G.tusi_local_coupling([0 if x is None else x for x in da], [0 if y is None else y for y in db])
+            loc = G.tusi_local_coupling(da, db)
             filas.append({"par": [a, b], "tusi_motor": R(t, 4), "n_pasos_vivos": n, "z_vs_nulo": R((t - mu) / sd, 3) if sd else None,
                           "tusi_local_modulo_externo": R(loc["mean_local_index"], 4)})
         return filas

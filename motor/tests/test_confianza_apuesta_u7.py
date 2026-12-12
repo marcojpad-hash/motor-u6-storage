@@ -101,3 +101,15 @@ def test_semiotica_does_not_turn_contra_tokens_into_positive_support(tmp_path):
         out = sem.revisar({'cuts':[{'id':'C1','P':[['contradice',0.8]],'A':[],'C':[]}]}, {})
     assert out['por_familia']['F']['score'] == -0.4
     assert out['por_familia']['F']['contra'] == 0.4
+
+# La suite de contratos ejecuta este archivo; importar aquí las regresiones
+# cruzadas para que CI cubra también predictibilidad, TUSI y StinkBox.
+from test_regresiones_cuatro_fallos import (
+    test_confianza_recupera_cocina_anidada_y_no_iterar_no_aplica,
+    test_confianza_ignora_filas_no_diccionario_y_normaliza_ausencia,
+    test_predictibilidad_conserva_traza_de_familia_de_banda_ausente,
+    test_tusi_ambos_calculos_reciben_los_mismos_pasos_validos,
+    test_tusi_valida_longitud_politica_y_valores_no_finitos,
+    test_stinkbox_no_devuelve_ruta_si_no_se_creo_el_vault,
+    test_stinkbox_conserva_ruta_si_el_archivo_ya_existe,
+)

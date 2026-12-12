@@ -132,18 +132,63 @@ def finite_diagnostics(x: Any,eps=EPS)->dict:
       'undefined_correlation_count':int(valid.size-np.count_nonzero(valid)),
       'all_numeric_outputs_finite':bool(np.isfinite(speed).all() and np.isfinite(corr).all())}
 
-def tusi_local_coupling(a: Any,b: Any,eps=EPS)->dict:
+def normalizar_serie_tusi(
+    da: Sequence[Any],
+    db: Sequence[Any],
+    politica: str = "excluir_none",
+) -> tuple[list[float], list[float]]:
+    """Alinea pares TUSI una sola vez; None/NaN se excluyen por defecto.
+
+    'cero_en_none' conserva el paso y sustituye cada valor ausente por 0.
+    Las longitudes deben coincidir y no se admiten infinitos ni valores no numéricos.
+    """
+    if len(da) != len(db):
+        raise ValueError("Las series TUSI deben tener la misma longitud")
+    if politica not in ("excluir_none", "cero_en_none"):
+        raise ValueError(f"Política TUSI desconocida: {politica}")
+
+    out_a: list[float] = []
+    out_b: list[float] = []
+
+    for a, b in zip(da, db):
+        def ausente(valor):
+            if valor is None:
+                return True
+            try:
+                return math.isnan(float(valor))
+            except (TypeError, ValueError, OverflowError):
+                return False
+
+        a_vacio = ausente(a)
+        b_vacio = ausente(b)
+        if politica == "cero_en_none":
+            av = 0.0 if a_vacio else float(a)
+            bv = 0.0 if b_vacio else float(b)
+        else:
+            if a_vacio or b_vacio:
+                continue
+            av, bv = float(a), float(b)
+
+        if not math.isfinite(av) or not math.isfinite(bv):
+            raise ValueError("TUSI no admite valores infinitos")
+        out_a.append(av)
+        out_b.append(bv)
+
+    return out_a, out_b
+
+
+def tusi_local_coupling(a: Any, b: Any, eps=EPS, politica="excluir_none")->dict:
+    a, b = normalizar_serie_tusi(a, b, politica=politica)
     a=np.asarray(a,float); b=np.asarray(b,float)
-    if a.shape!=b.shape or a.ndim!=1 or not np.isfinite(a).all() or not np.isfinite(b).all(): raise ValueError('increments must be finite equal-length 1D arrays')
     den=np.abs(a)+np.abs(b); vals=[None if z<=eps else float(np.clip(1-abs(u+v)/z,0,1)) for u,v,z in zip(a,b,den)]
     good=[v for v in vals if v is not None]
     return {'local_indices':vals,'mean_local_index':float(np.mean(good)) if good else None,'valid_steps':len(good),'undefined_steps':len(vals)-len(good)}
 
 
-def tusi_aggregate_motor(a: Any,b: Any)->dict:
-    """Fórmula del motor (tusi_par_indice_exploratorio_v0_1 / puente_souriau._tusi): 1-|Σ(a+b)|/Σ(|a|+|b|),
-    sólo pasos con ambos definidos y no ambos cero; None si <2 pasos. Se recomienda usar la del motor directamente."""
-    pares=[(float(x),float(y)) for x,y in zip(a,b) if x is not None and y is not None and (x!=0 or y!=0)]
+def tusi_aggregate_motor(a: Any, b: Any, politica="excluir_none")->dict:
+    """TUSI agregado del motor: misma alineación de entrada; métrica agregada, no media local."""
+    a, b = normalizar_serie_tusi(a, b, politica=politica)
+    pares=[(float(x),float(y)) for x,y in zip(a,b) if (x!=0 or y!=0)]
     if len(pares)<2: return {'tusi':None,'n_pasos_vivos':len(pares)}
     num=abs(sum(x+y for x,y in pares)); den=sum(abs(x)+abs(y) for x,y in pares)
     return {'tusi':(1-num/den) if den else None,'n_pasos_vivos':len(pares)}

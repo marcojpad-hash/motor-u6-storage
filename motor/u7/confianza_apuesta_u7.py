@@ -21,6 +21,28 @@ MEZCLA = {"H1_DOMINANTE": 1.0, "H1_CON_COMPONENTES_DE_H2": 0.5, "MEZCLA_H1_H2_SI
 ACERO = {"SOBREVIVE": 0.0, "OBJECION_RESUELTA_EN_CIERRE": 0.5, "CAE": 1.0}
 
 
+def _obtener_cocina_abajo(resultado):
+    """Recupera la lista de emergentes desde la raíz o movimiento_de_fondo.
+
+    El contrato terminal de U4 convierte None en "NO_APLICA"; B6 solo
+    consume filas-diccionario y nunca debe iterar una cadena como si fueran filas.
+    """
+    if not isinstance(resultado, dict):
+        return []
+
+    valor = resultado.get("lo_que_se_cocina_abajo")
+    if not isinstance(valor, list) or not valor:
+        fondo = resultado.get("movimiento_de_fondo")
+        if isinstance(fondo, dict):
+            anidado = fondo.get("lo_que_se_cocina_abajo")
+            if isinstance(anidado, list) and anidado:
+                valor = anidado
+
+    if not isinstance(valor, list):
+        return []
+    return [fila for fila in valor if isinstance(fila, dict)]
+
+
 def _objeciones_unicas(cf):
     """Cuenta objeciones semánticamente únicas y no cobra C2 dos veces por el mismo acero."""
     rows = list(cf.get("objeciones") or [])
@@ -104,9 +126,16 @@ def calc(d):
         b5 = 1.0 if hs == h1 else 0.5 if (hs == h2 or hs in set_f) else 0.0
     det["B5"] = {"H1_sin_ultimo": hs, "retenido_hit": e.get("hit_H"), "retenido_usable": retenido_usable}
     # B6 fondo: emergentes que no compiten (acero inverso) y ausencia de corriente fuerte fuera del top5
-    ab = d.get("lo_que_se_cocina_abajo") or []
+    ab = _obtener_cocina_abajo(d)
     if ab:
-        nocomp = sum(1 for a in ab if (a.get("inverso") or {}).get("acero_inverso_vs_eje") in ("COMPLEMENTA_AL_EJE", "REDUNDANTE_CON_EJE", "EQUIVALENTE_AL_EJE", "NO_APLICA")) / len(ab)
+        nocomp = sum(
+            1 for a in ab
+            if isinstance(a.get("inverso"), dict)
+            and a["inverso"].get("acero_inverso_vs_eje") in (
+                "COMPLEMENTA_AL_EJE", "REDUNDANTE_CON_EJE",
+                "EQUIVALENTE_AL_EJE", "NO_APLICA"
+            )
+        ) / len(ab)
         fuera = sum(1 for a in ab if a.get("donde_esta_abajo") == "ARRIBA_EN_TABLERO_PERO_FUERA_DEL_TOP5_020") / len(ab)
         b6 = (nocomp + (1 - fuera)) / 2
     else: nocomp = fuera = None; b6 = 0.5
