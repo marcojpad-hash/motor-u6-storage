@@ -140,7 +140,10 @@ def test_tusi_valida_longitud_politica_y_valores_no_finitos():
     assert a == [0.0] and b == [0.3]
 
 
-def test_stinkbox_no_devuelve_ruta_si_no_se_creo_el_vault(tmp_path):
+def test_stinkbox_no_devuelve_ruta_si_no_se_creo_el_vault(tmp_path, monkeypatch):
+    # El repositorio incluye tokens descubiertos persistentes; aislarlos para
+    # probar el caso realmente vacío sin escribir un vault por ese store.
+    monkeypatch.setattr(STINK, "__file__", str(tmp_path / "stinkbox_transport_v0_2.py"))
     patterns = tmp_path / "patterns.json"
     patterns.write_text("{}", encoding="utf-8")
     root = tmp_path / "vaults"
