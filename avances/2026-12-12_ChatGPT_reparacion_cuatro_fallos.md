@@ -44,9 +44,14 @@ Destino previsto: `alterno/cameo-pesos`.
 
 Ambos hashes coinciden con el manifiesto y las reglas del repositorio. No se modificaron.
 
-## Pruebas: 0 passed, 0 skipped, 0 failed (NO EJECUTADAS)
+## Pruebas y CI
 
-La suite de regresión quedó escrita, pero no se ejecutó en esta sesión: el entorno de contenedor no pudo resolver `github.com` al intentar clonar el repositorio. No se declara PASS ni suite verde. La verificación realizada aquí fue de lectura posterior de los archivos y cálculo de sus hashes SHA-256; falta una ejecución de pytest/CI.
+- Workflow **Motor runner contract tests**, run #119 (`48950530407`), commit de PR `7ab4a8d4ef0d8c4042c04ac6ccf1ad8ca544efb1`: conclusión SUCCESS. Los pasos de pytest contractual y regeneración/inspección de manifiestos terminaron SUCCESS.
+- Ese run comenzó antes del commit que conectó las siete regresiones nuevas con `test_confianza_apuesta_u7.py`; por tanto, **no ejecutó las siete regresiones de este parche**.
+- Suite nueva de siete regresiones: 0 passed, 0 skipped, 0 failed (**NO EJECUTADA**). No se declara PASS de esa suite ni de la versión final por CI.
+- No apareció un workflow asociado al merge commit `511deab43689366040a768673b819fc0ccaa8f3f`. El intento local de clonar el repositorio tampoco pudo resolver `github.com`.
+
+La verificación final sí releyó los siete archivos modificados/de prueba en `alterno/cameo-pesos`; sus SHA-256 coinciden con `motor/SHA256SUMS_MOTOR.txt`. Engine V5 y el catálogo 244 coinciden con sus hashes canónicos.
 
 ## Commits de implementación
 
@@ -58,4 +63,4 @@ La suite de regresión quedó escrita, pero no se ejecutó en esta sesión: el e
 - `f00081cfbc2ccb71b4f1fb537653d308fea3aa50` — pruebas de regresión.
 - `e07bcf1d23899ee81397d89a86c5a1869e0dc204` — manifiesto SHA-256.
 
-Estado: MODIFICADO y releído en la rama de reparación. Pendiente ejecución automatizada y merge a `alterno/cameo-pesos`.
+Estado: **INTEGRADO** mediante PR #42 en `alterno/cameo-pesos`, merge commit `511deab43689366040a768673b819fc0ccaa8f3f`. Código, pruebas y manifiesto releídos en la rama operativa; las siete regresiones nuevas siguen pendientes de ejecución CI.
