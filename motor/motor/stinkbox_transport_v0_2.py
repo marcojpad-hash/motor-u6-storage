@@ -450,7 +450,11 @@ def capture_and_transport(*, case_id: str, root: str | Path, motor_output: Mappi
     if pred_state and not repeticion:
         box.record_latency(state=pred_state.get("state", "UNKNOWN"), reason=pred_state.get("reason", ""))
     transported = box.transport(patterns_path, extra_tokens=persistent["tokens"])
-    transported["vault_path"] = str(box.path)
+    vault_exists = box.path.is_file()
+    transported["vault_path"] = str(box.path) if vault_exists else None
+    transported["persisted"] = vault_exists
+    transported["exists"] = vault_exists
+    transported["noop"] = not vault_exists
     transported["persistent_neighbor_tokens"] = list(box.data.get("persistent_neighbor_tokens") or [])
     transported["persistent_neighbor_lights"] = list(box.data.get("persistent_neighbor_lights") or [])
     transported["persistent_neighbor_activation_events"] = list(box.data.get("persistent_neighbor_activation_events") or [])
