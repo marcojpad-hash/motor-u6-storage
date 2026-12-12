@@ -242,6 +242,12 @@ def set_necesario_suficiente(result, case, patterns, escala, theta=THETA_COBERTU
     for g in banda.get("grupos_casi_igualdad") or []:
         if eje in (g.get("miembros_orden_rank_fusion") or []):
             banda_eje = [eje] + [m for m in g.get("orden_final") or g.get("miembros_orden_rank_fusion") or [] if m != eje]
+    # La banda puede conservar familias fuera de candidates (p. ej. FAM_OUT_OF_TOP10).
+    # Se registran, pero solo las candidatas pueden entrar al set porque solo ellas
+    # tienen inversión, cobertura y rank_fusion calculados en esta llamada.
+    banda_eje = list(dict.fromkeys(banda_eje))
+    banda_eje_fuera_candidatas = [n for n in banda_eje if n not in cands]
+    banda_eje_candidatas = [n for n in banda_eje if n in cands]
     inv, cortes, W = paso_inverso(case, cands, patterns, eje)
     def mass(s): return sum(W[k] for k in s)
     def cov(S):
@@ -249,8 +255,10 @@ def set_necesario_suficiente(result, case, patterns, escala, theta=THETA_COBERTU
         for n in S: u |= inv[n]["_expl"]
         return u
     U = cov(cands); MU = mass(U); MT = sum(W.values())
-    S = list(banda_eje); motivo = {eje: "eje (H1 del orden del motor, cierre 020)"}
-    for m in banda_eje[1:]: motivo[m] = "en banda de casi igualdad con el eje (no separada a la resolución del motor)"
+    S = list(banda_eje_candidatas); motivo = {eje: "eje (H1 del orden del motor, cierre 020)"}
+    for m in banda_eje_candidatas:
+        if m != eje:
+            motivo[m] = "en banda de casi igualdad con el eje (no separada a la resolución del motor)"
     pasos = []
     while MU > 0 and mass(cov(S)) < theta * MU - 1e-12:
         rest = [n for n in cands if n not in S]
@@ -273,11 +281,16 @@ def set_necesario_suficiente(result, case, patterns, escala, theta=THETA_COBERTU
             pasos.append({"agrega": best, "corte_unico": cid})
     podados = []
     for n in list(reversed(S)):
-        if n == eje or n in banda_eje: continue
+        if n == eje or n in banda_eje_candidatas: continue
         S2 = [m for m in S if m != n]
         if mass(cov(S2)) >= theta * MU - 1e-12 and cortes_expl(S2) >= cortes_expl(S):
             S = S2; podados.append({"quita": n, "motivo": "redundante: sin él se mantiene la suficiencia y ningún corte queda sin explicar"}); motivo.pop(n, None)
-    S = sorted(S, key=lambda n: (n != eje, cands.index(n)))
+    indice_cand = {nombre: idx for idx, nombre in enumerate(cands)}
+    fuera_rango = len(cands)
+    S = sorted(
+        S,
+        key=lambda n: (n != eje, indice_cand.get(n, fuera_rango), str(n)),
+    )
     suma_rf = sum(rf[n] for n in S) or 1.0
     ph = escala.get("por_hipotesis") or {}
     miembros = []
@@ -309,7 +322,8 @@ def set_necesario_suficiente(result, case, patterns, escala, theta=THETA_COBERTU
                "criterio": {"theta_cobertura": theta,
                             "regla": "S = eje (H1 del motor) + candidatas en su banda de casi igualdad (020); se agrega por mayor cobertura marginal de evidencia (masa de tokens del input explicados por tokens_favor del 244) hasta cubrir >= theta de lo que cubren todas las publicadas; se agrega toda candidata que explique un corte que ningún miembro explica; se poda (fuera de banda) quien sea redundante. No son excluyentes: el eje gana el orden; los demás son componentes.",
                             "unidad_cobertura": "masa = suma de pesos del input (corte, eje, token) que caen en tokens_favor de la familia"},
-               "eje": eje, "n": len(S), "miembros": miembros, "excluidas": excluidas, "pasos": pasos, "podados": podados,
+               "eje": eje, "n": len(S), "miembros": miembros, "excluidas": excluidas, "pasos": pasos,
+               "familias_banda_ausentes_de_candidatas": banda_eje_fuera_candidatas, "podados": podados,
                "cobertura_set_frac_de_lo_cubrible": round(mass(cov(S)) / MU, 4) if MU else 0.0,
                "cobertura_set_frac_del_input": round(mass(cov(S)) / MT, 4) if MT else 0.0,
                "cubrible_por_todas_frac_del_input": round(MU / MT, 4) if MT else 0.0,
