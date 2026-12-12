@@ -113,3 +113,4 @@ from test_regresiones_cuatro_fallos import (
     test_stinkbox_no_devuelve_ruta_si_no_se_creo_el_vault,
     test_stinkbox_conserva_ruta_si_el_archivo_ya_existe,
 )
+# CI trigger: run the seven cross-module regressions added in PR #42.
