@@ -29,8 +29,8 @@ Destino previsto: `alterno/cameo-pesos`.
   - sha256 antes: `7b9f761299ce21acb50f4859a31c852f6a28bec792fc3b8f3e021b8abfbdb161`
   - sha256 después: `1c2a71ecabc02ef81f4507ce3f522dbef4446fb652089eee93fe657f7a2a5202`
 
-- `motor/tests/test_regresiones_cuatro_fallos.py` — se añadieron siete pruebas que cubren fallback raíz/anidado y `NO_APLICA`, familia fuera de candidatas, alineación TUSI con `None/NaN`, validaciones y vault inexistente/existente.
-  - sha256 después: `cf58aa6b1168377e245aa34785b6d83f2678a3fd06facacf1e2dbb81320e922e`
+- `motor/tests/test_regresiones_cuatro_fallos.py` — se añadieron siete pruebas que cubren fallback raíz/anidado y `NO_APLICA`, familia fuera de candidatas, alineación TUSI con `None/NaN`, validaciones y vault inexistente/existente. El caso StinkBox vacío aísla el archivo de tokens descubiertos del repositorio para que el fixture represente un store realmente vacío.
+  - sha256 después: `6d69ffadee4dea36c7f7c7fc3f1b04eed65e381500b608a19fceb6a935d4fddf`
 
 - `motor/SHA256SUMS_MOTOR.txt` — se actualizaron los hashes de los cinco módulos y se añadió el hash de la nueva suite de regresión.
 
