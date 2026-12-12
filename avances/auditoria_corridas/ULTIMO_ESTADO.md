@@ -4,6 +4,15 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 
 | Run | Workflow | Evento | Creación CDMX | Inicio CDMX | Fin CDMX | Duración (s) | Estado |
 |---:|---|---|---|---|---|---:|---|
+| 48951139459 | Motor runner contract tests | pull_request | 2026-12-12T02:14:13-06:00 | 2026-12-12T02:14:13-06:00 | 2026-12-12T02:15:58-06:00 | 105.0 | success |
+| 48951116944 | Motor runner contract tests | push | 2026-12-12T02:13:58-06:00 | 2026-12-12T02:13:58-06:00 | 2026-12-12T02:15:27-06:00 | 89.0 | success |
+| 48950674599 | Motor runner contract tests | push | 2026-12-12T02:08:59-06:00 | 2026-12-12T02:08:59-06:00 | 2026-12-12T02:10:41-06:00 | 102.0 | success |
+| 48950623552 | Motor runner contract tests | pull_request | 2026-12-12T02:08:23-06:00 | 2026-12-12T02:08:23-06:00 | 2026-12-12T02:10:28-06:00 | 125.0 | success |
+| 48950602391 | Motor runner contract tests | pull_request | 2026-12-12T02:08:09-06:00 | 2026-12-12T02:08:09-06:00 | 2026-12-12T02:10:08-06:00 | 119.0 | success |
+| 48950530407 | Motor runner contract tests | pull_request | 2026-12-12T02:07:18-06:00 | 2026-12-12T02:07:18-06:00 | 2026-12-12T02:08:51-06:00 | 93.0 | success |
+| 48950512659 | Motor runner contract tests | pull_request | 2026-12-12T02:07:06-06:00 | 2026-12-12T02:07:06-06:00 | 2026-12-12T02:09:09-06:00 | 123.0 | success |
+| 48950441842 | Motor runner contract tests | pull_request | 2026-12-12T02:06:17-06:00 | 2026-12-12T02:06:17-06:00 | 2026-12-12T02:08:19-06:00 | 122.0 | success |
+| 48873775322 | Auditoría de corridas Motor U6 | schedule | 2026-12-11T14:55:03-06:00 | 2026-12-11T14:55:03-06:00 | 2026-12-11T14:55:34-06:00 | 31.0 | success |
 | 48706302640 | Auditoría de corridas Motor U6 | schedule | 2026-12-10T21:30:32-06:00 | 2026-12-10T21:30:32-06:00 | 2026-12-10T21:31:08-06:00 | 36.0 | success |
 | 48516987163 | Auditoría de corridas Motor U6 | schedule | 2026-12-10T03:40:35-06:00 | 2026-12-10T03:40:35-06:00 | 2026-12-10T03:41:08-06:00 | 33.0 | success |
 | 48404437392 | Auditoría de corridas Motor U6 | schedule | 2026-12-09T15:02:02-06:00 | 2026-12-09T15:02:02-06:00 | 2026-12-09T15:02:34-06:00 | 32.0 | success |
@@ -19,8 +28,6 @@ Ventana: últimos 7 días. Horas mostradas en America/Mexico_City; marcas UTC co
 | 47558529093 | Auditoría de corridas Motor U6 | schedule | 2026-12-05T13:15:28-06:00 | 2026-12-05T13:15:28-06:00 | 2026-12-05T13:16:00-06:00 | 32.0 | success |
 | 47517463552 | github_actions in /. - Update #1758564744 | dynamic | 2026-12-05T06:01:43-06:00 | 2026-12-05T06:01:43-06:00 | 2026-12-05T06:02:21-06:00 | 38.0 | success |
 | 47517463408 | pip in /. - Update #1758564763 | dynamic | 2026-12-05T06:01:43-06:00 | 2026-12-05T06:01:43-06:00 | 2026-12-05T06:02:32-06:00 | 49.0 | success |
-| 47510843790 | Auditoría de corridas Motor U6 | schedule | 2026-12-05T04:43:43-06:00 | 2026-12-05T04:43:43-06:00 | 2026-12-05T04:44:28-06:00 | 45.0 | success |
-| 47463692660 | Auditoría de corridas Motor U6 | schedule | 2026-12-04T19:48:31-06:00 | 2026-12-04T19:48:31-06:00 | 2026-12-04T19:49:08-06:00 | 37.0 | success |
 
 ## Fallos y cancelaciones
 
