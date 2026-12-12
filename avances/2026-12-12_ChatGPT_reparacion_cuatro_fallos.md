@@ -46,12 +46,13 @@ Ambos hashes coinciden con el manifiesto y las reglas del repositorio. No se mod
 
 ## Pruebas y CI
 
-- Workflow **Motor runner contract tests**, run #119 (`48950530407`), commit de PR `7ab4a8d4ef0d8c4042c04ac6ccf1ad8ca544efb1`: conclusión SUCCESS. Los pasos de pytest contractual y regeneración/inspección de manifiestos terminaron SUCCESS.
-- Ese run comenzó antes del commit que conectó las siete regresiones nuevas con `test_confianza_apuesta_u7.py`; por tanto, **no ejecutó las siete regresiones de este parche**.
-- Suite nueva de siete regresiones: 0 passed, 0 skipped, 0 failed (**NO EJECUTADA**). No se declara PASS de esa suite ni de la versión final por CI.
-- No apareció un workflow asociado al merge commit `511deab43689366040a768673b819fc0ccaa8f3f`. El intento local de clonar el repositorio tampoco pudo resolver `github.com`.
+- Workflow **Motor runner contract tests**, run #124 (`48951139459`), disparado por PR #43 sobre la integración de PR #42: **SUCCESS**.
+- Pytest contractual ejecutó la suite completa configurada por el workflow, incluyendo las siete regresiones nuevas importadas desde `test_confianza_apuesta_u7.py`: **164 passed, 0 failed, 90.10 s**.
+- Los ocho pasos del job terminaron correctamente. También pasaron la regeneración e inspección de manifiestos, la carga del artefacto de verificación y el registro de hashes SHA-256.
+- Artefacto de manifiestos: [motor-u6-manifests-48951139459](https://github.com/marcojpad-hash/motor-u6-storage/actions/runs/48951139459/artifacts/16606498996).
+- Run #119 (`48950530407`) era anterior a la conexión de las siete regresiones y no se usa como evidencia de esta validación final.
 
-La verificación final sí releyó los siete archivos modificados/de prueba en `alterno/cameo-pesos`; sus SHA-256 coinciden con `motor/SHA256SUMS_MOTOR.txt`. Engine V5 y el catálogo 244 coinciden con sus hashes canónicos.
+La validación CI final queda acreditada por el run #124. La regeneración de manifiestos se inspeccionó y se subió como artefacto de Actions; no se incorporaron automáticamente los archivos regenerados al repositorio. Engine V5 y el catálogo 244 permanecen sin cambios en el parche de reparación.
 
 ## Commits de implementación
 
@@ -63,4 +64,4 @@ La verificación final sí releyó los siete archivos modificados/de prueba en `
 - `f00081cfbc2ccb71b4f1fb537653d308fea3aa50` — pruebas de regresión.
 - `e07bcf1d23899ee81397d89a86c5a1869e0dc204` — manifiesto SHA-256.
 
-Estado: **INTEGRADO** mediante PR #42 en `alterno/cameo-pesos`, merge commit `511deab43689366040a768673b819fc0ccaa8f3f`. Código, pruebas y manifiesto releídos en la rama operativa; las siete regresiones nuevas siguen pendientes de ejecución CI.
+Estado: **INTEGRADO Y VALIDADO** mediante PR #42 en `alterno/cameo-pesos`, merge commit `511deab43689366040a768673b819fc0ccaa8f3f`. El run #124 ejecutó la suite contractual con las siete regresiones incluidas: 164 passed, 0 failed.
