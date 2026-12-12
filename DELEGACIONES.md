@@ -410,3 +410,15 @@ Sustituir F007 por sujetos nuevos con fuentes primarias fechadas, completar cada
 - **Issue maestro #465:** consultado en solo lectura; continúa abierto. No se emitió acuse de cierre diario en este corte.
 
 **Clasificación:** EJECUTADO = lecturas de contrato, tablero, código entry-only, gate y suite; VERIFICADO = blobs y contenido leídos desde la rama activa; NO EJECUTADO = pytest, preparación, corrida y workflows; PENDIENTE = cohorte nueva con fuentes primarias y custodio independiente que entregue destino sellado.
+
+## Seguimiento ChatGPT — 2026-12-11, revalidación 20:01 CDMX
+
+- Rama de trabajo verificada: `alterno/cameo-pesos`, HEAD `5b7912c2572c8fe80a68bfe27c60f51d68ed616a`. `main` se consultó solo para instrucciones y estado de Actions; no se escribió ni se cambió de rama.
+- Issue maestro #465 consultado en solo lectura: continúa abierto. No se encontró entrega de cohorte ni recibo/manifiesto de destino sellado por custodio independiente.
+- F007 releído: `casos/fabrica/semillas_lote_F007.py` mantiene ocho sujetos, dos cortes y evidencia marcada secundaria (Wikipedia); no es una cohorte válida para n independiente. No se abrió `destinos_lote_F007.py`, custodia ni desenlaces.
+- Corrección de diagnóstico Z90: la gate de la rama activa ya implementa R8 para biografía cerrada (cálculo desde nacimiento/muerte, primer corte en nacimiento, ventanas desde nacimiento, cierres crecientes y último corte exactamente en Z90). La suite `motor/tests/test_gate_z90_biografico.py` contiene pruebas de esos rechazos. Código y pruebas fueron inspeccionados; **pytest no se ejecutó** en este run.
+- Separación de funciones: existe `casos/fabrica/preparar_entrada_solo.py` y `casos/fabrica/test_preparar_entrada_solo.py`; la ruta escribe entrada y hash sin recibir destinos. Código y tests inspeccionados; **no se invocó** el preparador ni se ejecutó su suite, porque no hay cohorte nueva apta.
+- PR #8 continúa OPEN/NOT MERGED; su existencia no se presenta como integración. La gate R8 observada en la rama operativa es una implementación separada y no se atribuye a ese PR.
+- Última Action consultada en `main`: auditoría de corridas #48873775322, SUCCESS, 2026-12-11 14:55 CDMX. Es inventario/auditoría, no ejecución del motor, preparación entry-only ni prueba de U7.
+- **Resultado de este corte:** 0 corridas nuevas independientes; n no aumenta. No se modificaron motor canónico, catálogo 244, pesos, candados, FREEZE, resultados ni ramas protegidas. No se dispararon workflows.
+- **Siguiente paso mínimo:** sustituir F007 por sujetos/case_id nuevos con evidencia primaria fechada para cada corte; cerrar fechas vitales y secuencia Z90; entregar por separado el destino sellado y su manifiesto de custodia. Entonces ejecutar la ruta entry-only y verificarla antes de cualquier runner.
