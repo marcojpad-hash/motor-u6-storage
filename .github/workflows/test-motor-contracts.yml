@@ -1,4 +1,5 @@
 name: Motor runner contract tests
+# Manual/CI verification of the integrated four-regression patch (2026-12-12)
 # Contract/regression tests only; synthetic fixtures; no real-case preparation or custody access
 
 on:
