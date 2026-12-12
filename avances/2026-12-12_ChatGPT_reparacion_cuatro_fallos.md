@@ -32,6 +32,9 @@ Destino previsto: `alterno/cameo-pesos`.
 - `motor/tests/test_regresiones_cuatro_fallos.py` — se añadieron siete pruebas que cubren fallback raíz/anidado y `NO_APLICA`, familia fuera de candidatas, alineación TUSI con `None/NaN`, validaciones y vault inexistente/existente. El caso StinkBox vacío aísla el archivo de tokens descubiertos del repositorio para que el fixture represente un store realmente vacío.
   - sha256 después: `6d69ffadee4dea36c7f7c7fc3f1b04eed65e381500b608a19fceb6a935d4fddf`
 
+- `motor/tests/test_confianza_apuesta_u7.py` — importa las siete pruebas nuevas para que el workflow contractual existente las recoja sin modificar el workflow (sin permiso de escritura sobre Actions).
+  - sha256 después: `cc34d16cbcbcfbc5f0d6cc394b68b2c8bcae08face0f117fc556ce9bfb4be2f2`
+
 - `motor/SHA256SUMS_MOTOR.txt` — se actualizaron los hashes de los cinco módulos y se añadió el hash de la nueva suite de regresión.
 
 ## Hashes canónicos verificados (motor y catálogo)
